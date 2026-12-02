@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.90 2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.91 2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -11519,6 +11519,13 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
   {
+    version: 'v10.91', date: '2026-12-02',
+    items: [
+      '發表會紙本評分統一為「各項目 0～100 分」（與系統輸入一致）：個別評分表欄位改為「權重／得分(滿分100)／加權得分」；評審別表（列印、Word、Excel）各項目欄顯示 0～100 原始分數、標題「權重 25%」，最後一欄為「加權合計」（Excel 為公式依權重計算）',
+      '總表仍為各項目加權後分數（滿分＝權重），不變；不需執行 SQL'
+    ]
+  },
+  {
     version: 'v10.90', date: '2026-12-02',
     items: [
       '發表會評分新增「👤 依學生評分」：切換學生（含上一位／下一位），一頁看到所有評審給這位同學的各項分數、加權小計與評語，可直接編輯並儲存，表尾顯示各項全體平均與加權總平均（只計已評的評審）',
@@ -20588,15 +20595,15 @@ async function presJudgeSummaryExportWord() {
     const widths = [600, 1500, Math.max(2200, 15138 - fixed), ...criteria.map(() => cw), 900, 3000];
     let body = '';
     d.judges.forEach((j, ji) => {
-      const tr = [{ header: true, cells: ['上場序', '學號\n姓名', PRES_TITLE_LABEL[ev.type] || '題目', ...criteria.map(c => `${c.name}\n配分 ${c.weight}`), '合計', '評語／備註'] }];
+      const tr = [{ header: true, cells: ['上場序', '學號\n姓名', PRES_TITLE_LABEL[ev.type] || '題目', ...criteria.map(c => `${c.name}\n權重 ${c.weight}%`), '加權合計', '評語／備註'] }];
       d.parts.forEach((p, i) => {
         const ex = d.scoresByKey[`${p.id}_${j.id}`];
         tr.push({ height: 760, cells: [String(i + 1), `${p.students?.student_code || ''}\n${p.students?.name_zh || ''}`, { t: p.title_zh || '', align: 'left' },
-          ...criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return sc != null ? String(presRound2(sc * (c.weight || 0) / 100)) : ''; }),
+          ...criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return sc != null ? String(sc) : ''; }),
           ex?.total_score != null ? String(presRound2(ex.total_score)) : '', { t: ex?.comment || '', align: 'left', sz: 18 }] });
       });
       body += docxPara(`${label ? label + ' ' : ''}佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''}評分別表`, { align: 'center', b: true, sz: 32, after: 80, pageBreakBefore: ji > 0 })
-        + docxPara(`評審老師：${j.name}　日期：${presRocDate(ev.event_date)}　（各項目填「配分」內的分數，合計滿分 ${totalW}）`, { sz: 22, after: 100 })
+        + docxPara(`評審老師：${j.name}　日期：${presRocDate(ev.event_date)}　（各項目以 100 分為滿分，系統依權重加權；加權合計滿分 ${totalW}）`, { sz: 22, after: 100 })
         + docxTable(widths, tr)
         + docxPara('評審老師簽名（日期）：＿＿＿＿＿＿＿＿＿＿＿＿＿＿', { align: 'right', sz: 24, before: 160 });
     });
@@ -20614,21 +20621,21 @@ async function presJudgeSummaryExportExcel() {
   d.judges.forEach(j => {
     const aoa = [
       [`${label ? label + ' ' : ''}佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''}評分別表`],
-      [`評審老師：${j.name}　日期：${presRocDate(ev.event_date)}　（各項目填「配分」內的分數）`],
+      [`評審老師：${j.name}　日期：${presRocDate(ev.event_date)}　（各項目以 100 分為滿分填寫，加權合計由公式依權重自動計算）`],
       [],
-      ['上場序', '學號', '姓名', PRES_TITLE_LABEL[ev.type] || '題目', ...criteria.map(c => `${c.name}（${c.weight}）`), '合計', '評語／備註'],
+      ['上場序', '學號', '姓名', PRES_TITLE_LABEL[ev.type] || '題目', ...criteria.map(c => `${c.name}（權重${c.weight}%）`), '加權合計', '評語／備註'],
     ];
     d.parts.forEach((p, i) => {
       const ex = d.scoresByKey[`${p.id}_${j.id}`];
       aoa.push([i + 1, p.students?.student_code || '', p.students?.name_zh || '', p.title_zh || '',
-        ...criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return sc != null ? presRound2(sc * (c.weight || 0) / 100) : ''; }), '', ex?.comment || '']);
+        ...criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return sc != null ? sc : ''; }), '', ex?.comment || '']);
     });
     const ws = XLSX.utils.aoa_to_sheet(aoa);
     d.parts.forEach((p, i) => {
       const rr = 5 + i, first = colL(4), last = colL(4 + k - 1), totC = colL(4 + k);
       const ex = d.scoresByKey[`${p.id}_${j.id}`];
       const has = ex?.total_score != null;
-      ws[`${totC}${rr}`] = { t: has ? 'n' : 's', v: has ? presRound2(ex.total_score) : '', f: `IF(COUNT(${first}${rr}:${last}${rr})=0,"",SUM(${first}${rr}:${last}${rr}))` };
+      ws[`${totC}${rr}`] = { t: has ? 'n' : 's', v: has ? presRound2(ex.total_score) : '', f: `IF(COUNT(${first}${rr}:${last}${rr})=0,"",ROUND(${criteria.map((c, ci) => `N(${colL(4 + ci)}${rr})*${(+c.weight || 0) / 100}`).join('+')},2))` };
     });
     ws['!cols'] = [{wch:8},{wch:12},{wch:10},{wch:50}, ...criteria.map(() => ({wch:16})), {wch:8},{wch:30}];
     ws['!merges'] = [{ s:{r:0,c:0}, e:{r:0,c:4 + k + 1} }, { s:{r:1,c:0}, e:{r:1,c:4 + k + 1} }];
@@ -21517,22 +21524,22 @@ async function printPresentationMasterSheet() {
   const w = window.open('', '_blank'); w.document.write(html); w.document.close();
 }
 
-// 評審別表：每位評審一張，列出全部發表同學，評審在同一張表上一次評完（得分填「配分內」的分數）；已有分數會帶入
+// 評審別表：每位評審一張，列出全部發表同學，評審在同一張表上一次評完（各項目 0～100 分，與系統輸入一致；合計為加權後分數）；已有分數會帶入
 async function printPresentationJudgeSummary() {
   const d = await presFetchScoreSheetData(); if (!d) return;
   const ev = PRES_CUR_EVENT, criteria = ev.score_criteria || [];
   const label = await presSemLabel(ev);
   const totalW = criteria.reduce((s, c) => s + (+c.weight || 0), 0);
-  const head = criteria.map(c => `<th>${esc(c.name)}<br><span class="sm">配分 ${c.weight}</span></th>`).join('');
+  const head = criteria.map(c => `<th>${esc(c.name)}<br><span class="sm">權重 ${c.weight}%</span></th>`).join('');
   const sheet = j => {
     const rows = d.parts.map((p, i) => {
       const ex = d.scoresByKey[`${p.id}_${j.id}`];
-      const cells = criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return `<td>${sc != null ? presRound2(sc * (c.weight || 0) / 100) : ''}</td>`; }).join('');
+      const cells = criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return `<td>${sc != null ? sc : ''}</td>`; }).join('');
       return `<tr><td>${i+1}</td><td class="nw">${esc(p.students?.student_code||'')}<br>${esc(p.students?.name_zh||'')}</td><td class="l">${esc(p.title_zh||'')}</td>${cells}<td>${ex?.total_score != null ? presRound2(ex.total_score) : ''}</td><td class="l cm">${esc(ex?.comment||'')}</td></tr>`;
     }).join('');
     return `<div class="sheet"><h2>${esc((label ? label + ' ' : '') + '佛法應用研究所 ' + (PRES_TYPE_LABEL[ev.type]||'') + '評分別表')}</h2>
-      <div class="info">評審老師：<strong>${esc(j.name)}</strong>　日期：${esc(presRocDate(ev.event_date))}　（各項目填「配分」內的分數，合計滿分 ${totalW}）</div>
-      <table><thead><tr><th style="width:40px">上場序</th><th style="width:92px">學號<br>姓名</th><th>${esc(PRES_TITLE_LABEL[ev.type]||'題目')}</th>${head}<th style="width:56px">合計</th><th style="width:190px">評語／備註</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="info">評審老師：<strong>${esc(j.name)}</strong>　日期：${esc(presRocDate(ev.event_date))}　（各項目以 100 分為滿分，系統依權重加權；加權合計滿分 ${totalW}）</div>
+      <table><thead><tr><th style="width:40px">上場序</th><th style="width:92px">學號<br>姓名</th><th>${esc(PRES_TITLE_LABEL[ev.type]||'題目')}</th>${head}<th style="width:64px">加權<br>合計</th><th style="width:190px">評語／備註</th></tr></thead><tbody>${rows}</tbody></table>
       <div class="sign">評審老師簽名（日期）：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div></div>`;
   };
   const css = [
@@ -21584,14 +21591,14 @@ function presBuildScoreSheetsHtml(parts, judges, scoresByKey, pairs) {
   const sheetHtml = (p, j) => {
     const existing = scoresByKey[`${p.id}_${j.id}`];
     const crit_scores = existing?.criteria_scores || [];
-    const critRows = criteria.map(([n,w],ci)=>`<tr><td>${n}</td><td>${w}</td><td>${crit_scores[ci]?.score ?? ''}</td><td></td></tr>`).join('');
+    const critRows = criteria.map(([n,w],ci)=>{ const sc = crit_scores[ci]?.score; return `<tr><td>${n}</td><td>${w}%</td><td>${sc ?? ''}</td><td>${sc != null ? presRound2(sc*w/100) : ''}</td><td></td></tr>`; }).join('');
     return `
     <div class="score-sheet">
       <h2>佛法應用研究所${PRES_TYPE_LABEL[PRES_CUR_EVENT.type]||''}評分表</h2>
       <div class="info">學號：${p.students?.student_code||''}　學生姓名：${p.students?.name_zh||''}　評審：${esc(j.name)}　日期：${PRES_CUR_EVENT.event_date}</div>
       <div class="info2">${PRES_TITLE_LABEL[PRES_CUR_EVENT.type]||'題目'}：${esc(p.title_zh||'')}</div>
-      <table><thead><tr><th>評分項目</th><th>配分</th><th>得分</th><th>備註</th></tr></thead>
-      <tbody>${critRows}<tr><td>合計</td><td>${totalWeight}</td><td>${existing?.total_score!=null?existing.total_score.toFixed(1):'總分'}</td><td></td></tr></tbody></table>
+      <table><thead><tr><th>評分項目</th><th>權重</th><th>得分<br><span style="font-size:11px;font-weight:normal">(滿分100)</span></th><th>加權得分</th><th>備註</th></tr></thead>
+      <tbody>${critRows}<tr><td>合計</td><td>${totalWeight}%</td><td></td><td>${existing?.total_score!=null?presRound2(existing.total_score):'總分'}</td><td></td></tr></tbody></table>
       <div class="comment">評審老師評語／給同學的鼓勵的話：<div class="comment-text">${esc(existing?.comment||'')}</div></div>
       <div class="sign">　　　　　　　　　　　　　　　　　　　　　　　簽名（日期）</div>
     </div>`;
