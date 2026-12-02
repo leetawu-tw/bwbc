@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.85 2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.86 2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -5519,10 +5519,11 @@ async function viewSurveyStats(surveyId) {
         code: cMap[r.offering_id]?.code || '',
         teacherNames: teacherNamesMap[r.offering_id] || [],
         enrollCount: enrollCountMap[r.offering_id] || 0,
-        answers:{}, respondents:new Set()
+        answers:{}, respondents:new Set(), submitDates:[]
       };
       const c = byCourse[r.offering_id];
       c.respondents.add(r.enrollment_id);
+      if (r.submitted_at) c.submitDates.push(r.submitted_at);
       if (!c.answers[r.question_id]) c.answers[r.question_id] = [];
       c.answers[r.question_id].push(r.answer);
     });
@@ -5570,7 +5571,7 @@ function buildSurveyCourseBlockHtml(c, questions, SCALE, SCORE, withDownloadBtn)
       ${withDownloadBtn ? `<button onclick="document.getElementById('${bodyId}').style.display=document.getElementById('${bodyId}').style.display==='none'?'':'none';this.textContent=this.textContent==='▾'?'▸':'▾'" style="background:none;border:none;cursor:pointer;font-size:15px;color:var(--navy)">▾</button>` : ''}
       <strong style="font-size:15px;color:var(--navy)">${c.course}</strong>
       <span style="font-size:12px;color:var(--ink3)">${c.code}　授課：${teacherStr}　修課 ${enrollCount} 人　填答 ${n} 人（${ratePct}%）</span>
-      ${withDownloadBtn ? `<button class="btn btn-sec btn-sm" style="margin-left:auto" onclick="surveyDownloadOneCourse('${c.offering_id}')">⬇ 單獨下載這科</button>` : ''}
+      ${withDownloadBtn ? `<span style="margin-left:auto;display:flex;gap:8px">${(STAT_REMOTE_Q||[]).some(q=>(c.answers[q.id]||[]).length) ? `<button class="btn btn-sec btn-sm" onclick="surveyDownloadRemoteWord('${c.offering_id}')">⬇ 遠距調查報告(Word)</button>` : ''}<button class="btn btn-sec btn-sm" onclick="surveyDownloadOneCourse('${c.offering_id}')">⬇ 單獨下載這科</button></span>` : ''}
     </div>
     <div id="${bodyId}">`;
 
@@ -5671,6 +5672,19 @@ async function surveyDownloadByCourseZip() {
     const html = buildSurveyReportPageHtml(`${survey.title}　統計結果 — ${c.course}`, body);
     folder.file(`${c.code}_${c.course}.html`, html);
   });
+  // v10.86：數位課程另外附「遠距調查報告」Word（範本讀不到就略過，不影響原本的html報告）
+  const remoteCourses = Object.values(byCourse).filter(c => (STAT_REMOTE_Q||[]).some(q => (c.answers[q.id]||[]).length));
+  let remoteDocs = 0;
+  if (remoteCourses.length) {
+    const tpl = await fetchRemoteReportTemplate();
+    if (tpl.error) { showToast(tpl.error + '（ZIP 內不含遠距調查報告 Word）','error'); }
+    else {
+      for (const c of remoteCourses) {
+        const r = await buildRemoteSurveyReportBlob(c, survey, STAT_REMOTE_Q, tpl.buf);
+        if (r && r.blob) { folder.file(r.fileName, r.blob); remoteDocs++; }
+      }
+    }
+  }
   showToast('打包中…');
   const blob = await zip.generateAsync({ type:'blob' });
   const url = URL.createObjectURL(blob);
@@ -5678,7 +5692,127 @@ async function surveyDownloadByCourseZip() {
   a.href = url; a.download = `${survey.title}.zip`;
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
-  showToast(`✅ 已打包 ${Object.keys(byCourse).length} 科的報告`);
+  showToast(`✅ 已打包 ${Object.keys(byCourse).length} 科的報告` + (remoteDocs ? `（含 ${remoteDocs} 份遠距調查報告 Word）` : ''));
+}
+
+/* ════ 遠距教學調查報告（Word，數位課程）════
+   版面依「遠距課程學習管理系統服務調查問卷」報表：課程資訊 → 全體學生量化平均值／標準差 → 各題人數與平均 → 質性回饋。
+   範本：Storage(syllabus-templates)/remote_survey_report.docx；沿用 fillDynamicTableRows 填各題列。
+   標準差一律用「母體標準差」（除以 n，n＝全部量化作答筆數）；平均值、標準差取到小數 4 位，各題平均 2 位。 */
+const REMOTE_SCALE = ['非常滿意','滿意','尚可','不滿意','非常不滿意'];
+const REMOTE_SCORE = {'非常滿意':5,'滿意':4,'尚可':3,'不滿意':2,'非常不滿意':1};
+
+function computeRemoteSurveyStats(c, remoteQs) {
+  const rows = [], all = [], comments = [];
+  let openQ = '';
+  (remoteQs||[]).forEach(q => {
+    const ans = c.answers[q.id] || [];
+    if (q.type === 'single') {
+      const counts = REMOTE_SCALE.map(() => 0);
+      let sum = 0, valid = 0;
+      ans.forEach(a => {
+        const i = REMOTE_SCALE.indexOf(a);
+        if (i >= 0) { counts[i]++; sum += REMOTE_SCORE[a]; valid++; all.push(REMOTE_SCORE[a]); }
+      });
+      rows.push({ text:q.question_text, counts, avg: valid ? sum/valid : null });
+    } else if (!openQ) {
+      openQ = q.question_text;
+      ans.map(a => String(a||'').trim()).filter(Boolean).forEach(t => comments.push(t));
+    }
+  });
+  const n = all.length;
+  const mean = n ? all.reduce((a,b)=>a+b,0)/n : null;
+  const sd = n ? Math.sqrt(all.reduce((t,v)=>t+(v-mean)*(v-mean),0)/n) : null;   // 母體標準差：除以 n
+  return { rows, mean, sd, n, openQ, comments };
+}
+
+// 調查時間：用同學實際送出的日期（台北時間），同一天顯示一天，跨天顯示「起～迄」
+function remoteSurveyDateText(c) {
+  const ds = (c.submitDates||[]).map(x => new Date(x)).filter(d => !isNaN(d))
+    .map(d => d.toLocaleDateString('sv-SE', { timeZone:'Asia/Taipei' })).sort();
+  if (!ds.length) return '';
+  const f = x => x.replace(/-/g,'.');
+  return ds[0] === ds[ds.length-1] ? f(ds[0]) : f(ds[0]) + '～' + f(ds[ds.length-1]);
+}
+
+async function fetchRemoteReportTemplate() {
+  const { data: signed, error } = await sb.storage.from('syllabus-templates').createSignedUrl('remote_survey_report.docx', 60);
+  if (error || !signed) return { error: '找不到遠距調查報告範本，請確認已上傳 remote_survey_report.docx 到 syllabus-templates' };
+  const buf = await (await fetch(signed.signedUrl, { cache:'no-store' })).arrayBuffer();
+  return { buf };
+}
+
+// 質性回饋：範本裡只有一個「{{COMMENT_ITEM}}」項目符號段落，依回饋筆數複製；沒有回饋時放一行「（無文字回饋）」
+function fillRemoteCommentParagraphs(xmlDoc, comments) {
+  const NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const tp = Array.from(xmlDoc.getElementsByTagName('w:p')).find(p => p.textContent.includes('{{COMMENT_ITEM}}'));
+  if (!tp) return;
+  const items = comments.length ? comments : ['（無文字回饋）'];
+  items.forEach(text => {
+    const np = tp.cloneNode(true);
+    const runs = Array.from(np.getElementsByTagName('w:r'));
+    const r0 = runs[0];
+    runs.slice(1).forEach(r => r.parentNode.removeChild(r));
+    Array.from(r0.childNodes).forEach(n => { if (n.nodeName !== 'w:rPr') r0.removeChild(n); });
+    // 同一則回饋內的換行併成一行（跟原報表一致，一則回饋一個項目符號）
+    const t = xmlDoc.createElementNS(NS,'w:t');
+    t.setAttribute('xml:space','preserve');
+    t.textContent = String(text).replace(/\s*[\r\n]+\s*/g,' ');
+    r0.appendChild(t);
+    tp.parentNode.insertBefore(np, tp);
+  });
+  tp.parentNode.removeChild(tp);
+}
+
+async function buildRemoteSurveyReportBlob(c, survey, remoteQs, templateBuf) {
+  if (!templateBuf) {
+    const tpl = await fetchRemoteReportTemplate();
+    if (tpl.error) return { error: tpl.error };
+    templateBuf = tpl.buf;
+  }
+  const st = computeRemoteSurveyStats(c, remoteQs);
+  if (!st.rows.length || !st.n) return { error: '這門課沒有遠距教學調查的量化作答' };
+  const zip = await JSZip.loadAsync(templateBuf);
+  await fixTemplateFonts(zip);
+  const xmlStr = await zip.file('word/document.xml').async('string');
+  const xmlDoc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+
+  fillDynamicTableRows(xmlDoc, '{{Q_ROWS}}', st.rows,
+    r => [r.text, ...r.counts, r.avg != null ? r.avg.toFixed(2) : '—']);
+  fillRemoteCommentParagraphs(xmlDoc, st.comments);
+
+  let xml = new XMLSerializer().serializeToString(xmlDoc);
+  const stage = survey?.round === 'midterm' ? '「期中」' : survey?.round === 'final' ? '「期末」' : '';
+  const rep = {
+    '{{SURVEY_STAGE}}': stage,
+    '{{COURSE_NAME}}': c.course || '',
+    '{{COURSE_CODE}}': c.code || '',
+    '{{TEACHER_NAME}}': (c.teacherNames||[]).filter(Boolean).join('、'),
+    '{{SURVEY_DATE}}': remoteSurveyDateText(c),
+    '{{OVERALL_MEAN}}': st.mean != null ? st.mean.toFixed(4) : '—',
+    '{{OVERALL_SD}}': st.sd != null ? st.sd.toFixed(4) : '—',
+    '{{OPEN_QUESTION}}': st.openQ || '對於學校提供的遠距教學服務與整體規劃，請寫下您的具體建議與回饋：',
+    '{{ROW_END}}': '',
+  };
+  for (const [k, v] of Object.entries(rep)) xml = xml.split(k).join(escapeXml(v));
+  zip.file('word/document.xml', xml);
+  const blob = await zip.generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  return { blob, fileName: `${c.code}_${c.course}_遠距教學調查報告${stage ? stage.replace(/[「」]/g,'') : ''}.docx` };
+}
+
+async function surveyDownloadRemoteWord(offeringId) {
+  if (!STAT_DATA) { showToast('無統計資料','error'); return; }
+  const { survey, byCourse } = STAT_DATA;
+  const c = byCourse[offeringId];
+  if (!c) { showToast('找不到這門課的統計資料','error'); return; }
+  const r = await buildRemoteSurveyReportBlob(c, survey, STAT_REMOTE_Q);
+  if (r.error) { showToast(r.error,'error'); return; }
+  const url = URL.createObjectURL(r.blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = r.fileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  showToast('✅ 已下載：' + r.fileName);
 }
 
 /* 列印/下載報告：開新視窗（拆 body 標籤避免 Live Server 注入）*/
@@ -11384,6 +11518,15 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
       這裡每次忘記手動同步的bug已發生多次(v10.52這次又重演一次)，從此不用再記得這條規則
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
+  {
+    version: 'v10.86', date: '2026-12-02',
+    items: [
+      '教學意見調查統計：數位課程新增「⬇ 遠距調查報告(Word)」，版面為「遠距課程學習管理系統服務『期中／期末』調查問卷」：課程名稱／代碼／授課教師／調查時間 → 全體學生量化平均值與標準差 → 第1～7題各選項人數與平均 → 第8題質性回饋',
+      '全體學生量化平均值＝所有遠距量化題(第1～7題)全部作答的平均，標準差一律用「母體標準差」（除以作答筆數 n），取到小數 4 位；各題平均取 2 位',
+      '「依課程分別下載(ZIP)」：數位課程會多附一份遠距調查報告 Word；原本的 html 報告不變',
+      '⚠️ 需先把新範本 remote_survey_report.docx 上傳到 Storage（syllabus-templates），否則按鈕會提示找不到範本；不需執行 SQL'
+    ]
+  },
   {
     version: 'v10.85', date: '2026-11-27',
     items: [
