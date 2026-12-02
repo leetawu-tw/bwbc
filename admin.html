@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.87 2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.90 2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -11519,6 +11519,29 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
   {
+    version: 'v10.90', date: '2026-12-02',
+    items: [
+      '發表會評分新增「👤 依學生評分」：切換學生（含上一位／下一位），一頁看到所有評審給這位同學的各項分數、加權小計與評語，可直接編輯並儲存，表尾顯示各項全體平均與加權總平均（只計已評的評審）',
+      '原「輸入評分」（依評審）保留，兩種畫面可互相切換；不需執行 SQL'
+    ]
+  },
+  {
+    version: 'v10.89', date: '2026-12-02',
+    items: [
+      '發表會「流程安排」新增「⬇ Word（可編輯）」「⬇ Excel」：流程表可下載成可再修改的檔案（Word 為 A4 直式，Excel 含開始／結束／學號／姓名／題目／報告與評論時間）',
+      '「評審別表」新增 Word（A4 橫式，每位評審一頁）與 Excel（每位評審一張工作表，合計為公式）下載；「總表」新增 Word 下載（Excel 原本就有）',
+      '以上皆為新增下載按鈕，原本的列印功能不變；不需執行 SQL'
+    ]
+  },
+  {
+    version: 'v10.88', date: '2026-12-02',
+    items: [
+      '畢業論文與發表會新增「🖨 評審別表」：每位評審一張（A4 橫式），列出全部發表同學（上場序、學號姓名、題目、各評分項目、合計、評語／備註），評審可一次評完；已輸入的分數會帶入',
+      '「總表」（列印／下載Excel）改版：依上場序排列，欄位為上場序、學號、姓名、各評分項目、總分、名次（有設定等第時加等第）；各項目＝全體評審「加權後得分」的平均（每項目 0～100 分輸入 × 設定的權重%，所有評審權重一致），總分＝各項目相加；沒有分數的列留空白，可先印成紙本手寫；Excel 的總分、名次用公式；標題帶學期、日期用民國年、下方有製表人／所長／教育長簽名；不分組',
+      '新增場次的「時間」預設 09:00；編輯場次時若尚未設定時間也預設 09:00'
+    ]
+  },
+  {
     version: 'v10.87', date: '2026-12-02',
     items: [
       '畢業論文與發表會：場次頁新增「🗓 流程安排」。可設定第一位開始時間（預設 09:00）、每人報告（預設 15 分）、評論（預設 10 分）、換場（預設 2 分），全部可修改；依「參加學生」順序自動排出每位同學的時段（報告／評論時間）',
@@ -20102,7 +20125,7 @@ async function openCreatePresentationEvent() {
       <label class="flabel">日期</label>
       <input type="date" class="finput" id="pres-new-date" style="margin-bottom:10px">
       <label class="flabel">時間（選填）</label>
-      <input type="time" class="finput" id="pres-new-time" style="margin-bottom:10px">
+      <input type="time" class="finput" id="pres-new-time" value="09:00" style="margin-bottom:10px">
       <label class="flabel">每人發表時間（分鐘，選填）</label>
       <input type="number" class="finput" id="pres-new-duration" style="margin-bottom:10px">
       <label class="flabel">地點（選填）</label>
@@ -20207,6 +20230,7 @@ async function renderPresentationEventDetail() {
         <button class="btn btn-sec" onclick="presEditCriteria()">⚙ 設定評分項目/權重</button>
         <button class="btn btn-sec" onclick="presEditGradeLevels()">⚙ 設定等第標準</button>
         <button class="btn btn-sec" onclick="presOpenScoreInput()">✎ 輸入評分</button>
+        <button class="btn btn-sec" onclick="presOpenScoreByStudent()">👤 依學生評分(看全部評審)</button>
         <button class="btn btn-pri" onclick="presShowStats()">📊 查看統計與排名</button>
         <button class="btn btn-sec" onclick="presOpenImportScoresModal()">📥 匯入評分(Excel，可批次)</button>
         <button class="btn btn-sec" onclick="presOpenImportCommentsModal()">📥 匯入評語(Excel，可批次)</button>
@@ -20217,8 +20241,12 @@ async function renderPresentationEventDetail() {
     <div style="margin-top:24px;border-top:1px solid var(--cr2);padding-top:16px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-sec" onclick="printPresentationScoreSheetsByStudent()">🖨 個別同學評分表(每位同學×全部評審)</button>
       <button class="btn btn-sec" onclick="printPresentationScoreSheetsByJudge()">🖨 個別評審評分表(每位評審×全部同學)</button>
+      <button class="btn btn-sec" onclick="printPresentationJudgeSummary()">🖨 評審別表(每位評審一張，全部同學一頁)</button>
+      <button class="btn btn-sec" onclick="presJudgeSummaryExportWord()">⬇ 評審別表 Word</button>
+      <button class="btn btn-sec" onclick="presJudgeSummaryExportExcel()">⬇ 評審別表 Excel</button>
       <button class="btn btn-sec" onclick="printPresentationMasterSheet()">🖨 總表(含所長/教育長簽名)</button>
       <button class="btn btn-sec" onclick="presExportMasterSheetExcel()">⬇ 總表下載Excel</button>
+      <button class="btn btn-sec" onclick="presMasterSheetExportWord()">⬇ 總表下載Word</button>
       <button class="btn btn-sec" onclick="presExportRawScoresExcel()">⬇ 匯出所有評分明細(Excel)</button>
       <button class="btn btn-sec" onclick="printPresentationSignSheet()">🖨 列印簽到表</button>
     </div>`;
@@ -20231,7 +20259,7 @@ async function openEditPresentationEvent() {
     <label class="flabel">日期</label>
     <input type="date" class="finput" id="pres-edit-date" value="${ev.event_date}" style="margin-bottom:10px">
     <label class="flabel">時間</label>
-    <input type="time" class="finput" id="pres-edit-time" value="${ev.start_time||''}" style="margin-bottom:10px">
+    <input type="time" class="finput" id="pres-edit-time" value="${ev.start_time||'09:00'}" style="margin-bottom:10px">
     <label class="flabel">每人發表時間（分鐘）</label>
     <input type="number" class="finput" id="pres-edit-duration" value="${ev.duration_minutes_per_person||''}" style="margin-bottom:10px">
     <label class="flabel">地點</label>
@@ -20336,6 +20364,8 @@ async function presOpenSchedule() {
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeModal('pres-schedule-modal')">關閉</button>
       <button class="btn btn-sec" onclick="presSchedPrint()">🖨 列印流程表</button>
+      <button class="btn btn-sec" onclick="presSchedExportWord()">⬇ Word（可編輯）</button>
+      <button class="btn btn-sec" onclick="presSchedExportExcel()">⬇ Excel</button>
       <button class="btn btn-save" onclick="presSchedSave()">💾 儲存設定</button>
     </div></div>`;
   modal.classList.add('show');
@@ -20442,6 +20472,190 @@ function presSchedPrint() {
     + `<table><thead><tr><th style="width:36px">序</th><th style="width:100px">時間</th><th style="width:80px">同學</th><th>${esc(PRES_TITLE_LABEL[ev.type]||'題目')}</th><th style="width:120px">報告／評論</th></tr></thead><tbody>${body}</tbody></table>`
     + '<scr'+'ipt>window.onload=()=>window.print()<\/scr'+'ipt></bo'+'dy></ht'+'ml>';
   const w = window.open('', '_blank'); w.document.write(html); w.document.close();
+}
+
+/* ════ 可編輯匯出（Word／Excel）v10.89 ════
+   流程表、評審別表、總表除了列印，也可下載成 Word（可再編輯）或 Excel。
+   Word 在瀏覽器內用 JSZip 直接組成 .docx（標楷體、表格框線、A4）。 */
+function docxEsc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function docxRun(text, o = {}) {
+  const rpr = `<w:rPr><w:rFonts w:ascii="標楷體" w:eastAsia="標楷體" w:hAnsi="標楷體" w:cs="標楷體"/>${o.b ? '<w:b/>' : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}${o.sz ? `<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>` : ''}</w:rPr>`;
+  return String(text ?? '').split('\n').map((t, i) => `<w:r>${rpr}${i ? '<w:br/>' : ''}<w:t xml:space="preserve">${docxEsc(t)}</w:t></w:r>`).join('');
+}
+function docxPara(text, o = {}) {
+  return `<w:p><w:pPr>${o.pageBreakBefore ? '<w:pageBreakBefore/>' : ''}<w:spacing w:before="${o.before || 0}" w:after="${o.after ?? 60}"/><w:jc w:val="${o.align || 'left'}"/></w:pPr>${docxRun(text, o)}</w:p>`;
+}
+// widths：每欄寬度(twips)；rows：[{ cells:[ 字串 | {t,b,align,fill,span,sz,color} ], header:bool, height:number }]
+function docxTable(widths, rows) {
+  const total = widths.reduce((a, b) => a + b, 0);
+  const bd = '<w:top w:val="single" w:sz="4" w:space="0" w:color="333333"/><w:left w:val="single" w:sz="4" w:space="0" w:color="333333"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="333333"/><w:right w:val="single" w:sz="4" w:space="0" w:color="333333"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="333333"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="333333"/>';
+  const trs = rows.map(r => {
+    let ci = 0;
+    const tcs = r.cells.map(c => {
+      const cell = (typeof c === 'object' && c !== null) ? c : { t: c };
+      const span = cell.span || 1;
+      const w = widths.slice(ci, ci + span).reduce((a, b) => a + b, 0); ci += span;
+      const fill = cell.fill || (r.header ? 'F0F0F0' : '');
+      return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span > 1 ? `<w:gridSpan w:val="${span}"/>` : ''}${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}<w:vAlign w:val="center"/></w:tcPr>${docxPara(cell.t, { align: cell.align || 'center', sz: cell.sz || 20, b: cell.b || r.header, color: cell.color, after: 0 })}</w:tc>`;
+    }).join('');
+    return `<w:tr><w:trPr>${r.header ? '<w:tblHeader/>' : ''}${r.height ? `<w:trHeight w:val="${r.height}" w:hRule="atLeast"/>` : ''}<w:cantSplit/></w:trPr>${tcs}</w:tr>`;
+  }).join('');
+  return `<w:tbl><w:tblPr><w:tblW w:w="${total}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${trs}</w:tbl>`;
+}
+async function docxBuildBlob(bodyXml, landscape) {
+  if (typeof JSZip === 'undefined') throw new Error('缺少 JSZip 函式庫');
+  const W = landscape ? 16838 : 11906, H = landscape ? 11906 : 16838;
+  const ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml', head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+  zip.file('_rels/.rels', head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file('word/_rels/document.xml.rels', head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  zip.file('word/styles.xml', head + `<w:styles ${ns}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="標楷體" w:eastAsia="標楷體" w:hAnsi="標楷體" w:cs="標楷體"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="zh-TW"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`);
+  zip.file('word/document.xml', head + `<w:document ${ns}><w:body>${bodyXml}<w:sectPr><w:pgSz w:w="${W}" w:h="${H}"${landscape ? ' w:orient="landscape"' : ''}/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="850" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+  return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+function presDownloadBlob(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = fileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+function presSafeSheetName(s, used) {
+  let n = String(s || '評審').replace(/[\\\/\?\*\[\]:]/g, '').slice(0, 28) || '評審';
+  let k = 2, base = n;
+  while (used.has(n)) n = base.slice(0, 26) + k++;
+  used.add(n); return n;
+}
+
+// ── 流程表：Word / Excel ──
+async function presSchedExportWord() {
+  try {
+    const ev = PRES_CUR_EVENT, cfg = presSchedReadForm();
+    const { rows, end } = presSchedCompute(cfg, PRES_SCHED.parts);
+    const t = presMinToTime;
+    const judges = (PRES_SCHED.judges || []).map(j => j.name).join('、');
+    const widths = [600, 1500, 1300, 4706, 2100];
+    const tr = [{ header: true, cells: ['序', '時間', '同學', PRES_TITLE_LABEL[ev.type] || '題目', '報告／評論'] }];
+    rows.forEach(r => {
+      if (r.type === 'talk') tr.push({ height: 520, cells: [String(r.no), `${t(r.rS)}–${t(r.cE)}`, r.p.students?.name_zh || '', { t: r.p.title_zh || '', align: 'left' }, { t: `報告 ${t(r.rS)}–${t(r.rE)}\n評論 ${t(r.rE)}–${t(r.cE)}`, align: 'left', sz: 18 }] });
+      else if (r.type === 'break') tr.push({ cells: ['', `${t(r.s)}–${t(r.e)}`, { t: `${r.kind === 'tea' ? '☕ ' : ''}${r.label}（${r.minutes} 分鐘）`, span: 3, b: true, fill: 'FFF4D6' }] });
+      else tr.push({ cells: ['', { t: `${t(r.s)}–${t(r.e)}`, sz: 16, color: '777777' }, { t: '換場', span: 3, sz: 16, color: '777777' }] });
+    });
+    const body = docxPara('福智學校財團法人福智佛教學院', { align: 'center', b: true, sz: 36, after: 40 })
+      + docxPara(`佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''} 流程表`, { align: 'center', sz: 30, after: 120 })
+      + docxPara(`日期：${ev.event_date}　地點：${ev.location || ''}`, { sz: 24 })
+      + docxPara(`每人報告 ${cfg.report_min} 分鐘、評論 ${cfg.comment_min} 分鐘、換場 ${cfg.changeover_min} 分鐘　預計 ${t(presTimeToMin(cfg.first_start) ?? 540)} 開始，${t(end)} 結束`, { sz: 24 })
+      + (judges ? docxPara(`評審：${judges}`, { sz: 24 }) : '')
+      + docxPara('', { after: 60 }) + docxTable(widths, tr);
+    presDownloadBlob(await docxBuildBlob(body, false), `${ev.event_date}_流程表.docx`);
+    showToast('✅ 已下載流程表 Word');
+  } catch (e) { showToast('匯出失敗：' + e.message, 'error'); console.warn(e); }
+}
+async function presSchedExportExcel() {
+  const ev = PRES_CUR_EVENT, cfg = presSchedReadForm();
+  const { rows, end } = presSchedCompute(cfg, PRES_SCHED.parts);
+  const t = presMinToTime;
+  await presEnsureXLSX();
+  const aoa = [
+    [`佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''} 流程表`],
+    [`日期：${ev.event_date}　地點：${ev.location || ''}　每人報告 ${cfg.report_min} 分、評論 ${cfg.comment_min} 分、換場 ${cfg.changeover_min} 分　預計 ${t(presTimeToMin(cfg.first_start) ?? 540)}–${t(end)}`],
+    [],
+    ['序', '開始', '結束', '學號', '姓名', PRES_TITLE_LABEL[ev.type] || '題目', '報告時間', '評論時間'],
+  ];
+  rows.forEach(r => {
+    if (r.type === 'talk') aoa.push([r.no, t(r.rS), t(r.cE), r.p.students?.student_code || '', r.p.students?.name_zh || '', r.p.title_zh || '', `${t(r.rS)}–${t(r.rE)}`, `${t(r.rE)}–${t(r.cE)}`]);
+    else if (r.type === 'break') aoa.push(['', t(r.s), t(r.e), '', `${r.label}（${r.minutes} 分鐘）`, '', '', '']);
+    else aoa.push(['', t(r.s), t(r.e), '', '換場', '', '', '']);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [{wch:5},{wch:8},{wch:8},{wch:12},{wch:16},{wch:60},{wch:14},{wch:14}];
+  ws['!merges'] = [{ s:{r:0,c:0}, e:{r:0,c:7} }, { s:{r:1,c:0}, e:{r:1,c:7} }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, '流程表');
+  XLSX.writeFile(wb, `${ev.event_date}_流程表.xlsx`);
+}
+
+// ── 評審別表：Word / Excel（每位評審一頁／一張工作表）──
+async function presJudgeSummaryExportWord() {
+  try {
+    const d = await presFetchScoreSheetData(); if (!d) return;
+    const ev = PRES_CUR_EVENT, criteria = ev.score_criteria || [];
+    const label = await presSemLabel(ev);
+    const totalW = criteria.reduce((s, c) => s + (+c.weight || 0), 0);
+    const cw = 1100, fixed = 600 + 1500 + cw * criteria.length + 900 + 3000;
+    const widths = [600, 1500, Math.max(2200, 15138 - fixed), ...criteria.map(() => cw), 900, 3000];
+    let body = '';
+    d.judges.forEach((j, ji) => {
+      const tr = [{ header: true, cells: ['上場序', '學號\n姓名', PRES_TITLE_LABEL[ev.type] || '題目', ...criteria.map(c => `${c.name}\n配分 ${c.weight}`), '合計', '評語／備註'] }];
+      d.parts.forEach((p, i) => {
+        const ex = d.scoresByKey[`${p.id}_${j.id}`];
+        tr.push({ height: 760, cells: [String(i + 1), `${p.students?.student_code || ''}\n${p.students?.name_zh || ''}`, { t: p.title_zh || '', align: 'left' },
+          ...criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return sc != null ? String(presRound2(sc * (c.weight || 0) / 100)) : ''; }),
+          ex?.total_score != null ? String(presRound2(ex.total_score)) : '', { t: ex?.comment || '', align: 'left', sz: 18 }] });
+      });
+      body += docxPara(`${label ? label + ' ' : ''}佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''}評分別表`, { align: 'center', b: true, sz: 32, after: 80, pageBreakBefore: ji > 0 })
+        + docxPara(`評審老師：${j.name}　日期：${presRocDate(ev.event_date)}　（各項目填「配分」內的分數，合計滿分 ${totalW}）`, { sz: 22, after: 100 })
+        + docxTable(widths, tr)
+        + docxPara('評審老師簽名（日期）：＿＿＿＿＿＿＿＿＿＿＿＿＿＿', { align: 'right', sz: 24, before: 160 });
+    });
+    presDownloadBlob(await docxBuildBlob(body, true), `${ev.event_date}_評審別表.docx`);
+    showToast('✅ 已下載評審別表 Word');
+  } catch (e) { showToast('匯出失敗：' + e.message, 'error'); console.warn(e); }
+}
+async function presJudgeSummaryExportExcel() {
+  const d = await presFetchScoreSheetData(); if (!d) return;
+  const ev = PRES_CUR_EVENT, criteria = ev.score_criteria || [];
+  const label = await presSemLabel(ev);
+  await presEnsureXLSX();
+  const wb = XLSX.utils.book_new(), used = new Set();
+  const k = criteria.length, colL = i => XLSX.utils.encode_col(i);
+  d.judges.forEach(j => {
+    const aoa = [
+      [`${label ? label + ' ' : ''}佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''}評分別表`],
+      [`評審老師：${j.name}　日期：${presRocDate(ev.event_date)}　（各項目填「配分」內的分數）`],
+      [],
+      ['上場序', '學號', '姓名', PRES_TITLE_LABEL[ev.type] || '題目', ...criteria.map(c => `${c.name}（${c.weight}）`), '合計', '評語／備註'],
+    ];
+    d.parts.forEach((p, i) => {
+      const ex = d.scoresByKey[`${p.id}_${j.id}`];
+      aoa.push([i + 1, p.students?.student_code || '', p.students?.name_zh || '', p.title_zh || '',
+        ...criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return sc != null ? presRound2(sc * (c.weight || 0) / 100) : ''; }), '', ex?.comment || '']);
+    });
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    d.parts.forEach((p, i) => {
+      const rr = 5 + i, first = colL(4), last = colL(4 + k - 1), totC = colL(4 + k);
+      const ex = d.scoresByKey[`${p.id}_${j.id}`];
+      const has = ex?.total_score != null;
+      ws[`${totC}${rr}`] = { t: has ? 'n' : 's', v: has ? presRound2(ex.total_score) : '', f: `IF(COUNT(${first}${rr}:${last}${rr})=0,"",SUM(${first}${rr}:${last}${rr}))` };
+    });
+    ws['!cols'] = [{wch:8},{wch:12},{wch:10},{wch:50}, ...criteria.map(() => ({wch:16})), {wch:8},{wch:30}];
+    ws['!merges'] = [{ s:{r:0,c:0}, e:{r:0,c:4 + k + 1} }, { s:{r:1,c:0}, e:{r:1,c:4 + k + 1} }];
+    XLSX.utils.book_append_sheet(wb, ws, presSafeSheetName(j.name, used));
+  });
+  XLSX.writeFile(wb, `${ev.event_date}_評審別表.xlsx`);
+}
+
+// ── 總表：Word（Excel 已有）──
+async function presMasterSheetExportWord() {
+  try {
+    const ev = PRES_CUR_EVENT;
+    const { rows, criteria, title, hasGrade } = await presBuildMasterData();
+    const cw = 1700, fixed = 800 + 1500 + 1500 + 1100 + 900 + (hasGrade ? 900 : 0);
+    const widths = [800, 1500, 1500, ...criteria.map(() => Math.max(1100, Math.floor((15138 - fixed) / Math.max(criteria.length, 1)))), 1100, 900, ...(hasGrade ? [900] : [])];
+    const tr = [{ header: true, cells: ['上場序', '學號', '姓名', ...criteria.map(c => `${c.name}\n配分 ${c.weight}`), '總分', '名次', ...(hasGrade ? ['等第'] : [])] }];
+    rows.forEach(r => tr.push({ height: 560, cells: [String(r.no), r.p.students?.student_code || '', r.p.students?.name_zh || '',
+      ...criteria.map((c, ci) => r.pts ? String(r.pts[ci]) : ''), { t: r.total != null ? String(r.total) : '', b: true }, r.rank != null ? String(r.rank) : '',
+      ...(hasGrade ? [r.total != null ? presGetGradeLabel(r.total, ev.grade_levels) : ''] : [])] }));
+    const body = docxPara(title, { align: 'center', b: true, sz: 34, after: 80 })
+      + docxPara(`日期：${presRocDate(ev.event_date)}　（各項目為全體評審加權後平均，總分滿分 ${criteria.reduce((s, c) => s + (+c.weight || 0), 0)}）`, { sz: 22, after: 100 })
+      + docxTable(widths, tr)
+      + docxPara('製表人：＿＿＿＿＿＿＿＿＿＿', { sz: 24, before: 200 })
+      + docxPara('所長簽名：＿＿＿＿＿＿＿＿＿＿　　　　　　　　　　　　教育長簽名：＿＿＿＿＿＿＿＿＿＿', { sz: 24, before: 360 });
+    presDownloadBlob(await docxBuildBlob(body, true), `${ev.event_date}_評分總表.docx`);
+    showToast('✅ 已下載總表 Word');
+  } catch (e) { showToast('匯出失敗：' + e.message, 'error'); console.warn(e); }
 }
 
 /* ── 參加學生 ── */
@@ -20859,6 +21073,7 @@ async function presOpenScoreInput() {
     <div style="display:flex;align-items:center;gap:10px;margin:14px 0">
       <button class="btn btn-sec" onclick="renderPresentationEventDetail()">← 返回場次管理</button>
       <div style="font-size:15px;font-weight:600">輸入評分</div>
+      <button class="btn btn-sec btn-sm" onclick="presOpenScoreByStudent()">改依學生檢視</button>
       <select class="finput" id="pres-score-judge-sel" style="margin-left:auto;max-width:240px" onchange="presLoadScoreTable()">${judgeOpts}</select>
       <button class="btn btn-save" onclick="presSaveScores()">💾 儲存這位評審的評分</button>
     </div>
@@ -20931,6 +21146,105 @@ async function presSaveScores() {
     if (error) { showToast('儲存失敗：'+error.message,'error'); return; }
   }
   showToast(`✅ 已儲存 ${rows.length} 位學生的評分${skippedIds.length?`，${skippedIds.length}位整列空白沒填，視為尚未評分（不會用0分計入統計）`:''}`);
+}
+
+/* ── 依學生評分（v10.90）：切換學生，一次看到／編輯所有評審給這位同學的分數與總平均 ── */
+async function presOpenScoreByStudent(startPid) {
+  const { data: parts } = await sb.from('presentation_participants').select('*, students(student_code,name_zh)').eq('event_id', PRES_CUR_EVENT.id).order('sort_order');
+  const { data: judges } = await sb.from('presentation_judges').select('*').eq('event_id', PRES_CUR_EVENT.id).order('sort_order');
+  if (!parts?.length) { showToast('還沒有參加學生', 'error'); return; }
+  if (!judges?.length) { showToast('要先加評審才能輸入評分', 'error'); return; }
+  window.PRES_BYSTU = { parts, judges };
+  const opts = parts.map((p, i) => `<option value="${p.id}">${i + 1}. ${esc(p.students?.student_code || '')} ${esc(p.students?.name_zh || '')}</option>`).join('');
+  document.getElementById('thesis-events-wrap').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap">
+      <button class="btn btn-sec" onclick="renderPresentationEventDetail()">← 返回場次管理</button>
+      <div style="font-size:15px;font-weight:600">依學生評分</div>
+      <button class="btn btn-sec btn-sm" onclick="presByStuStep(-1)">◀ 上一位</button>
+      <select class="finput" id="pres-bystu-sel" style="max-width:260px" onchange="presLoadByStudent()">${opts}</select>
+      <button class="btn btn-sec btn-sm" onclick="presByStuStep(1)">下一位 ▶</button>
+      <button class="btn btn-sec btn-sm" onclick="presOpenScoreInput()">改依評審輸入</button>
+      <button class="btn btn-save" style="margin-left:auto" onclick="presSaveByStudent()">💾 儲存這位學生的評分</button>
+    </div>
+    <div id="pres-bystu-wrap">載入中…</div>`;
+  if (startPid && parts.some(p => p.id === startPid)) document.getElementById('pres-bystu-sel').value = startPid;
+  await presLoadByStudent();
+}
+
+function presByStuStep(d) {
+  const sel = document.getElementById('pres-bystu-sel');
+  const n = sel.selectedIndex + d;
+  if (n < 0 || n >= sel.options.length) { showToast(d < 0 ? '已經是第一位' : '已經是最後一位'); return; }
+  sel.selectedIndex = n;
+  presLoadByStudent();
+}
+
+async function presLoadByStudent() {
+  const pid = document.getElementById('pres-bystu-sel').value;
+  const { judges, parts } = window.PRES_BYSTU;
+  const p = parts.find(x => x.id === pid);
+  const criteria = PRES_CUR_EVENT.score_criteria || [];
+  const { data: existing } = await sb.from('presentation_scores').select('*').eq('participant_id', pid);
+  const byJudge = {};
+  (existing || []).forEach(s => { byJudge[s.judge_id] = s; });
+  const head = criteria.map(c => `<th>${esc(c.name)}<br><span style="font-size:11px;color:var(--ink3)">(${c.weight}%)</span></th>`).join('');
+  const rows = judges.map(j => {
+    const old = byJudge[j.id], os = old?.criteria_scores || [];
+    const cells = criteria.map((c, ci) => `<td><input type="number" min="0" max="100" class="finput pres-bs-input" data-jid="${j.id}" data-ci="${ci}" value="${os[ci]?.score ?? ''}" style="width:64px;text-align:center" oninput="presByStuRecalc()"></td>`).join('');
+    return `<tr data-jid="${j.id}">
+      <td style="text-align:left;white-space:nowrap">${esc(j.name)}${j.title ? '<br><span style="font-size:11px;color:var(--ink3)">' + esc(j.title) + '</span>' : ''}</td>
+      ${cells}
+      <td class="pres-bs-sub" style="font-weight:600">—</td>
+      <td><input class="finput pres-bs-comment" data-jid="${j.id}" value="${esc(old?.comment || '')}" placeholder="評語/鼓勵的話" style="width:200px;font-size:12px"></td>
+    </tr>`;
+  }).join('');
+  const avgCells = criteria.map((c, ci) => `<td class="pres-bs-avg" data-ci="${ci}" style="font-weight:600">—</td>`).join('');
+  document.getElementById('pres-bystu-wrap').innerHTML = `
+    <div style="margin-bottom:10px;font-size:14px"><b>${esc(p?.students?.student_code || '')} ${esc(p?.students?.name_zh || '')}</b>${p?.title_zh ? '　<span style="color:var(--ink3)">' + esc(p.title_zh) + '</span>' : ''}</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead><tr style="background:var(--cr3)"><th style="text-align:left">評審</th>${head}<th>加權小計</th><th>評語/鼓勵的話</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr style="background:var(--cr3)"><td style="text-align:left;font-weight:700">全體平均<br><span id="pres-bs-cnt" style="font-size:11px;font-weight:400;color:var(--ink3)"></span></td>${avgCells}<td id="pres-bs-total" style="font-weight:700;color:var(--red);font-size:15px">—</td><td></td></tr></tfoot>
+    </table>
+    <div style="font-size:12px;color:var(--ink3);margin-top:8px">每項輸入 0–100 分；整列空白＝該評審尚未評分，不計入平均。切換學生前請先按「儲存」。</div>
+    <style>#pres-bystu-wrap th,#pres-bystu-wrap td{border:1px solid var(--cr2);padding:8px}</style>`;
+  presByStuRecalc();
+}
+
+function presByStuRecalc() {
+  const criteria = PRES_CUR_EVENT.score_criteria || [];
+  const sums = criteria.map(() => 0); let n = 0, totSum = 0;
+  document.querySelectorAll('#pres-bystu-wrap tbody tr').forEach(tr => {
+    const ins = [...tr.querySelectorAll('.pres-bs-input')];
+    const blank = ins.every(i => i.value.trim() === '');
+    const sub = tr.querySelector('.pres-bs-sub');
+    if (blank) { sub.textContent = '—'; return; }
+    let t = 0;
+    ins.forEach((inp, ci) => { const v = +inp.value || 0; sums[ci] += v; t += v * (criteria[ci].weight / 100); });
+    sub.textContent = t.toFixed(1); n++; totSum += t;
+  });
+  document.querySelectorAll('.pres-bs-avg').forEach(td => { td.textContent = n ? (sums[+td.dataset.ci] / n).toFixed(1) : '—'; });
+  const tot = document.getElementById('pres-bs-total'); if (tot) tot.textContent = n ? (totSum / n).toFixed(2) : '—';
+  const cnt = document.getElementById('pres-bs-cnt'); if (cnt) cnt.textContent = `已評 ${n} / ${document.querySelectorAll('#pres-bystu-wrap tbody tr').length} 位評審`;
+}
+
+async function presSaveByStudent() {
+  const pid = document.getElementById('pres-bystu-sel').value;
+  const criteria = PRES_CUR_EVENT.score_criteria || [];
+  const rows = [], blankJudges = [];
+  document.querySelectorAll('#pres-bystu-wrap tbody tr').forEach(tr => {
+    const jid = tr.dataset.jid;
+    const ins = [...tr.querySelectorAll('.pres-bs-input')];
+    if (ins.every(i => i.value.trim() === '')) { blankJudges.push(jid); return; }
+    const criteria_scores = ins.map((inp, ci) => ({ name: criteria[ci].name, max: criteria[ci].weight, score: +inp.value || 0 }));
+    const total_score = criteria_scores.reduce((s, c) => s + c.score * (c.max / 100), 0);
+    rows.push({ participant_id: pid, judge_id: jid, criteria_scores, total_score, comment: tr.querySelector('.pres-bs-comment')?.value || '' });
+  });
+  if (rows.length) {
+    const { error } = await sb.from('presentation_scores').upsert(rows, { onConflict: 'participant_id,judge_id' });
+    if (error) { showToast('儲存失敗：' + error.message, 'error'); return; }
+  }
+  showToast(`✅ 已儲存 ${rows.length} 位評審的評分${blankJudges.length ? `，${blankJudges.length} 位整列空白視為尚未評分` : ''}`);
 }
 
 /* ── 統計與排名 ── */
@@ -21116,33 +21430,124 @@ async function presExportStatsExcel() {
 }
 
 // 總表 → 下載Excel（含所長/教育長簽名留白列）
-async function presExportMasterSheetExcel() {
-  const { data: parts } = await sb.from('presentation_participants').select('*, students(student_code,name_zh)').eq('event_id', PRES_CUR_EVENT.id).order('sort_order');
+// ── 總表／別表共用（v10.88）──
+// 分數換算：系統輸入的是「每個評分項目 0～100 分」，各項目依設定的權重(%)加權，所以「項目得分(配分內)」＝輸入分數 × 權重/100；
+// 總表各項目＝全體評審「加權後項目得分」的平均，總分＝各項目相加（滿分 100，等於設定的權重總和），所有評審權重一致，不分組。
+function presRocDate(d) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+  return m ? `${+m[1]-1911}/${+m[2]}/${+m[3]}` : (d || '');
+}
+async function presSemLabel(ev) {
+  if (!ev?.semester_id) return '';
+  const { data } = await sb.from('semesters').select('label').eq('id', ev.semester_id).maybeSingle();
+  return data?.label || '';
+}
+async function presBuildMasterData() {
+  const ev = PRES_CUR_EVENT;
+  const { data: parts } = await sb.from('presentation_participants').select('*, students(student_code,name_zh)').eq('event_id', ev.id).order('sort_order');
   const { data: scores } = await sb.from('presentation_scores').select('*').in('participant_id', (parts||[]).map(p=>p.id));
-  const criteria = PRES_CUR_EVENT.score_criteria || [];
-  const stats = (parts||[]).map(p => {
-    const my = (scores||[]).filter(s=>s.participant_id===p.id);
+  const criteria = ev.score_criteria || [];
+  const rows = (parts||[]).map((p, i) => {
+    const my = (scores||[]).filter(s => s.participant_id === p.id);
     const n = my.length;
-    const critAvgs = criteria.map((c,ci) => n ? my.reduce((s,sc)=>s+(sc.criteria_scores[ci]?.score||0),0)/n : 0);
-    const totalAvg = n ? my.reduce((s,sc)=>s+(sc.total_score||0),0)/n : 0;
-    return { p, critAvgs, totalAvg };
+    const pts = n ? criteria.map((c, ci) => presRound2(my.reduce((s, sc) => s + (sc.criteria_scores?.[ci]?.score || 0) * ((c.weight || 0) / 100), 0) / n)) : null;
+    const total = n ? presRound2(pts.reduce((a, b) => a + b, 0)) : null;
+    return { no: i + 1, p, n, pts, total, rank: null };
   });
-  stats.sort((a,b)=>b.totalAvg-a.totalAvg);
-  stats.forEach((s,i)=>s.rank=i+1);
+  const scored = rows.filter(r => r.total != null);
+  rows.forEach(r => { if (r.total != null) r.rank = 1 + scored.filter(o => o.total > r.total).length; });
+  const label = await presSemLabel(ev);
+  const title = `${label ? label + ' ' : ''}佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''}評分總表`;
+  return { rows, criteria, title, hasGrade: !!(ev.grade_levels && ev.grade_levels.length) };
+}
 
+// 總表（Excel）：依上場序，沒有分數的列留空白（可先印出來手寫），總分／名次用公式，之後手動補分數也會自動算
+async function presExportMasterSheetExcel() {
+  const ev = PRES_CUR_EVENT;
+  const { rows, criteria, title, hasGrade } = await presBuildMasterData();
   await presEnsureXLSX();
-  const header = ['學號','姓名', ...criteria.map(c=>c.name), '總分','等第','名次'];
-  const rows = [
-    [`${PRES_TYPE_LABEL[PRES_CUR_EVENT.type]} 評分總表（${PRES_CUR_EVENT.event_date}）`],
-    header,
-    ...stats.map(s => [s.p.students?.student_code||'', s.p.students?.name_zh||'', ...s.critAvgs.map(v=>presRound2(v)), presRound2(s.totalAvg), presGetGradeLabel(s.totalAvg, PRES_CUR_EVENT.grade_levels), s.rank]),
-    [],
-    ['所長簽名：', '', '', '', '', '教育長簽名：']
+  const k = criteria.length;
+  const colL = i => XLSX.utils.encode_col(i);
+  const first = colL(3), last = colL(3 + k - 1), totC = colL(3 + k), rankC = colL(4 + k);
+  const startRow = 5, endRow = startRow + rows.length - 1;
+  const ncol = 5 + k + (hasGrade ? 1 : 0);
+  const aoa = [
+    [title], [`日期: ${presRocDate(ev.event_date)}`],
+    ['', '', '', '評分項目（各項目為全體評審加權後平均）'],
+    ['上場序', '學號', '姓名', ...criteria.map(c => `${c.name}（${c.weight}）`), '總分', '名次', ...(hasGrade ? ['等第'] : [])],
   ];
-  const ws = XLSX.utils.aoa_to_sheet(rows);
+  rows.forEach(r => aoa.push([r.no, r.p.students?.student_code || '', r.p.students?.name_zh || '', ...criteria.map((c, ci) => r.pts ? r.pts[ci] : ''), '', '', ...(hasGrade ? [''] : [])]));
+  aoa.push([], ['製表人:'], [], ['所長簽名：', '', '', '', '', '教育長簽名：']);
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  rows.forEach((r, i) => {
+    const rr = startRow + i;
+    ws[`${totC}${rr}`] = { t: r.total != null ? 'n' : 's', v: r.total != null ? r.total : '', f: `IF(COUNT(${first}${rr}:${last}${rr})=0,"",SUM(${first}${rr}:${last}${rr}))` };
+    ws[`${rankC}${rr}`] = { t: r.rank != null ? 'n' : 's', v: r.rank != null ? r.rank : '', f: `IF(${totC}${rr}="","",RANK(${totC}${rr},${totC}$${startRow}:${totC}$${endRow}))` };
+    if (hasGrade) ws[`${colL(5 + k)}${rr}`] = { t: 's', v: r.total != null ? presGetGradeLabel(r.total, ev.grade_levels) : '' };
+  });
+  ws['!merges'] = [{ s:{r:0,c:0}, e:{r:0,c:ncol-1} }, { s:{r:2,c:3}, e:{r:2,c:3+k-1} }];
+  ws['!cols'] = [{wch:8},{wch:12},{wch:10}, ...criteria.map(() => ({wch:18})), {wch:8},{wch:8}, ...(hasGrade ? [{wch:8}] : [])];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, '評分總表');
-  XLSX.writeFile(wb, `${PRES_CUR_EVENT.event_date}_評分總表.xlsx`);
+  XLSX.writeFile(wb, `${ev.event_date}_評分總表.xlsx`);
+}
+
+// 總表（列印）：同上，依上場序、無分數留空白，含製表人／所長／教育長簽名
+async function printPresentationMasterSheet() {
+  const ev = PRES_CUR_EVENT;
+  const { rows, criteria, title, hasGrade } = await presBuildMasterData();
+  const head = criteria.map(c => `<th>${esc(c.name)}<br><span class="sm">配分 ${c.weight}</span></th>`).join('');
+  const body = rows.map(r => `<tr><td>${r.no}</td><td>${esc(r.p.students?.student_code||'')}</td><td>${esc(r.p.students?.name_zh||'')}</td>
+    ${criteria.map((c, ci) => `<td>${r.pts ? r.pts[ci] : ''}</td>`).join('')}
+    <td><strong>${r.total != null ? r.total : ''}</strong></td><td>${r.rank != null ? r.rank : ''}</td>${hasGrade ? `<td>${r.total != null ? esc(presGetGradeLabel(r.total, ev.grade_levels)) : ''}</td>` : ''}</tr>`).join('');
+  const css = [
+    'body{font-family:"標楷體",serif;margin:25px 30px;font-size:14px}',
+    'h2{text-align:center;font-size:18px;margin:0 0 6px}','.info{margin:2px 0 8px}',
+    'table{width:100%;border-collapse:collapse}',
+    'th,td{border:1px solid #333;padding:9px 8px;text-align:center}','th{background:#f0f0f0}','.sm{font-size:11px;font-weight:normal}',
+    '.maker{margin-top:14px}','.sign-row{display:flex;justify-content:space-around;margin-top:46px;font-size:15px}',
+    '@page{margin:1.5cm;size:A4 landscape}'
+  ].join('');
+  const html = '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>評分總表</title><sty'+'le>'+css+'</sty'+'le></he'+'ad><bo'+'dy>'
+    + `<h2>${esc(title)}</h2><div class="info">日期：${esc(presRocDate(ev.event_date))}　（各項目為全體評審加權後平均，總分滿分 ${criteria.reduce((s,c)=>s+(+c.weight||0),0)}）</div>`
+    + `<table><thead><tr><th style="width:56px">上場序</th><th style="width:100px">學號</th><th style="width:90px">姓名</th>${head}<th style="width:70px">總分</th><th style="width:60px">名次</th>${hasGrade?'<th style="width:60px">等第</th>':''}</tr></thead><tbody>${body}</tbody></table>`
+    + `<div class="maker">製表人：＿＿＿＿＿＿＿＿＿＿</div>`
+    + `<div class="sign-row"><div>所長簽名：＿＿＿＿＿＿＿＿＿＿</div><div>教育長簽名：＿＿＿＿＿＿＿＿＿＿</div></div>`
+    + '<scr'+'ipt>window.onload=()=>window.print()<\/scr'+'ipt></bo'+'dy></ht'+'ml>';
+  const w = window.open('', '_blank'); w.document.write(html); w.document.close();
+}
+
+// 評審別表：每位評審一張，列出全部發表同學，評審在同一張表上一次評完（得分填「配分內」的分數）；已有分數會帶入
+async function printPresentationJudgeSummary() {
+  const d = await presFetchScoreSheetData(); if (!d) return;
+  const ev = PRES_CUR_EVENT, criteria = ev.score_criteria || [];
+  const label = await presSemLabel(ev);
+  const totalW = criteria.reduce((s, c) => s + (+c.weight || 0), 0);
+  const head = criteria.map(c => `<th>${esc(c.name)}<br><span class="sm">配分 ${c.weight}</span></th>`).join('');
+  const sheet = j => {
+    const rows = d.parts.map((p, i) => {
+      const ex = d.scoresByKey[`${p.id}_${j.id}`];
+      const cells = criteria.map((c, ci) => { const sc = ex?.criteria_scores?.[ci]?.score; return `<td>${sc != null ? presRound2(sc * (c.weight || 0) / 100) : ''}</td>`; }).join('');
+      return `<tr><td>${i+1}</td><td class="nw">${esc(p.students?.student_code||'')}<br>${esc(p.students?.name_zh||'')}</td><td class="l">${esc(p.title_zh||'')}</td>${cells}<td>${ex?.total_score != null ? presRound2(ex.total_score) : ''}</td><td class="l cm">${esc(ex?.comment||'')}</td></tr>`;
+    }).join('');
+    return `<div class="sheet"><h2>${esc((label ? label + ' ' : '') + '佛法應用研究所 ' + (PRES_TYPE_LABEL[ev.type]||'') + '評分別表')}</h2>
+      <div class="info">評審老師：<strong>${esc(j.name)}</strong>　日期：${esc(presRocDate(ev.event_date))}　（各項目填「配分」內的分數，合計滿分 ${totalW}）</div>
+      <table><thead><tr><th style="width:40px">上場序</th><th style="width:92px">學號<br>姓名</th><th>${esc(PRES_TITLE_LABEL[ev.type]||'題目')}</th>${head}<th style="width:56px">合計</th><th style="width:190px">評語／備註</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="sign">評審老師簽名（日期）：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div></div>`;
+  };
+  const css = [
+    'body{font-family:"標楷體",serif;margin:18px 24px;font-size:12.5px}',
+    '.sheet+.sheet{page-break-before:always}','h2{text-align:center;font-size:17px;margin:0 0 6px}','.info{margin:2px 0 8px}',
+    'table{width:100%;border-collapse:collapse}',
+    'th,td{border:1px solid #333;padding:6px 6px;text-align:center}','td{height:38px}','th{background:#f0f0f0}',
+    '.sm{font-size:10.5px;font-weight:normal}','td.l{text-align:left}','.nw{white-space:nowrap}','.cm{font-size:11px}',
+    '.sign{margin-top:16px;text-align:right;font-size:14px}',
+    '@page{margin:1.2cm;size:A4 landscape}'
+  ].join('');
+  const html = '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>評審別表</title><sty'+'le>'+css+'</sty'+'le></he'+'ad><bo'+'dy>'
+    + d.judges.map(sheet).join('')
+    + '<scr'+'ipt>window.onload=()=>window.print()<\/scr'+'ipt></bo'+'dy></ht'+'ml>';
+  const w = window.open('', '_blank'); w.document.write(html); w.document.close();
 }
 
 // 匯出所有評分明細(Excel)：每一列是一位學生×一位評審的完整紀錄，含各項分數+小計+評語，供留存/分析用
@@ -21237,44 +21642,6 @@ async function printPresentationScoreSheetsByJudge() {
   const w = window.open('','_blank'); w.document.write(html); w.document.close();
 }
 
-// 總表：每位同學一列，各評分項目平均分+總分+名次，下方留所長/教育長簽名
-async function printPresentationMasterSheet() {
-  const { data: parts } = await sb.from('presentation_participants').select('*, students(student_code,name_zh)').eq('event_id', PRES_CUR_EVENT.id).order('sort_order');
-  const { data: scores } = await sb.from('presentation_scores').select('*').in('participant_id', (parts||[]).map(p=>p.id));
-  const criteria = PRES_CUR_EVENT.score_criteria || [];
-  const stats = (parts||[]).map(p => {
-    const my = (scores||[]).filter(s=>s.participant_id===p.id);
-    const n = my.length;
-    const critAvgs = criteria.map((c,ci) => n ? my.reduce((s,sc)=>s+(sc.criteria_scores[ci]?.score||0),0)/n : 0);
-    const totalAvg = n ? my.reduce((s,sc)=>s+(sc.total_score||0),0)/n : 0;
-    return { p, critAvgs, totalAvg };
-  });
-  stats.sort((a,b)=>b.totalAvg-a.totalAvg);
-  stats.forEach((s,i)=>s.rank=i+1);
-
-  const head = criteria.map(c=>`<th>${esc(c.name)}</th>`).join('');
-  const rows = stats.map(s => `<tr>
-    <td>${s.p.students?.student_code||''}</td><td>${s.p.students?.name_zh||''}</td>
-    ${s.critAvgs.map(v=>`<td>${presRound2(v)}</td>`).join('')}
-    <td>${presRound2(s.totalAvg)}</td><td>${presGetGradeLabel(s.totalAvg, PRES_CUR_EVENT.grade_levels)}</td><td>${s.rank}</td>
-  </tr>`).join('');
-
-  const css = [
-    'body{font-family:"標楷體",serif;margin:25px 30px;font-size:13px}',
-    'h2{text-align:center;font-size:17px;margin-bottom:14px}',
-    'table{width:100%;border-collapse:collapse;margin-bottom:30px}',
-    'th,td{border:1px solid #333;padding:7px 10px;text-align:center}',
-    'th{background:#f0f0f0}',
-    '.sign-row{display:flex;justify-content:space-around;margin-top:60px;font-size:14px}',
-    '@page{margin:1.5cm;size:A4 landscape}'
-  ].join('');
-  const html = '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>評分總表</title><sty'+'le>'+css+'</sty'+'le></he'+'ad><bo'+'dy>'
-    + `<h2>${PRES_TYPE_LABEL[PRES_CUR_EVENT.type]} 評分總表（${PRES_CUR_EVENT.event_date}）</h2>`
-    + `<table><thead><tr><th>學號</th><th>姓名</th>${head}<th>總分</th><th>等第</th><th>名次</th></tr></thead><tbody>${rows}</tbody></table>`
-    + `<div class="sign-row"><div>所長簽名：＿＿＿＿＿＿＿＿＿＿</div><div>教育長簽名：＿＿＿＿＿＿＿＿＿＿</div></div>`
-    + '<scr'+'ipt>window.onload=()=>window.print()<\/scr'+'ipt></bo'+'dy></ht'+'ml>';
-  const w = window.open('','_blank'); w.document.write(html); w.document.close();
-}
 
 /* ── 評分匯入（Excel，依評審，每位評審一份檔，含對每位同學的評語） ── */
 async function presDownloadScoreTemplate() {
