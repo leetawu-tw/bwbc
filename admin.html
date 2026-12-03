@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.94 2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.96 2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -11519,8 +11519,17 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
   {
+    version: 'v10.96', date: '2026-12-03',
+    items: [
+      '成績彙總新增「二選一」欄：顯示該生是否已完成二選一課程——✅已完成（至少一門二選一課已送出成績且及格）／⏳修習中（已選二選一但還沒有及格成績）／尚未選修；可排序，滑鼠移到格子上顯示課名；不受「學期範圍」影響（一律累計全部學期）。「📥 匯出Excel」新增「二選一」「二選一課程」兩欄；「📦 全部成績單PDF」「📊 全部成績單Excel」每位同學的成績單表頭新增「二選一課程」一列（單人成績單PDF／Excel同步）',
+      '二選一的判定沿用「選課完成度總覽」的規則（課程的選修別＋開課覆寫，依該生屆別解析為「二選一」）'
+    ]
+  },
+  {
     version: 'v10.94', date: '2026-12-02',
     items: [
+      '個別評分表「合計」列：「總分：」改為靠左、後方整段留白供評審手寫（原本只在加權得分欄寫「總分」二字）；已有分數則顯示「總分：80」',
+      '個別評分表（列印與 Word）新增「評分重點」欄（位在權重之後，比照原紙本）：每個評分項目可在「設定評分項目/權重」填評分重點；沒填時，名稱為「研究背景與動機／文獻回顧與理論基礎／研究設計／佛法應用與跨域整合能力」者自動套用上學期紙本的重點文字（存檔後會一併存入該場次）',
       '簽到表第三張「工作人員與來賓（空白）」新增「用餐」欄（列印與 Word）；工作人員新增／編輯多一個「用餐」欄位，會帶入簽到表',
       '發表會「參加學生」可用滑鼠拖曳調整上場順序：按住卡片上的 ⠿ 把手拖到想要的位置，放開即自動儲存；每張卡片顯示上場序號。流程安排、評分表、評審別表、總表、簽到表等都依這個順序（有調整後請重新開啟流程安排視窗）',
       '修正場次開始時間與流程安排「第一位開始時間」兩邊不一致：流程安排儲存時一併更新場次開始時間（簽到表等才會顯示相同時間）；編輯場次資訊改時間時，已有的流程設定一併同步；編輯儲存後若資料庫沒有實際更新任何資料會明確提示（不再誤報「已更新」）',
@@ -21037,22 +21046,40 @@ async function openCreateShareLinkModal() {
 }
 
 /* ── 列印：評分表 / 簽到表 ── */
+/* ── 評分重點（v10.94）：每個評分項目可有一段「評分重點」文字，印在評分表上；沒填時，名稱符合預設四項者自動套用預設重點 ── */
+const PRES_DEFAULT_FOCUS = {
+  '研究背景與動機': '題目聚焦、問題清楚、具學術與應用價值',
+  '文獻回顧與理論基礎': '文獻鋪陳、研究缺口、理論架構',
+  '研究設計': '方法合理、流程清楚、分析可行',
+  '佛法應用與跨域整合能力': '佛法與當代議題連結、跨域整合、研究特色'
+};
+function presCriterionFocus(c) {
+  if (c && typeof c.focus === 'string') return c.focus;
+  return PRES_DEFAULT_FOCUS[c?.name] || '';
+}
+function presAddCritRow() {
+  document.getElementById('pres-crit-rows').insertAdjacentHTML('beforeend', `<div class="pres-crit-row" style="margin-bottom:8px"><div style="display:flex;gap:8px;margin-bottom:4px;align-items:center"><input class="finput pres-crit-name" placeholder="評分項目名稱" style="flex:1"><input class="finput pres-crit-weight" type="number" placeholder="權重%" style="width:90px"><button class="btn-del btn btn-sm" onclick="this.closest('.pres-crit-row').remove()">✕</button></div><input class="finput pres-crit-focus" placeholder="評分重點（印在評分表上，可留空）" style="font-size:12.5px"></div>`);
+}
 /* ── 評分項目/權重設定 ── */
 function presEditCriteria() {
   const criteria = PRES_CUR_EVENT.score_criteria || [];
-  const rowHtml = (c,i) => `<div class="pres-crit-row" data-i="${i}" style="display:flex;gap:8px;margin-bottom:6px;align-items:center">
-    <input class="finput pres-crit-name" value="${esc(c.name||'')}" placeholder="評分項目名稱" style="flex:1">
-    <input class="finput pres-crit-weight" type="number" value="${c.weight||0}" placeholder="權重%" style="width:90px">
-    <button class="btn-del btn btn-sm" onclick="this.parentElement.remove()">✕</button>
+  const rowHtml = (c,i) => `<div class="pres-crit-row" data-i="${i}" style="margin-bottom:8px">
+    <div style="display:flex;gap:8px;margin-bottom:4px;align-items:center">
+      <input class="finput pres-crit-name" value="${esc(c.name||'')}" placeholder="評分項目名稱" style="flex:1">
+      <input class="finput pres-crit-weight" type="number" value="${c.weight||0}" placeholder="權重%" style="width:90px">
+      <button class="btn-del btn btn-sm" onclick="this.closest('.pres-crit-row').remove()">✕</button>
+    </div>
+    <input class="finput pres-crit-focus" value="${esc(presCriterionFocus(c))}" placeholder="評分重點（印在評分表上，可留空）" style="font-size:12.5px">
   </div>`;
   const html = `
     <div style="font-size:12.5px;color:var(--ink3);margin-bottom:10px">權重總和建議是100，存檔前會幫你檢查加總。</div>
     <div id="pres-crit-rows">${criteria.map(rowHtml).join('')}</div>
-    <button class="btn btn-sec btn-sm" style="margin-top:6px" onclick="document.getElementById('pres-crit-rows').insertAdjacentHTML('beforeend','<div class=\\'pres-crit-row\\' style=\\'display:flex;gap:8px;margin-bottom:6px\\'><input class=\\'finput pres-crit-name\\' placeholder=\\'評分項目名稱\\' style=\\'flex:1\\'><input class=\\'finput pres-crit-weight\\' type=\\'number\\' placeholder=\\'權重%\\' style=\\'width:90px\\'><button class=\\'btn-del btn btn-sm\\' onclick=\\'this.parentElement.remove()\\'>✕</button></div>')">＋ 新增項目</button>`;
+    <button class="btn btn-sec btn-sm" style="margin-top:6px" onclick="presAddCritRow()">＋ 新增項目</button>`;
   presShowSimpleModal('設定評分項目/權重', html, async () => {
     const names = Array.from(document.querySelectorAll('.pres-crit-name')).map(i=>i.value.trim());
     const weights = Array.from(document.querySelectorAll('.pres-crit-weight')).map(i=>+i.value||0);
-    const newCriteria = names.map((n,i)=>({name:n, weight:weights[i]})).filter(c=>c.name);
+    const focuses = Array.from(document.querySelectorAll('.pres-crit-focus')).map(i=>i.value.trim());
+    const newCriteria = names.map((n,i)=>({name:n, weight:weights[i], focus:focuses[i]||''})).filter(c=>c.name);
     if (!newCriteria.length) { showToast('至少要有一個評分項目','error'); return false; }
     const total = newCriteria.reduce((s,c)=>s+c.weight,0);
     if (total !== 100) { if (!confirm(`目前權重加總是${total}，不是100，要繼續存嗎？`)) return false; }
@@ -21646,19 +21673,19 @@ async function presExportRawScoresExcel() {
 
 // 共用：產生評分表的列印HTML（一份是一位學生×一位評審），評語預先帶入已存的分數紀錄（如果有）
 function presBuildScoreSheetsHtml(parts, judges, scoresByKey, pairs) {
-  const criteria = (PRES_CUR_EVENT.score_criteria||[]).map(c=>[c.name, c.weight]);
+  const criteria = (PRES_CUR_EVENT.score_criteria||[]).map(c=>[c.name, c.weight, presCriterionFocus(c)]);
   const totalWeight = criteria.reduce((s,c)=>s+c[1],0);
   const sheetHtml = (p, j) => {
     const existing = scoresByKey[`${p.id}_${j.id}`];
     const crit_scores = existing?.criteria_scores || [];
-    const critRows = criteria.map(([n,w],ci)=>{ const sc = crit_scores[ci]?.score; return `<tr><td>${n}</td><td>${w}%</td><td>${sc ?? ''}</td><td>${sc != null ? presRound2(sc*w/100) : ''}</td><td></td></tr>`; }).join('');
+    const critRows = criteria.map(([n,w,f],ci)=>{ const sc = crit_scores[ci]?.score; return `<tr><td>${n}</td><td>${w}%</td><td class="fc">${esc(f||'')}</td><td>${sc ?? ''}</td><td>${sc != null ? presRound2(sc*w/100) : ''}</td><td></td></tr>`; }).join('');
     return `
     <div class="score-sheet">
       <h2>佛法應用研究所${PRES_TYPE_LABEL[PRES_CUR_EVENT.type]||''}評分表</h2>
       <div class="info">學號：${p.students?.student_code||''}　學生姓名：${p.students?.name_zh||''}　評審：${esc(j.name)}　日期：${PRES_CUR_EVENT.event_date}</div>
       <div class="info2">${PRES_TITLE_LABEL[PRES_CUR_EVENT.type]||'題目'}：${esc(p.title_zh||'')}<br>${p.advisor_name ? '指導教授：' + esc(p.advisor_name) : '指導教授：＿＿＿＿＿＿＿＿＿＿＿＿'}</div>
-      <table><thead><tr><th>評分項目</th><th>權重</th><th>得分<br><span style="font-size:11px;font-weight:normal">(滿分100)</span></th><th>加權得分</th><th>備註</th></tr></thead>
-      <tbody>${critRows}<tr><td>合計</td><td>${totalWeight}%</td><td></td><td>${existing?.total_score!=null?presRound2(existing.total_score):'總分'}</td><td></td></tr></tbody></table>
+      <table><thead><tr><th>評分項目</th><th>權重</th><th>評分重點</th><th>得分<br><span style="font-size:11px;font-weight:normal">(滿分100)</span></th><th>加權得分</th><th>備註</th></tr></thead>
+      <tbody>${critRows}<tr><td>合計</td><td>${totalWeight}%</td><td colspan="4" class="tl"><b>總分：${existing?.total_score!=null?presRound2(existing.total_score):''}</b></td></tr></tbody></table>
       <div class="comment">評審老師評語／給同學的鼓勵的話：<div class="comment-text">${esc(existing?.comment||'')}</div></div>
       <div class="sign">　　　　　　　　　　　　　　　　　　　　　　　簽名（日期）</div>
     </div>`;
@@ -21672,6 +21699,8 @@ function presBuildScoreSheetsHtml(parts, judges, scoresByKey, pairs) {
     'table{width:100%;border-collapse:collapse;margin:14px 0}',
     'th,td{border:1px solid #333;padding:6px 10px;text-align:center}',
     'th{background:#f0f0f0}',
+    'td.fc{text-align:left;font-size:12px}',
+    'td.tl{text-align:left}',
     '.comment{margin-top:16px;border:1px solid #333;min-height:80px;padding:6px}',
     '.comment-text{margin-top:6px;white-space:pre-wrap}',
     '.sign{margin-top:30px;text-align:right}',
@@ -21750,16 +21779,16 @@ async function presScoreSheetsExportWord(mode) {
     const pairs = [];
     if (mode === 'judge') d.judges.forEach(j => d.parts.forEach(p => { if (!presIsRecused(p, j)) pairs.push([p, j]); }));
     else d.parts.forEach(p => d.judges.forEach(j => { if (!presIsRecused(p, j)) pairs.push([p, j]); })); // 迴避原則
-    const widths = [3200, 1300, 2000, 1800, 1906];
+    const widths = [2200, 900, 3000, 1400, 1300, 1406];
     let body = '';
     pairs.forEach(([p, j], i) => {
       const ex = d.scoresByKey[`${p.id}_${j.id}`], cs = ex?.criteria_scores || [];
-      const tr = [{ header: true, cells: ['評分項目', '權重', '得分\n(滿分100)', '加權得分', '備註'] }];
+      const tr = [{ header: true, cells: ['評分項目', '權重', '評分重點', '得分\n(滿分100)', '加權得分', '備註'] }];
       criteria.forEach((c, ci) => {
         const sc = cs[ci]?.score;
-        tr.push({ height: 640, cells: [{ t: c.name, align: 'left' }, `${c.weight}%`, sc != null ? String(sc) : '', sc != null ? String(presRound2(sc * (c.weight || 0) / 100)) : '', ''] });
+        tr.push({ height: 640, cells: [{ t: c.name, align: 'left' }, `${c.weight}%`, { t: presCriterionFocus(c), align: 'left', sz: 18 }, sc != null ? String(sc) : '', sc != null ? String(presRound2(sc * (c.weight || 0) / 100)) : '', ''] });
       });
-      tr.push({ height: 640, cells: [{ t: '合計', b: true }, `${totalW}%`, '', { t: ex?.total_score != null ? String(presRound2(ex.total_score)) : '總分', b: true }, ''] });
+      tr.push({ height: 640, cells: [{ t: '合計', b: true }, `${totalW}%`, { t: '總分：' + (ex?.total_score != null ? String(presRound2(ex.total_score)) : ''), b: true, align: 'left', span: 4 }] });
       body += docxPara(`佛法應用研究所${PRES_TYPE_LABEL[ev.type] || ''}評分表`, { align: 'center', b: true, sz: 34, after: 200, pageBreakBefore: i > 0 })
         + docxPara(`學號：${p.students?.student_code || ''}　學生姓名：${p.students?.name_zh || ''}　評審：${j.name}　日期：${ev.event_date}`, { sz: 24, after: 100 })
         + docxPara(`${PRES_TITLE_LABEL[ev.type] || '題目'}：${p.title_zh || ''}`, { sz: 24, after: 100 })
@@ -24106,12 +24135,20 @@ async function loadGradeSummaryTable() {
       .eq('status','confirmed').in('student_id', studentIds);
     const enrollOfferingIds = [...new Set((allEnrolls||[]).map(e=>e.offering_id))];
     let enrollCreditsMap = {};
+    const goEnrolled = {}; // student_id -> Set(二選一課名)
     if (enrollOfferingIds.length) {
-      const { data: enrollOffs } = await sb.from('course_offerings').select('id,course_id').in('id', enrollOfferingIds);
+      const { data: enrollOffs } = await sb.from('course_offerings').select('id,course_id,req_type_overrides').in('id', enrollOfferingIds);
       const enrollCourseIds = [...new Set((enrollOffs||[]).map(o=>o.course_id))];
-      const { data: enrollCourses } = await sb.from('courses').select('id,credits').in('id', enrollCourseIds);
+      const { data: enrollCourses } = await sb.from('courses').select('id,credits,req_type,name_zh').in('id', enrollCourseIds);
       const creditByCourseId = {}; (enrollCourses||[]).forEach(c=>creditByCourseId[c.id]=c.credits);
       (enrollOffs||[]).forEach(o => { enrollCreditsMap[o.id] = creditByCourseId[o.course_id] || 0; });
+      // 二選一（v10.96）：該生「已選修」的二選一課程（不受學期範圍影響；以選課記錄為準，之後再依成績判斷是否已完成）
+      const enrCourseById = {}; (enrollCourses||[]).forEach(c=>enrCourseById[c.id]=c);
+      const offById = {}; (enrollOffs||[]).forEach(o=>offById[o.id]=o);
+      (allEnrolls||[]).forEach(e => {
+        const o = offById[e.offering_id], c = o && enrCourseById[o.course_id]; if (!c) return;
+        if (resolveReqType(c.req_type||'', o.req_type_overrides, parseInt(cohort)) === 'go') (goEnrolled[e.student_id] ||= new Set()).add(c.name_zh || c.id);
+      });
     }
     const enrolledCountByStudent = {};
     (allEnrolls||[]).forEach(e => {
@@ -24133,6 +24170,16 @@ async function loadGradeSummaryTable() {
       const semLabelMap = {}; (semRows||[]).forEach(s=>semLabelMap[s.id]=s.label);
       (offs||[]).forEach(o => { offMap[o.id] = { ...o, course: cMap[o.course_id], semLabel: semLabelMap[o.semester_id] }; });
     }
+
+    // 3b) 二選一完成狀態（v10.96，累計全部學期、不受「學期範圍」影響）：
+    //     已完成＝至少一門二選一課程已送出成績且及格；修習中＝已選二選一但還沒有及格成績（含尚未送出成績／不及格）；尚未選修＝沒選過
+    const goDone = {}; // student_id -> Set(課名)
+    (entries||[]).forEach(e => {
+      const off = offMap[e.offering_id]; if (!off?.course) return;
+      if (resolveReqType(off.course.req_type||'', off.req_type_overrides, parseInt(cohort)) !== 'go') return;
+      if (e.grade_label === '不及格') return;
+      (goDone[e.student_id] ||= new Set()).add(off.course.name_zh || off.course.code || '');
+    });
 
     // 4) 依學期範圍篩選
     const filtered = (entries||[]).filter(e => {
@@ -24192,6 +24239,8 @@ async function loadGradeSummaryTable() {
         reqCredits: b?.reqCredits || 0, selCredits: b?.selCredits || 0,
         reqCount: b?.reqCount || 0, selCount: b?.selCount || 0,
         pass: b?.pass || 0, fail: b?.fail || 0,
+        goStatus: goDone[s.id]?.size ? 2 : (goEnrolled[s.id]?.size ? 1 : 0), // 2已完成／1修習中／0尚未選修
+        goNames: [...(goDone[s.id] || goEnrolled[s.id] || [])].join('、'),
         enrolledCount: enrolledCountByStudent[s.id] || 0,
         submittedCount: courses.length,
         leaveSems: _leaveMap[s.id] || [],   // 範圍內「結束當下為休學」的學期
@@ -24260,6 +24309,7 @@ function renderGradeSummaryTable() {
       ${th('totalCredits','已修學分')}
       ${th('avg','加權平均')}
       ${th('pass','及格/不及格')}
+      ${th('goStatus','二選一')}
       <th style="padding:10px 14px;text-align:center;font-size:12.5px;font-weight:500">成績單</th>
     </tr></thead><tbody>`;
   rows.forEach((r) => {
@@ -24275,6 +24325,7 @@ function renderGradeSummaryTable() {
       <td style="padding:8px 14px;text-align:center;font-size:13px">${r.totalCredits}</td>
       <td style="padding:8px 14px;text-align:center;font-size:13px;font-weight:600">${r.avg!=null?r.avg.toFixed(2):'尚無成績'}</td>
       <td style="padding:8px 14px;text-align:center;font-size:13px">${r.avg!=null?`${r.pass} / ${r.fail}`:'—'}</td>
+      <td style="padding:8px 14px;text-align:center;font-size:12.5px" title="${esc(r.goNames||'')}">${gsumGoLabel(r, true)}</td>
       <td style="padding:8px 14px;text-align:center"><button class="btn btn-sec btn-sm" onclick="viewStudentTranscript(${i})">📄 查看</button> <button class="btn btn-sec btn-sm" onclick="downloadStudentTranscriptPDF(${i})">⬇ PDF</button> <button class="btn btn-sec btn-sm" onclick="downloadStudentTranscriptExcel(${i})">⬇ Excel</button>
         ${gsumIsSingleSemester(document.getElementById('gsum-sem-range').value) ? `<button class="btn btn-pri btn-sm" onclick="downloadCombinedTranscriptPDF(${i})">📋 學期總成績單(含操行)</button>` : ''}</td>
     </tr>`;
@@ -24316,6 +24367,14 @@ async function ensurePdfLibs() {
 // 分數跟等第一起顯示，不要只顯示等第把分數藏起來
 // 已修學分細分文字，PDF/Excel/畫面彈窗三處共用，確保格式永遠一致
 // 「修讀」＝含不及格的全部選課(attemptedCredits)；「實得」＝排除不及格、真正採計進畢業學分的(totalCredits)，兩者都要顯示，不是互相取代
+// 二選一狀態文字：2已完成／1修習中／0尚未選修（withIcon=畫面用，加圖示與顏色）
+function gsumGoLabel(r, withIcon) {
+  if (r.goStatus === 2) return withIcon ? '<span style="color:#2E7D32;font-weight:600">✅ 已完成</span>' : '已完成';
+  if (r.goStatus === 1) return withIcon ? '<span style="color:#B05010">⏳ 修習中</span>' : '修習中';
+  return withIcon ? '<span style="color:#C62828">尚未選修</span>' : '尚未選修';
+}
+function gsumGoText(r) { return gsumGoLabel(r, false) + (r.goNames ? '（' + r.goNames + '）' : ''); }
+
 function gsumCreditsBreakdown(r) {
   return `${r.submittedCount} 門${r.attemptedCredits}學分（${r.reqCount}門必修 ${r.reqCredits}學分，${r.selCount}門選修${r.selCredits}學分），實得${r.pass}門${r.totalCredits}學分`;
 }
@@ -24424,6 +24483,10 @@ function buildTranscriptHTML(r, semLabel) {
         <td style="padding:4px 8px;color:#666;white-space:nowrap">加權平均</td><td style="padding:4px 8px;font-weight:700">${r.avg!=null?r.avg.toFixed(2):'尚無成績'}</td>
         <td style="padding:4px 8px;color:#666;white-space:nowrap">及格科數</td><td style="padding:4px 8px;font-weight:700">${r.pass}</td>
         <td style="padding:4px 8px;color:#666;white-space:nowrap">不及格科數</td><td style="padding:4px 8px;font-weight:700">${r.fail}</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 8px;color:#666;white-space:nowrap">二選一課程</td>
+        <td style="padding:4px 8px;font-weight:700" colspan="3">${esc(gsumGoText(r))}</td>
       </tr>
     </table>
 
@@ -24629,6 +24692,7 @@ function buildTranscriptAoa(r, semLabel) {
     ['系所', '佛法應用研究所', '學號', r.student.student_code||'', '姓名', r.student.name_zh||''],
     ['加權平均', r.avg!=null?r.avg.toFixed(2):'', '及格科數', String(r.pass), '不及格科', String(r.fail)],
     [gsumTakenLabel(), gsumCreditsBreakdown(r), '', '', '', ''],
+    ['二選一課程', gsumGoText(r), '', '', '', ''],
     [],
     ...courseRows
   ];
@@ -24636,8 +24700,8 @@ function buildTranscriptAoa(r, semLabel) {
   aoa._titleMergeRows = [0, 1]; // 福智佛教學院／XXX成績單
   // 「本學期修讀」這列不一樣：A欄是標籤、B欄才是真正的長文字內容，若直接合併A~F會導致合併儲存格只保留A欄的值、
   // B欄那串「11門28學分…」的內容會被Excel的合併規則直接丟掉——所以只合併B~F(值本身)，A欄的標籤獨立留著
-  aoa._labelValueMergeRows = [4];
-  aoa._semHeaderRows = semHeaderRowIdxs.map(i => i + 6); // +6：前面固定有6列(index 0~5，含空白列)才進入courseRows，這幾列也是單一值放A欄，合併整列安全
+  aoa._labelValueMergeRows = [4, 5];
+  aoa._semHeaderRows = semHeaderRowIdxs.map(i => i + 7); // +7：前面固定有7列(index 0~6，含二選一列與空白列)才進入courseRows，這幾列也是單一值放A欄，合併整列安全
   return aoa;
 }
 
@@ -24822,8 +24886,8 @@ async function exportGradeSummaryExcel() {
   }
   const cohort = document.getElementById('gsum-cohort').value;
   const semLabel = document.getElementById('gsum-sem-range').selectedOptions[0]?.textContent || '';
-  const header = ['排名','學號','姓名','已修科目數','繳交科目數','已修學分','加權平均','及格科數','不及格科數','備註'];
-  const rows = _gsumRows.map(r => [r.rank||'', r.student.student_code||'', r.student.name_zh||'', r.enrolledCount, r.submittedCount, r.totalCredits, r.avg!=null?r.avg.toFixed(2):'尚無成績', r.pass, r.fail, r.leaveSems?.length ? `休學${r.leaveSems.length}學期：${r.leaveSems.join('、')}` : '']);
+  const header = ['排名','學號','姓名','已修科目數','繳交科目數','已修學分','加權平均','及格科數','不及格科數','二選一','二選一課程','備註'];
+  const rows = _gsumRows.map(r => [r.rank||'', r.student.student_code||'', r.student.name_zh||'', r.enrolledCount, r.submittedCount, r.totalCredits, r.avg!=null?r.avg.toFixed(2):'尚無成績', r.pass, r.fail, gsumGoLabel(r,false), r.goNames||'', r.leaveSems?.length ? `休學${r.leaveSems.length}學期：${r.leaveSems.join('、')}` : '']);
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet([[`${cohort}級 成績彙總（${semLabel}）`], header, ...rows]);
   XLSX.utils.book_append_sheet(wb, ws, '成績彙總');
