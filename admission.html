@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admission v0.9 2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
+<!-- BWBC Admission v0.11 2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -455,6 +455,12 @@ textarea.adm-cell{display:block;resize:none;overflow:hidden;line-height:1.45;fon
 .adm-seg{display:inline-flex;border:1px solid var(--cr2);border-radius:6px;overflow:hidden}
 .adm-seg button{border:none;background:#fff;padding:6px 12px;font-size:12.5px;color:var(--ink2)}
 .adm-seg button.on{background:var(--navy);color:#fff}
+.st-n{color:var(--navy);font-weight:600;text-decoration:underline dotted;text-underline-offset:3px}
+.st-n:hover{color:var(--navy2)}
+.st-sub{font-size:11px;color:var(--ink3);margin-top:1px;white-space:nowrap}
+.st-sub.st-warn{color:var(--orange)}
+#st-tbl td{white-space:nowrap}
+#st-tbl tfoot td{background:var(--cr3);border-top:2px solid var(--cr2)}
 tr.adm-avg td{background:var(--navy3);font-weight:600}
 td.adm-spread{color:var(--red);font-weight:600}
 .adm-pass{color:var(--green);font-weight:600;white-space:nowrap}
@@ -554,8 +560,12 @@ th.adm-rs{position:relative}
           <div class="nav-item" data-page="staff" onclick="showPage('staff',this)"><span class="nav-icon">👥</span>工作人員</div>
           <div class="nav-item" data-page="badges" onclick="showPage('badges',this)"><span class="nav-icon">🪪</span>名牌與桌牌</div>
         </div>
+        <div class="nav-section">
+          <div class="nav-label">統計分析</div>
+          <div class="nav-item" data-page="stats" onclick="showPage('stats',this)"><span class="nav-icon">📈</span>招生統計</div>
+        </div>
       </div>
-      <div class="sidebar-footer">admission v0.10（第 10 批）</div>
+      <div class="sidebar-footer">admission v0.11（第 11 批）</div>
     </nav>
     <main class="content" id="content"></main>
   </div>
@@ -644,6 +654,14 @@ th.adm-rs{position:relative}
     <div class="modal-hdr"><div class="modal-title" id="sl-title">明細</div><button class="modal-close" onclick="closeModal('sl-modal')">×</button></div>
     <div class="modal-body" id="sl-body"></div>
     <div class="modal-footer"><span class="adm-hint" style="margin-right:auto">點考生可切到「依考生」修改分數</span><button class="btn btn-sec" onclick="printStatList()">🖨 列印</button><button class="btn-cancel" onclick="closeModal('sl-modal')">關閉</button></div>
+  </div>
+</div>
+<!-- 招生統計：點數字看考生名單 -->
+<div class="modal-bg" id="stp-modal">
+  <div class="modal adm-wide" style="max-width:1000px">
+    <div class="modal-hdr"><div class="modal-title" id="stp-title">考生名單</div><button class="modal-close" onclick="closeModal('stp-modal')">×</button></div>
+    <div class="modal-body" id="stp-body"></div>
+    <div class="modal-footer"><span class="adm-hint" style="margin-right:auto">點表頭可以排序</span><button class="btn btn-sec" onclick="printStatPeople()">🖨 列印</button><button class="btn-cancel" onclick="closeModal('stp-modal')">關閉</button></div>
   </div>
 </div>
 <!-- 面試總表選項 -->
@@ -938,6 +956,7 @@ function renderPage() {
   if (CUR_PAGE === 'admission') { renderAdmissionPage(); return; }
   if (CUR_PAGE === 'staff') { renderStaffPage(); return; }
   if (CUR_PAGE === 'badges') { renderBadgesPage(); return; }
+  if (CUR_PAGE === 'stats') { renderStatsPage(); return; }
   const title = document.querySelector(`#adm-sidebar .nav-item[data-page="${CUR_PAGE}"]`)?.textContent.trim() || '';
   c.innerHTML = `<div class="page-hdr"><div class="page-title">${esc(title)}</div></div>
     <div class="adm-placeholder">這個功能將在後續批次完成。</div>`;
@@ -5163,6 +5182,458 @@ async function runStaffImport() {
   } catch (e) { console.error(e); showToast('更新失敗：' + (e.message || e), 'error'); }
   if (add.length) await staffInsert(add, '匯入 Excel 新增工作人員');
   else { showToast(`已更新 ${upd.length} 位`); await loadStaff(); drawStaffPage(); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   統計分析：招生統計（第 11 批）
+   跨梯次：總表｜性別｜年齡｜學歷｜身份別｜招生漏斗
+   ‧ 每一期一列，數字下方小字是百分比；點數字跳出考生名單
+   ‧ 書審通過人數沿用「書審彙整」的算法（暫時切換到該梯次計算後還原）
+   ‧ 年齡：依各梯次的「年齡計算基準日」（預設報名截止日）；A~B 指 ≥A 且 <B
+   ════════════════════════════════════════════════════════════════ */
+const ST_TABS = [['total', '總表'], ['gender', '性別'], ['age', '年齡'], ['edu', '學歷'], ['ident', '身份別'], ['funnel', '招生漏斗']];
+const ST_AGE_BANDS = [[null, 20, '20歲以下'], [20, 30, '20~30歲'], [30, 40, '30~40歲'], [40, 50, '40~50歲'], [50, 60, '50~60歲'], [60, 70, '60~70歲'], [70, null, '70歲~']];
+const ST_EDU = ['高中', '專科', '學士', '碩士', '博士', '其他'];
+let ST = null;            // { data:[{r, apps, pass, passLocked, present, absent, admitted, waitlisted, enrolled}], loadedAt }
+let ST_TAB = 'total';
+let ST_TRACK = '';        // '' = 全部；甄試入學／考試入學
+let ST_OFF = new Set();   // 取消勾選的梯次 id
+let ST_PEOPLE = null;     // 名單視窗目前內容（列印用）
+
+// 教育程度原文 → 學歷分類（對不上的歸「其他」）
+function eduCat(level) {
+  const s = String(level || '').replace(/\s/g, '');
+  if (!s) return '其他';
+  if (/博士/.test(s)) return '博士';
+  if (/碩士|研究所/.test(s)) return '碩士';
+  if (/學士|大學|技術學院|科技大學|四技|二技/.test(s)) return '學士';
+  if (/專科|二專|三專|五專|大專/.test(s)) return '專科';
+  if (/高中|高職|高級中學|中學/.test(s)) return '高中';
+  return '其他';
+}
+function stAgeBand(age) {
+  if (age == null) return -1;
+  return ST_AGE_BANDS.findIndex(([lo, hi]) => (lo == null || age >= lo) && (hi == null || age < hi));
+}
+function stPct(n, d) { return d ? (n / d * 100).toFixed(1) + '%' : '—'; }
+function stRatio(f, m) { return m ? (f / m).toFixed(2) : '—'; }
+function stMedian(arr) {
+  if (!arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b), h = Math.floor(s.length / 2);
+  return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+}
+function stAvg(arr) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null; }
+function stF2(v) { return v == null ? '—' : v.toFixed(2); }
+
+/* ── 載入：所有梯次的考生＋各關人數 ── */
+async function loadStats() {
+  const keep = { CUR, APPS, SC, CM, RECUSE, IV_SESS };   // 計算書審通過會暫時切換梯次，算完還原
+  const data = [];
+  try {
+    for (const r of [...ROUNDS].sort((a, b) => String(a.code).localeCompare(String(b.code), 'zh-Hant-TW', { numeric: true }))) {
+      await loadRound(r.id);
+      const reviewed = (CUR.scoresByStage.review || 0) > 0;
+      if (reviewed) { if (!(await loadStageData('review'))) throw new Error(`讀取 ${r.code} 書審資料失敗`); }
+      else await loadApplicants();
+      const passIds = reviewed ? new Set(buildSummary().rows.filter(x => x.status === 'pass').map(x => x.a.id)) : null;
+      const apps = APPS.map(a => {
+        const base = CUR.age_base_date || normalizeKeyDates(CUR.key_dates).apply_deadline;
+        const ageX = a.birth_date && base ? (Date.parse(base) - Date.parse(a.birth_date)) / 864e5 / 365.25 : null;
+        // _age＝與「考生資料」頁相同的一位小數年齡（平均、中位數用）；_ageX＝精確年齡（年齡分組用，「不足20歲」不會因四捨五入被算進20~30）
+        return { ...a, _code: r.code, _g: normGender(a.gender) || '', _age: ageX == null ? null : Math.round(ageX * 10) / 10, _ageX: ageX, _edu: eduCat(a.edu_level), _eq: isEquivalent(a),
+                 _pass: passIds ? passIds.has(a.id) : null };
+      });
+      const ivStarted = (CUR.scoresByStage.interview || 0) > 0 || !!CUR.sessions_locked_at || !!CUR.admission_locked_at;
+      const admLocked = !!CUR.admission_locked_at;
+      const passApps = apps.filter(a => a._pass);
+      data.push({
+        r: CUR, apps,
+        pass: passIds ? passApps.length : null, passLocked: !!CUR.review_locked_at,
+        present: passIds && ivStarted ? passApps.filter(a => a.attendance !== 'absent').length : null,
+        admitted: admLocked ? apps.filter(a => a.result === 'admitted').length : null,
+        waitlisted: admLocked ? apps.filter(a => a.result === 'waitlisted').length : null,
+        enrolled: apps.some(a => a.enroll_status) ? apps.filter(a => a.enroll_status === 'enrolled').length : null,
+      });
+    }
+  } finally {
+    CUR = keep.CUR; APPS = keep.APPS; SC = keep.SC; CM = keep.CM; RECUSE = keep.RECUSE; IV_SESS = keep.IV_SESS;
+    DRAFT = null; DIRTY = false;
+  }
+  ST = { data, loadedAt: new Date() };
+}
+
+async function renderStatsPage() {
+  const c = document.getElementById('content');
+  if (!ROUNDS.length) { c.innerHTML = '<div class="adm-placeholder">請先在「梯次設定」建立梯次。</div>'; return; }
+  c.innerHTML = '<div class="adm-placeholder">統計中…（逐一讀取各梯次資料）</div>';
+  try { await loadStats(); }
+  catch (e) { console.error(e); c.innerHTML = `<div class="adm-warn">統計失敗：${esc(e.message || e)}</div>`; return; }
+  drawStatsPage();
+}
+
+// 目前顯示的梯次（依篩選與自訂順序）
+function stOrderKey() { return 'adm-stat-order'; }
+function stRows() {
+  let order = [];
+  try { order = JSON.parse(lsGet(stOrderKey()) || '[]') || []; } catch (_) {}
+  const pos = id => { const i = order.indexOf(id); return i < 0 ? 1e6 : i; };
+  return ST.data.filter(d => !ST_OFF.has(d.r.id) && (!ST_TRACK || d.r.track === ST_TRACK))
+    .map((d, i) => ({ d, i })).sort((x, y) => (pos(x.d.r.id) - pos(y.d.r.id)) || (x.i - y.i)).map(x => x.d);
+}
+function stMove(from, to) {
+  const ids = moveItem(stRows().map(d => d.r.id), from, to);
+  lsSet(stOrderKey(), JSON.stringify(ids));
+  delete SORT_STATE['stat-' + ST_TAB];
+  drawStatsPage();
+}
+
+// 合計（把多期考生合在一起當一列）
+function stAll(rows) {
+  const apps = rows.flatMap(d => d.apps);
+  const sum = k => rows.some(d => d[k] != null) ? rows.reduce((t, d) => t + (d[k] || 0), 0) : null;
+  return { r: { id: 'ALL', code: '合計' }, apps, pass: sum('pass'), passLocked: rows.every(d => d.passLocked), present: sum('present'),
+           admitted: sum('admitted'), waitlisted: sum('waitlisted'), enrolled: sum('enrolled') };
+}
+
+/* ── 各分頁的欄位定義：每欄 { h, v(d) → { n, sub, sort, key } }；key 有值＝可點開名單 ── */
+function stCnt(d, f) { return d.apps.filter(f).length; }
+function stNumCell(d, key, f, base) {
+  const n = stCnt(d, f), b = base == null ? d.apps.length : base;
+  return { n, sub: stPct(n, b), sort: n, key };
+}
+function stCols(tab) {
+  const ageOf_ = d => d.apps.map(a => a._age).filter(x => x != null);
+  if (tab === 'total') return [
+    { h: '報考人數', v: d => ({ n: d.apps.length, sort: d.apps.length, key: 'all' }) },
+    { h: '平均年齡', v: d => { const m = stAvg(ageOf_(d)); return { n: stF2(m), sub: m == null ? '' : '中位數 ' + stF2(stMedian(ageOf_(d))), sort: m ?? '', key: 'age' }; } },
+    { h: '報考性別比\n（女：男）', v: d => { const f = stCnt(d, a => a._g === '女'), m = stCnt(d, a => a._g === '男');
+        return { n: `女${f}：男${m}`, sub: m ? `（${stRatio(f, m)}）` : '', sort: m ? f / m : '', key: 'gender' }; } },
+    { h: '報考者學歷', v: d => { const cnt = ST_EDU.map(e => [e, stCnt(d, a => a._edu === e)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+        return { n: cnt.map(([e, k]) => e + k).join('、') || '—', sort: stCnt(d, a => a._edu === '學士' || a._edu === '碩士' || a._edu === '博士'), key: 'edu', left: true }; } },
+    { h: '報考身份別\n（同等學歷：一般）', v: d => { const q = stCnt(d, a => a._eq);
+        return { n: `同等學歷${q}：一般${d.apps.length - q}`, sub: '同等 ' + stPct(q, d.apps.length), sort: d.apps.length ? q / d.apps.length : '', key: 'ident' }; } },
+    { h: '進入面試', v: d => d.pass == null ? { n: '—', sort: '' } : { n: d.pass, sub: d.passLocked ? '' : '書審未鎖定', warn: !d.passLocked, sort: d.pass, key: 'pass' } },
+    { h: '錄取人數', v: d => d.admitted == null ? { n: '—', sub: d.r.id === 'ALL' ? '' : '錄取未鎖定', sort: '' }
+        : { n: `正${d.admitted}／備${d.waitlisted}`, sort: d.admitted, key: 'admitted' } },
+  ];
+  if (tab === 'gender') return [
+    { h: '人數', v: d => ({ n: d.apps.length, sort: d.apps.length, key: 'all' }) },
+    { h: '男性', v: d => stNumCell(d, 'g:男', a => a._g === '男') },
+    { h: '女性', v: d => stNumCell(d, 'g:女', a => a._g === '女') },
+    { h: '未填', v: d => { const n = stCnt(d, a => a._g !== '男' && a._g !== '女'); return n ? { n, sub: stPct(n, d.apps.length), sort: n, key: 'g:?' } : { n: '', sort: 0 }; } },
+    { h: '性別比\n（女÷男）', v: d => { const f = stCnt(d, a => a._g === '女'), m = stCnt(d, a => a._g === '男'); return { n: stRatio(f, m), sort: m ? f / m : '' }; } },
+  ];
+  if (tab === 'age') return [
+    ...ST_AGE_BANDS.map((b, i) => ({ h: b[2], v: d => stNumCell(d, 'age:' + i, a => stAgeBand(a._ageX) === i) })),
+    { h: '年齡不明', v: d => { const n = stCnt(d, a => a._age == null); return n ? { n, sub: stPct(n, d.apps.length), sort: n, key: 'age:-1' } : { n: '', sort: 0 }; } },
+    { h: '小計', v: d => ({ n: d.apps.length, sub: d.apps.length ? '100.0%' : '', sort: d.apps.length, key: 'all' }) },
+    { h: '平均值', v: d => { const m = stAvg(ageOf_(d)); return { n: stF2(m), sort: m ?? '' }; } },
+    { h: '中位數', v: d => { const m = stMedian(ageOf_(d)); return { n: stF2(m), sort: m ?? '' }; } },
+    { h: '最小', v: d => { const a = ageOf_(d); return { n: a.length ? stF2(Math.min(...a)) : '—', sort: a.length ? Math.min(...a) : '' }; } },
+    { h: '最大', v: d => { const a = ageOf_(d); return { n: a.length ? stF2(Math.max(...a)) : '—', sort: a.length ? Math.max(...a) : '' }; } },
+  ];
+  if (tab === 'edu') return [
+    ...ST_EDU.map(e => ({ h: e, v: d => stNumCell(d, 'edu:' + e, a => a._edu === e) })),
+    { h: '小計', v: d => ({ n: d.apps.length, sub: d.apps.length ? '100.0%' : '', sort: d.apps.length, key: 'all' }) },
+  ];
+  if (tab === 'ident') return [
+    { h: '同等學歷', v: d => stNumCell(d, 'eq:1', a => a._eq) },
+    { h: '一般', v: d => stNumCell(d, 'eq:0', a => !a._eq) },
+    { h: '小計', v: d => ({ n: d.apps.length, sub: d.apps.length ? '100.0%' : '', sort: d.apps.length, key: 'all' }) },
+    { h: '同等學歷佔比', v: d => { const q = stCnt(d, a => a._eq); return { n: stPct(q, d.apps.length), sort: d.apps.length ? q / d.apps.length : '' }; } },
+  ];
+  // 招生漏斗：括號＝佔上一關的比例（通過率）
+  const step = (k, prevK, label) => ({ h: label, v: d => {
+    const n = d[k], p = prevK === 'apply' ? d.apps.length : d[prevK];
+    return n == null ? { n: '—', sort: '' } : { n, sub: p ? stPct(n, p) : '', sort: n, key: k, warn: k === 'pass' && !d.passLocked };
+  } });
+  return [
+    { h: '報考', v: d => ({ n: d.apps.length, sort: d.apps.length, key: 'all' }) },
+    step('pass', 'apply', '書審通過'),
+    step('present', 'pass', '面試到考'),
+    step('admitted', 'present', '正取'),
+    { h: '備取', v: d => d.waitlisted == null ? { n: '—', sort: '' } : { n: d.waitlisted, sort: d.waitlisted, key: 'waitlisted' } },
+    step('enrolled', 'admitted', '報到'),
+    { h: '錄取率\n（正取÷報考）', v: d => d.admitted == null ? { n: '—', sort: '' } : { n: stPct(d.admitted, d.apps.length), sort: d.apps.length ? d.admitted / d.apps.length : '' } },
+    { h: '報到率\n（報到÷正取）', v: d => d.enrolled == null || !d.admitted ? { n: '—', sort: '' } : { n: stPct(d.enrolled, d.admitted), sort: d.enrolled / d.admitted } },
+  ];
+}
+function stCellHtml(x, rid) {
+  if (!x) return '<td></td>';
+  const click = x.key && x.n !== '—' && x.n !== '' && x.n !== 0;
+  const main = click ? `<a href="#" class="st-n" onclick="openStatPeople('${rid}','${x.key}');return false">${esc(x.n)}</a>` : esc(x.n);
+  return `<td data-sort="${esc(x.sort ?? '')}" style="text-align:${x.left ? 'left' : 'center'}">${main}${x.sub ? `<div class="st-sub${x.warn ? ' st-warn' : ''}">${esc(x.sub)}</div>` : ''}</td>`;
+}
+
+function drawStatsPage() {
+  const c = document.getElementById('content');
+  const rows = stRows(), cols = stCols(ST_TAB), all = rows.length > 1 ? stAll(rows) : null;
+  const tracks = [...new Set(ST.data.map(d => d.r.track))];
+  const sk = 'stat-' + ST_TAB;
+  const noRows = !rows.length;
+  c.innerHTML = `
+  <div class="page-hdr">
+    <div class="page-title">招生統計 <span style="font-size:14px;color:var(--ink3)">共 ${ST.data.length} 期</span></div>
+    <button class="btn btn-sec" onclick="renderStatsPage()" title="重新讀取所有梯次">↻ 重新統計</button>
+    <button class="btn btn-sec" onclick="downloadStatsExcel()" ${noRows ? 'disabled' : ''}>⬆ 匯出 Excel</button>
+    <button class="btn btn-sec" onclick="printStats()" ${noRows ? 'disabled' : ''}>🖨 列印</button>
+  </div>
+  <div class="toolbar" style="flex-wrap:wrap;gap:8px">
+    <div class="adm-seg">${ST_TABS.map(([k, l]) => `<button class="${ST_TAB === k ? 'on' : ''}" onclick="ST_TAB='${k}';drawStatsPage()">${l}</button>`).join('')}</div>
+    <span style="flex:1"></span>
+    ${tracks.length > 1 ? `<select class="fselect" style="width:auto" onchange="ST_TRACK=this.value;drawStatsPage()"><option value="">全部入學管道</option>${tracks.map(t => `<option ${ST_TRACK === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''}
+    <span class="adm-hint" style="margin:0">期別：</span>
+    ${ST.data.filter(d => !ST_TRACK || d.r.track === ST_TRACK).map(d => `<label style="font-size:12.5px;white-space:nowrap"><input type="checkbox" ${ST_OFF.has(d.r.id) ? '' : 'checked'} onchange="this.checked?ST_OFF.delete('${d.r.id}'):ST_OFF.add('${d.r.id}');drawStatsPage()"> ${esc(d.r.code)}</label>`).join('')}
+  </div>
+  ${SORT_STATE[sk] ? `<div class="adm-hint" style="margin-bottom:6px">目前依表頭排序顯示；拖曳 ⠿ 調整的是「自訂順序」。<a href="#" onclick="delete SORT_STATE['${sk}'];drawStatsPage();return false">回到自訂順序</a></div>` : ''}
+  ${noRows ? '<div class="adm-placeholder">沒有勾選任何期別。</div>' : `
+  <div class="tbl-wrap"><table id="st-tbl" style="min-width:0">
+    <thead><tr><th style="width:30px"></th><th>報考期別</th>${cols.map(k => `<th style="text-align:center">${esc(k.h).replace(/\n/g, '<br>')}</th>`).join('')}</tr></thead>
+    <tbody id="st-rows">${rows.map((d, i) => `<tr data-i="${i}">
+      <td><span class="adm-drag" title="拖曳調整順序">⠿</span></td>
+      <td data-sort="${esc(d.r.code)}" style="white-space:nowrap"><b>${esc(d.r.code)}</b><div class="st-sub">${esc(d.r.track || '')}</div></td>
+      ${cols.map(k => stCellHtml(k.v(d), d.r.id)).join('')}</tr>`).join('')}</tbody>
+    ${all ? `<tfoot><tr class="st-foot"><td></td><td><b>合計</b><div class="st-sub">${rows.length} 期</div></td>${cols.map(k => stCellHtml(k.v(all), 'ALL')).join('')}</tr></tfoot>` : ''}
+  </table></div>`}
+  <div class="adm-hint" style="margin-top:6px">${stTabNote(ST_TAB)}<br>藍色底線的數字可以點開看是哪幾位考生。點表頭可以排序，拖拉表頭右邊緣調整欄寬，拖曳 ⠿ 調整期別順序。本頁不受上方「目前梯次」影響。資料時間：${esc(ST.loadedAt.toLocaleTimeString('zh-TW', { hour12: false }))}</div>`;
+  const tbl = document.getElementById('st-tbl');
+  if (tbl) {
+    makeResizable(tbl, sk); makeSortable(tbl, sk, [0]);
+    bindDrag(document.getElementById('st-rows'), 'tr[data-i]', stMove);
+  }
+}
+function stTabNote(tab) {
+  return {
+    total: '報考性別比括號內為「女÷男」；報考身份別依考生資料的「報考學歷」是否含「同等」判斷；進入面試＝書審成績達門檻的人數（書審未鎖定時為暫定）；錄取人數於錄取名單鎖定後顯示。',
+    gender: '數字下方為佔該期報考人數的百分比。',
+    age: '年齡依各梯次「年齡計算基準日」（未設定時用報名截止日）計算，與「考生資料」頁相同取到小數一位；平均值、中位數由此計算。20歲以下＝不足20歲；A~B＝大於等於A且小於B。',
+    edu: '依考生資料的「教育程度」歸類：大學／技術學院算學士、二專／五專算專科、高職算高中；空白或對不上的歸「其他」（點「其他」可以看是哪幾位）。',
+    ident: '同等學歷：考生資料的「報考學歷」含「同等」二字。',
+    funnel: '數字下方為「佔上一關」的比例（通過率）：書審通過÷報考、面試到考÷書審通過、正取÷面試到考、報到÷正取。報到人數需等「錄取生轉入學生資料」功能完成後才有。',
+  }[tab] || '';
+}
+
+/* ── 點數字：考生名單 ── */
+function stPeopleFilter(key) {
+  if (key === 'all' || key === 'age' || key === 'gender' || key === 'edu' || key === 'ident') return () => true;
+  const [k, v] = key.split(':');
+  if (k === 'g') return a => v === '?' ? (a._g !== '男' && a._g !== '女') : a._g === v;
+  if (k === 'age') return a => stAgeBand(a._ageX) === Number(v);
+  if (k === 'edu') return a => a._edu === v;
+  if (k === 'eq') return a => a._eq === (v === '1');
+  if (key === 'pass') return a => a._pass;
+  if (key === 'present') return a => a._pass && a.attendance !== 'absent';
+  if (key === 'admitted') return a => a.result === 'admitted';
+  if (key === 'waitlisted') return a => a.result === 'waitlisted';
+  if (key === 'enrolled') return a => a.enroll_status === 'enrolled';
+  return () => true;
+}
+function stKeyLabel(key) {
+  const [k, v] = key.split(':');
+  if (k === 'g') return v === '?' ? '性別未填' : v + '性';
+  if (k === 'age') return v === '-1' ? '年齡不明' : ST_AGE_BANDS[Number(v)][2];
+  if (k === 'edu') return '學歷：' + v;
+  if (k === 'eq') return v === '1' ? '同等學歷' : '一般';
+  return { all: '全部報考者', age: '依年齡排列', gender: '依性別排列', edu: '依學歷排列', ident: '依身份別排列',
+           pass: '書審通過（進入面試）', present: '面試到考', admitted: '正取', waitlisted: '備取', enrolled: '報到' }[key] || key;
+}
+function openStatPeople(rid, key) {
+  const rows = stRows(), src = rid === 'ALL' ? stAll(rows) : ST.data.find(d => d.r.id === rid);
+  if (!src) return;
+  const sortBy = { age: a => a._age ?? 999, gender: a => a._g || '~', edu: a => ST_EDU.indexOf(a._edu), ident: a => a._eq ? 0 : 1 }[key];
+  let list = src.apps.filter(stPeopleFilter(key));
+  list = list.sort((x, y) => (sortBy ? (sortBy(x) < sortBy(y) ? -1 : sortBy(x) > sortBy(y) ? 1 : 0) : 0)
+    || String(x._code).localeCompare(String(y._code)) || String(x.exam_no).localeCompare(String(y.exam_no)));
+  const multi = rid === 'ALL';
+  const RES = { admitted: '正取', waitlisted: '備取', rejected: '未錄取' };
+  const head = ['報考期別', '考生編號', '姓名', '性別', '年齡', '教育程度（學歷分類）', '報考學歷', '進入面試', '錄取結果'];
+  const body = list.map(a => [a._code, a.exam_no, a.name, a._g, a._age == null ? '' : a._age.toFixed(1),
+    `${a.edu_level || '（空白）'}${a.edu_level && eduCat(a.edu_level) === a.edu_level ? '' : '（' + a._edu + '）'}`,
+    a.edu_qualification || '', a._pass == null ? '' : a._pass ? (a.attendance === 'absent' ? '是（缺考）' : '是') : '否', RES[a.result] || '']);
+  const title = `${multi ? '合計' : src.r.code}－${stKeyLabel(key)}（${list.length} 位）`;
+  ST_PEOPLE = { title, head, body };
+  document.getElementById('stp-title').textContent = title;
+  document.getElementById('stp-body').innerHTML = `<div class="tbl-wrap" style="max-height:60vh"><table id="stp-tbl" class="sl-compact" style="min-width:0">
+    <thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${body.map(v => `<tr>${v.map((x, i) => `<td${i === 4 ? ` data-sort="${x}"` : ''}${i === 1 ? ' class="mono"' : ''} style="white-space:nowrap${i === 4 ? ';text-align:center' : ''}">${esc(x)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" style="color:var(--ink3)">（無）</td></tr>`}</tbody></table></div>`;
+  const t = document.getElementById('stp-tbl');
+  delete SORT_STATE['stat-people'];
+  makeResizable(t, 'stat-people'); makeSortable(t, 'stat-people');
+  openModal('stp-modal');
+}
+function printStatPeople() {
+  if (!ST_PEOPLE) return;
+  const { title, head, body } = ST_PEOPLE;
+  stOpenPrint(title, `<h1>${esc(title)}</h1><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>`
+    + body.map(v => `<tr>${v.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>', 'portrait');
+}
+function stOpenPrint(title, inner, orient) {
+  const css = `@page{size:A4 ${orient || 'landscape'};margin:10mm}body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:10pt;color:#000}`
+    + 'h1{font-size:14pt;text-align:center;margin:0 0 6px}h2{font-size:12pt;margin:14px 0 4px}.note{font-size:8.5pt;margin:3px 0 0}'
+    + 'table{border-collapse:collapse;width:100%}thead{display:table-header-group}tr{page-break-inside:avoid}.sec{page-break-inside:avoid}'
+    + 'th,td{border:1px solid #000;padding:3px 5px;text-align:center}th{background:#eee;font-size:9pt}td.l{text-align:left}.sub{font-size:8pt;color:#444}.foot td{font-weight:bold;background:#f6f6f6}'
+    + '.meta{text-align:right;font-size:8.5pt;margin-bottom:4px}';
+  const html = '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>' + esc(title) + '</title><sty' + 'le>' + css + '</sty' + 'le></he' + 'ad><bo' + 'dy>'
+    + inner + '<scr' + 'ipt>window.onload=()=>window.print()<\/scr' + 'ipt></bo' + 'dy></ht' + 'ml>';
+  const w = window.open('', '_blank');
+  if (!w) { showToast('瀏覽器擋住了新視窗，請允許彈出視窗後再試', 'error'); return; }
+  w.document.write(html); w.document.close();
+}
+
+// 依畫面目前的列順序（含表頭排序）取梯次
+function stVisibleRows() {
+  const rows = stRows(), tb = document.getElementById('st-rows');
+  if (!tb) return rows;
+  const ids = [...tb.querySelectorAll('tr[data-i]')].map(tr => rows[Number(tr.dataset.i)]).filter(Boolean);
+  return ids.length === rows.length ? ids : rows;
+}
+
+/* ── 列印：六張表一次印 ── */
+function printStats() {
+  const rows = stVisibleRows(), all = rows.length > 1 ? stAll(rows) : null;
+  const sec = ST_TABS.map(([k, l]) => {
+    const cols = stCols(k);
+    const cell = x => `<td${x.left ? ' class="l"' : ''}>${esc(x.n)}${x.sub ? `<div class="sub">${esc(x.sub)}</div>` : ''}</td>`;
+    return `<div class="sec"><h2>${esc(l)}</h2><table><thead><tr><th>報考期別</th>${cols.map(c => `<th>${esc(c.h).replace(/\n/g, '<br>')}</th>`).join('')}</tr></thead><tbody>`
+      + rows.map(d => `<tr><td>${esc(d.r.code)}</td>${cols.map(c => cell(c.v(d))).join('')}</tr>`).join('')
+      + (all ? `<tr class="foot"><td>合計</td>${cols.map(c => cell(c.v(all))).join('')}</tr>` : '')
+      + `</tbody></table><div class="note">※ ${esc(stTabNote(k))}</div></div>`;
+  }).join('');
+  stOpenPrint('招生統計', `<h1>佛法應用研究所 招生統計（${esc(rows.map(d => d.r.code).join('、'))}）</h1><div class="meta">製表日期：${stamp()}</div>` + sec);
+  writeAuditLog('招生', '列印招生統計', 'adm_rounds', null, rows.map(d => d.r.code).join('、'), '');
+}
+
+/* ── 匯出 Excel：格式同承辦人需求表（每期兩列：人數／百分比；小計與百分比用公式） ── */
+async function downloadStatsExcel() {
+  try {
+    await ensureExcelJS();
+    const rows = stVisibleRows();
+    const wb = new ExcelJS.Workbook();
+    const F = { ...TPL_FONT, size: 12 }, FB = { ...F, bold: true };
+    const fillH = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEEEEEE' } };
+    const setH = (ws, r, heads) => heads.forEach((h, i) => { const c = ws.getRow(r).getCell(i + 1); c.value = h; c.font = FB; c.border = TPL_BORDER; c.fill = fillH;
+      c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; });
+    const cellSet = (c, v, o) => { c.value = v; c.border = TPL_BORDER; c.font = (o && o.bold) ? FB : F;
+      c.alignment = { horizontal: (o && o.left) ? 'left' : 'center', vertical: 'middle', wrapText: !!(o && o.wrap) }; if (o && o.fmt) c.numFmt = o.fmt; };
+    const pageOf = orient => ({ pageSetup: { paperSize: 9, orientation: orient || 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true,
+      margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } } });
+
+    // 1. 總表
+    {
+      const ws = wb.addWorksheet('總表', pageOf());
+      const heads = ['報考期別', '報考人數', '平均年齡', '報考性別比', '報考者學歷', '報考身份別(同等學歷佔比）', '進入面試', '錄取人數'];
+      ws.columns = [12, 10, 10, 14, 30, 22, 10, 14].map(width => ({ width }));
+      setH(ws, 1, heads);
+      rows.forEach((d, k) => {
+        const r = ws.getRow(2 + k), ages = d.apps.map(a => a._age).filter(x => x != null);
+        const f = d.apps.filter(a => a._g === '女').length, m = d.apps.filter(a => a._g === '男').length, q = d.apps.filter(a => a._eq).length;
+        const edu = ST_EDU.map(e => [e, d.apps.filter(a => a._edu === e).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([e, n]) => e + n).join('、');
+        cellSet(r.getCell(1), d.r.code); cellSet(r.getCell(2), d.apps.length);
+        cellSet(r.getCell(3), ages.length ? Number(stAvg(ages).toFixed(2)) : null, { fmt: '0.00' });
+        cellSet(r.getCell(4), `女${f}:男${m}`); cellSet(r.getCell(5), edu, { left: true, wrap: true });
+        cellSet(r.getCell(6), `同等學歷${q}: 一般${d.apps.length - q}`);
+        cellSet(r.getCell(7), d.pass == null ? '—' : d.pass + (d.passLocked ? '' : '（暫）'));
+        cellSet(r.getCell(8), d.admitted == null ? '—' : `正${d.admitted}／備${d.waitlisted}`);
+      });
+      const nr = 2 + rows.length;
+      ws.getCell(nr + 1, 1).value = '※ 報考性別比為女：男；平均年齡依各梯次年齡計算基準日；進入面試標（暫）表示書審尚未鎖定；錄取人數於錄取名單鎖定後填入。';
+      ws.getCell(nr + 1, 1).font = { ...F, size: 10 };
+      fitRowHeights(ws, 1, nr);
+    }
+    // 2~5. 明細表：每期兩列（人數＋百分比公式），期別合併兩列，小計＝SUM
+    const detail = (name, heads, valsOf, notes, widths) => {
+      const ws = wb.addWorksheet(name, pageOf());
+      const nC = heads.length, all = ['報考期別', ...heads, '小計'];
+      ws.columns = all.map((h, i) => ({ width: i === 0 ? 12 : (widths && widths[i - 1]) || 10 }));
+      setH(ws, 1, all);
+      const L = colLetter(1), R = colLetter(nC);
+      rows.forEach((d, k) => {
+        const r1 = 2 + k * 2, r2 = r1 + 1;
+        ws.mergeCells(r1, 1, r2, 1); cellSet(ws.getCell(r1, 1), d.r.code);
+        valsOf(d).forEach((v, i) => {
+          cellSet(ws.getCell(r1, 2 + i), v);
+          cellSet(ws.getCell(r2, 2 + i), { formula: `${colLetter(1 + i)}${r1}/(SUM($${L}${r1}:$${R}${r1}))` }, { fmt: '0.0%' });
+        });
+        cellSet(ws.getCell(r1, nC + 2), { formula: `SUM(${L}${r1}:${R}${r1})` });
+        cellSet(ws.getCell(r2, nC + 2), { formula: `SUM(${L}${r2}:${R}${r2})` }, { fmt: '0.0%' });
+      });
+      if (rows.length > 1) {   // 合計：各期人數加總
+        const r1 = 2 + rows.length * 2, r2 = r1 + 1;
+        ws.mergeCells(r1, 1, r2, 1); cellSet(ws.getCell(r1, 1), '合計', { bold: true });
+        for (let i = 0; i <= nC; i++) {
+          const col = colLetter(1 + i), refs = rows.map((_, k) => `${col}${2 + k * 2}`).join(',');
+          cellSet(ws.getCell(r1, 2 + i), { formula: `SUM(${refs})` }, { bold: true });
+          cellSet(ws.getCell(r2, 2 + i), i < nC ? { formula: `${col}${r1}/(SUM($${L}${r1}:$${R}${r1}))` } : { formula: `SUM(${L}${r2}:${R}${r2})` }, { fmt: '0.0%', bold: true });
+        }
+      }
+      let nr = 2 + (rows.length + (rows.length > 1 ? 1 : 0)) * 2 + 1;
+      (notes || []).forEach(t => { const c = ws.getCell(nr++, 2); c.value = t; c.font = { ...F, size: 11 }; });
+      return ws;
+    };
+    detail('性別', ['男性', '女性'], d => [d.apps.filter(a => a._g === '男').length, d.apps.filter(a => a._g === '女').length],
+      rows.some(d => d.apps.some(a => a._g !== '男' && a._g !== '女')) ? ['※ 另有性別未填者，未列入上表。'] : []);
+    {
+      const ageNotes = rows.map(d => { const a = d.apps.map(x => x._age).filter(x => x != null);
+        return `${d.r.code}  平均年齡：平均值 (Mean)：${stF2(stAvg(a))}  中位數 (Median)：${stF2(stMedian(a))}  最小：${a.length ? stF2(Math.min(...a)) : '—'}  最大：${a.length ? stF2(Math.max(...a)) : '—'}`; });
+      const unk = rows.reduce((t, d) => t + d.apps.filter(a => a._age == null).length, 0);
+      detail('年齡', ST_AGE_BANDS.map(b => b[2]), d => ST_AGE_BANDS.map((_, i) => d.apps.filter(a => stAgeBand(a._ageX) === i).length),
+        [...ageNotes, '', '20歲以下：指不足20歲', 'A~B：指大於等於A且小於B', '年齡依各梯次「年齡計算基準日」（未設定時用報名截止日）計算', ...(unk ? [`※ 另有 ${unk} 位出生年月日空白，未列入上表。`] : [])]);
+    }
+    detail('學歷', ST_EDU, d => ST_EDU.map(e => d.apps.filter(a => a._edu === e).length),
+      ['依考生資料「教育程度」歸類：大學／技術學院＝學士、二專／五專＝專科、高職＝高中；空白或對不上的歸「其他」']);
+    detail('身份別', ['同等學歷', '一般'], d => { const q = d.apps.filter(a => a._eq).length; return [q, d.apps.length - q]; },
+      ['同等學歷：考生資料「報考學歷」含「同等」二字'], [12, 10]);
+    // 6. 招生漏斗
+    {
+      const ws = wb.addWorksheet('招生漏斗', pageOf());
+      const heads = ['報考期別', '報考', '書審通過', '面試到考', '正取', '備取', '報到', '錄取率\n(正取÷報考)', '報到率\n(報到÷正取)'];
+      ws.columns = [12, 9, 10, 10, 9, 9, 9, 13, 13].map(width => ({ width }));
+      setH(ws, 1, heads); ws.getRow(1).height = 36;
+      rows.forEach((d, k) => {
+        const r1 = 2 + k * 2, r2 = r1 + 1;
+        ws.mergeCells(r1, 1, r2, 1); cellSet(ws.getCell(r1, 1), d.r.code);
+        const v = [d.apps.length, d.pass, d.present, d.admitted, d.waitlisted, d.enrolled];
+        v.forEach((x, i) => cellSet(ws.getCell(r1, 2 + i), x == null ? '—' : x));
+        // 第二列：佔上一關（通過率）
+        const prev = { 3: 'B', 4: 'C', 5: 'D', 7: 'E' };
+        for (let ci = 2; ci <= 7; ci++) {
+          const c = ws.getCell(r2, ci), me = colLetter(ci - 1);
+          if (prev[ci] && v[ci - 2] != null && v[{ 3: 0, 4: 1, 5: 2, 7: 3 }[ci]] != null) cellSet(c, { formula: `IFERROR(${me}${r1}/${prev[ci]}${r1},"")` }, { fmt: '0.0%' });
+          else cellSet(c, '');
+        }
+        cellSet(ws.getCell(r1, 8), d.admitted == null ? '—' : { formula: `IFERROR(E${r1}/B${r1},"")` }, { fmt: '0.0%' });
+        cellSet(ws.getCell(r1, 9), d.enrolled == null ? '—' : { formula: `IFERROR(G${r1}/E${r1},"")` }, { fmt: '0.0%' });
+        ws.mergeCells(r1, 8, r2, 8); ws.mergeCells(r1, 9, r2, 9);
+      });
+      const nr = 2 + rows.length * 2 + 1;
+      ws.getCell(nr, 2).value = '第二列為「佔上一關」的比例：書審通過÷報考、面試到考÷書審通過、正取÷面試到考、報到÷正取。「—」表示該期尚無資料。';
+      ws.getCell(nr, 2).font = { ...F, size: 11 };
+    }
+    // 7. 考生明細（原始資料，方便自行分析）
+    {
+      const ws = wb.addWorksheet('考生明細', pageOf());
+      const heads = ['報考期別', '考生編號', '姓名', '性別', '年齡', '年齡分組', '教育程度（原文）', '學歷分類', '報考學歷', '身份別', '縣市', '進入面試', '面試到考', '錄取結果'];
+      ws.columns = [10, 12, 10, 6, 7, 10, 14, 9, 14, 9, 9, 9, 9, 9].map(width => ({ width }));
+      setH(ws, 1, heads);
+      const RES = { admitted: '正取', waitlisted: '備取', rejected: '未錄取' };
+      let r = 2;
+      rows.forEach(d => [...d.apps].sort((x, y) => String(x.exam_no).localeCompare(String(y.exam_no))).forEach(a => {
+        const b = stAgeBand(a._ageX);
+        [a._code, a.exam_no, a.name, a._g, a._age == null ? null : Number(a._age.toFixed(2)), b < 0 ? '' : ST_AGE_BANDS[b][2], a.edu_level || '', a._edu,
+         a.edu_qualification || '', a._eq ? '同等學歷' : '一般', a.county || '', a._pass == null ? '' : a._pass ? '是' : '否',
+         a._pass && d.present != null ? (a.attendance === 'absent' ? '缺考' : '是') : '', RES[a.result] || '']
+          .forEach((v, i) => cellSet(ws.getRow(r).getCell(i + 1), v, { left: i === 2 || i === 6 || i === 8, fmt: i === 4 ? '0.00' : undefined }));
+        r++;
+      }));
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: heads.length } };
+      ws.views = [{ state: 'frozen', ySplit: 1 }];
+    }
+    const buf = await wb.xlsx.writeBuffer();
+    const codes = rows.map(d => d.r.code);
+    saveBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+      `招生統計_${codes.length > 1 ? codes[0] + '至' + codes[codes.length - 1] : codes[0]}.xlsx`);
+    writeAuditLog('招生', '匯出招生統計 Excel', 'adm_rounds', null, codes.join('、'), `${codes.length} 期`);
+  } catch (e) { console.error(e); showToast('匯出失敗：' + (e.message || e), 'error'); }
 }
 
 checkAuth();
