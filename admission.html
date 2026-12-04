@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admission v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
+<!-- BWBC Admission v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取）、「備註：取到備 N」、學年度合計（報到率只計已登記報到的梯次），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -461,6 +461,8 @@ textarea.adm-cell{display:block;resize:none;overflow:hidden;line-height:1.45;fon
 .st-sub.st-warn{color:var(--orange)}
 #st-tbl td{white-space:nowrap}
 #st-tbl tfoot td{background:var(--cr3);border-top:2px solid var(--cr2)}
+#st-tbl tfoot tr.st-year td{background:#fff;border-top:1px solid var(--cr2)}
+#st-tbl tfoot tr.st-yhdr td{background:var(--cr3);padding-top:8px;padding-bottom:6px}
 .pv-box{background:#fff;border:1px solid var(--cr2);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
 .pv-zone{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:38px;padding:5px 8px;border:1.5px dashed var(--cr2);border-radius:6px;background:var(--cr3)}
 .pv-zone.pv-pool{border-style:solid;background:#fff}
@@ -5298,6 +5300,8 @@ async function loadStats() {
         // v0.15：報到拆成「正取報到」與「備取遞補報到」
         enrolledAdm: apps.some(a => a.enroll_status) ? apps.filter(a => a.enroll_status === 'enrolled' && a.result === 'admitted').length : null,
         enrolledWait: apps.some(a => a.enroll_status) ? apps.filter(a => a.enroll_status === 'enrolled' && a.result !== 'admitted').length : null,
+        // 報到率的分母：只算「已登記報到」的梯次的正取（合計時避免把還沒登記報到的梯次算進分母）
+        admittedE: admLocked && apps.some(a => a.enroll_status) ? apps.filter(a => a.result === 'admitted').length : null,
       });
     }
   } finally {
@@ -5337,7 +5341,28 @@ function stAll(rows) {
   const apps = rows.flatMap(d => d.apps);
   const sum = k => rows.some(d => d[k] != null) ? rows.reduce((t, d) => t + (d[k] || 0), 0) : null;
   return { r: { id: 'ALL', code: '合計' }, apps, pass: sum('pass'), passLocked: rows.every(d => d.passLocked), present: sum('present'),
-           admitted: sum('admitted'), waitlisted: sum('waitlisted'), enrolled: sum('enrolled'), enrolledAdm: sum('enrolledAdm'), enrolledWait: sum('enrolledWait') };
+           admitted: sum('admitted'), waitlisted: sum('waitlisted'), enrolled: sum('enrolled'), enrolledAdm: sum('enrolledAdm'), enrolledWait: sum('enrolledWait'), admittedE: sum('admittedE') };
+}
+
+// v0.15：學年度合計（同學年度各梯次加總；115 學年起每年有 -1、-2 兩次）
+function stYears(rows) {
+  const ys = [...new Set(rows.map(d => d.r.academic_year).filter(y => y != null))].sort((a, b) => a - b);
+  return ys.map(y => {
+    const rs = rows.filter(d => d.r.academic_year === y), agg = stAll(rs);
+    const allRounds = ST.data.filter(d => d.r.academic_year === y);
+    const ongoing = allRounds.some(d => !d.r.admission_locked_at) || (y >= 115 && !allRounds.some(d => Number(d.r.term) === 2));
+    agg.r = { id: 'Y' + y, code: `${y} 學年度`, track: rs.map(d => d.r.code).join('＋') + (ongoing ? '（進行中）' : '') };
+    agg.ongoing = ongoing;
+    return agg;
+  });
+}
+// 取到備幾：有報到的備取中，序號最大者
+function stWaitReach(apps) {
+  const by = {};
+  apps.forEach(a => { if (a.result === 'waitlisted' && a.enroll_status === 'enrolled' && a.waitlist_no) by[a._code] = Math.max(by[a._code] || 0, a.waitlist_no); });
+  const ks = Object.keys(by).sort();
+  const multi = new Set(apps.map(a => a._code)).size > 1;
+  return ks.map(k => (multi ? k + ' ' : '') + '取到備' + by[k]).join('、');
 }
 
 /* ── 各分頁的欄位定義：每欄 { h, v(d) → { n, sub, sort, key } }；key 有值＝可點開名單 ── */
@@ -5406,10 +5431,11 @@ function stCols(tab) {
     { h: '備取', v: d => d.waitlisted == null ? { n: '—', sort: '' } : { n: d.waitlisted, sort: d.waitlisted, key: 'waitlisted' } },
     { h: '報到', v: d => d.enrolled == null ? { n: '—', sort: '' } : { n: d.enrolled, sub: d.enrolledWait ? `含備取 ${d.enrolledWait}` : '', sort: d.enrolled, key: 'enrolled' } },
     { h: '錄取率\n（正取÷報考）', v: d => d.admitted == null ? { n: '—', sort: '' } : { n: stPct(d.admitted, d.apps.length), sort: d.apps.length ? d.admitted / d.apps.length : '' } },
-    { h: '正取報到率\n（正取報到÷正取）', v: d => d.enrolledAdm == null || !d.admitted ? { n: '—', sort: '' }
-        : { n: stPct(d.enrolledAdm, d.admitted), sub: `${d.enrolledAdm}／${d.admitted}`, sort: d.enrolledAdm / d.admitted, key: 'enrolledAdm' } },
-    { h: '最終報到率\n（報到÷正取）', v: d => d.enrolled == null || !d.admitted ? { n: '—', sort: '' }
-        : { n: stPct(d.enrolled, d.admitted), sub: `${d.enrolled}／${d.admitted}`, sort: d.enrolled / d.admitted, key: 'enrolled' } },
+    { h: '正取報到率\n（正取報到÷正取）', v: d => d.enrolledAdm == null || !d.admittedE ? { n: '—', sort: '' }
+        : { n: stPct(d.enrolledAdm, d.admittedE), sub: `${d.enrolledAdm}／${d.admittedE}`, sort: d.enrolledAdm / d.admittedE, key: 'enrolledAdm' } },
+    { h: '最終報到率\n（報到÷正取）', v: d => d.enrolled == null || !d.admittedE ? { n: '—', sort: '' }
+        : { n: stPct(d.enrolled, d.admittedE), sub: `${d.enrolled}／${d.admittedE}`, sort: d.enrolled / d.admittedE, key: 'enrolled' } },
+    { h: '備註', v: d => { const t = stWaitReach(d.apps); return { n: t, sort: t, left: true }; } },
   ];
 }
 function stCellHtml(x, rid) {
@@ -5447,7 +5473,9 @@ function drawStatsPage() {
       <td><span class="adm-drag" title="拖曳調整順序">⠿</span></td>
       <td data-sort="${esc(d.r.code)}" style="white-space:nowrap"><b>${esc(d.r.code)}</b><div class="st-sub">${esc(d.r.track || '')}</div></td>
       ${cols.map(k => stCellHtml(k.v(d), d.r.id)).join('')}</tr>`).join('')}</tbody>
-    ${all ? `<tfoot><tr class="st-foot"><td></td><td><b>合計</b><div class="st-sub">${rows.length} 期</div></td>${cols.map(k => stCellHtml(k.v(all), 'ALL')).join('')}</tr></tfoot>` : ''}
+    ${ST_TAB === 'funnel' || all ? `<tfoot>${ST_TAB === 'funnel' ? `<tr class="st-yhdr"><td></td><td colspan="${cols.length + 1}"><b>學年度合計</b> <span class="st-sub" style="display:inline">同一學年度各梯次加總後計算（115 學年起每年有 -1、-2 兩次招生）</span></td></tr>`
+      + stYears(rows).map(y => `<tr class="st-year"><td></td><td style="white-space:nowrap"><b>${esc(y.r.code)}</b><div class="st-sub${y.ongoing ? ' st-warn' : ''}">${esc(y.r.track)}</div></td>${cols.map(k => stCellHtml(k.v(y), y.r.id)).join('')}</tr>`).join('') : ''}
+      ${all ? `<tr class="st-foot"><td></td><td><b>合計</b><div class="st-sub">${rows.length} 期</div></td>${cols.map(k => stCellHtml(k.v(all), 'ALL')).join('')}</tr>` : ''}</tfoot>` : ''}
   </table></div>`}
   <div class="adm-hint" style="margin-top:6px">${stTabNote(ST_TAB)}<br>藍色底線的數字可以點開看是哪幾位考生。點表頭可以排序，拖拉表頭右邊緣調整欄寬，拖曳 ⠿ 調整${isPv ? '列' : '期別'}順序。本頁不受上方「目前梯次」影響。資料時間：${esc(ST.loadedAt.toLocaleTimeString('zh-TW', { hour12: false }))}</div>`;
   if (isPv) { if (!noRows) pvBind(); return; }
@@ -5466,7 +5494,7 @@ function stTabNote(tab) {
     ident: '同等學歷：考生資料的「報考學歷」含「同等」二字。',
     region: '依考生資料的「縣市」（由通訊地址取出）歸類，採國發會區域劃分：北部＝臺北、新北、基隆、桃園、新竹市、新竹縣、宜蘭；中部＝苗栗、臺中、彰化、南投、雲林；南部＝嘉義市、嘉義縣、臺南、高雄、屏東、澎湖；東部＝花蓮、臺東；金門、連江、海外與地址空白歸「其他」。',
     pivot: '把上方的分類拖進「列」「欄」或「篩選」（也可以點分類選要放哪裡），報表會馬上更新；列、欄各最多兩層。上方勾選的期別、入學管道同樣適用。常用報表存在這台電腦的瀏覽器。',
-    funnel: '數字下方為「佔上一關」的比例（通過率）：書審通過÷報考、面試到考÷書審通過、正取÷面試到考。報到＝實際報到人數，含備取遞補；正取報到率＝正取中有報到的人數÷正取（不含備取遞補）；最終報到率＝報到人數（含備取遞補）÷正取名額。',
+    funnel: '數字下方為「佔上一關」的比例（通過率）：書審通過÷報考、面試到考÷書審通過、正取÷面試到考。報到＝實際報到人數，含備取遞補；正取報到率＝正取中有報到的人數÷正取（不含備取遞補）；最終報到率＝報到人數（含備取遞補）÷正取名額；備註「取到備 N」＝有報到的備取中序號最大者。下方「學年度合計」把同一學年度的梯次加總後計算，學年度尚未結束時標示「進行中」。',
   }[tab] || '';
 }
 
@@ -5498,7 +5526,8 @@ function stKeyLabel(key) {
            pass: '書審通過（進入面試）', present: '面試到考', admitted: '正取', waitlisted: '備取', enrolled: '報到', enrolledAdm: '正取報到情形' }[key] || key;
 }
 function openStatPeople(rid, key) {
-  const rows = stRows(), src = rid === 'ALL' ? stAll(rows) : ST.data.find(d => d.r.id === rid);
+  const rows = stRows();
+  const src = rid === 'ALL' ? stAll(rows) : String(rid).startsWith('Y') ? stYears(rows).find(d => d.r.id === rid) : ST.data.find(d => d.r.id === rid);
   if (!src) return;
   const sortBy = { age: a => a._age ?? 999, gender: a => a._g || '~', edu: a => ST_EDU.indexOf(a._edu), ident: a => a._eq ? 0 : 1,
                    region: a => ST_REGIONS.indexOf(a._region) * 100 + Math.max(0, COUNTIES.indexOf(a.county)) }[key];
@@ -5561,6 +5590,7 @@ function printStats() {
     const cell = x => `<td${x.left ? ' class="l"' : ''}>${esc(x.n)}${x.sub ? `<div class="sub">${esc(x.sub)}</div>` : ''}</td>`;
     return `<div class="sec"><h2>${esc(l)}</h2><table><thead><tr><th>報考期別</th>${cols.map(c => `<th>${esc(c.h).replace(/\n/g, '<br>')}</th>`).join('')}</tr></thead><tbody>`
       + rows.map(d => `<tr><td>${esc(d.r.code)}</td>${cols.map(c => cell(c.v(d))).join('')}</tr>`).join('')
+      + (k === 'funnel' ? stYears(rows).map(y => `<tr class="foot"><td>${esc(y.r.code)}<div class="sub">${esc(y.r.track)}</div></td>${cols.map(c => cell(c.v(y))).join('')}</tr>`).join('') : '')
       + (all ? `<tr class="foot"><td>合計</td>${cols.map(c => cell(c.v(all))).join('')}</tr>` : '')
       + `</tbody></table><div class="note">※ ${esc(stTabNote(k))}</div></div>`;
   }).join('');
@@ -5656,8 +5686,8 @@ async function downloadStatsExcel() {
     // 6. 招生漏斗
     {
       const ws = wb.addWorksheet('招生漏斗', pageOf());
-      const heads = ['報考期別', '報考', '書審通過', '面試到考', '正取', '備取', '報到', '其中\n備取遞補', '錄取率\n(正取÷報考)', '正取報到率\n(正取報到÷正取)', '最終報到率\n(報到÷正取)'];
-      ws.columns = [12, 9, 10, 10, 9, 9, 9, 10, 13, 15, 13].map(width => ({ width }));
+      const heads = ['報考期別', '報考', '書審通過', '面試到考', '正取', '備取', '報到', '其中\n備取遞補', '錄取率\n(正取÷報考)', '正取報到率\n(正取報到÷正取)', '最終報到率\n(報到÷正取)', '備註'];
+      ws.columns = [12, 9, 10, 10, 9, 9, 9, 10, 13, 15, 13, 16].map(width => ({ width }));
       setH(ws, 1, heads); ws.getRow(1).height = 36;
       rows.forEach((d, k) => {
         const r1 = 2 + k * 2, r2 = r1 + 1;
@@ -5674,10 +5704,32 @@ async function downloadStatsExcel() {
         cellSet(ws.getCell(r1, 9), d.admitted == null ? '—' : { formula: `IFERROR(E${r1}/B${r1},"")` }, { fmt: '0.0%' });
         cellSet(ws.getCell(r1, 10), d.enrolled == null ? '—' : { formula: `IFERROR((G${r1}-H${r1})/E${r1},"")` }, { fmt: '0.0%' });
         cellSet(ws.getCell(r1, 11), d.enrolled == null ? '—' : { formula: `IFERROR(G${r1}/E${r1},"")` }, { fmt: '0.0%' });
-        ws.mergeCells(r1, 9, r2, 9); ws.mergeCells(r1, 10, r2, 10); ws.mergeCells(r1, 11, r2, 11);
+        cellSet(ws.getCell(r1, 12), stWaitReach(d.apps), { left: true });
+        ws.mergeCells(r1, 9, r2, 9); ws.mergeCells(r1, 10, r2, 10); ws.mergeCells(r1, 11, r2, 11); ws.mergeCells(r1, 12, r2, 12);
       });
-      const nr = 2 + rows.length * 2 + 1;
-      ws.getCell(nr, 2).value = '第二列為「佔上一關」的比例：書審通過÷報考、面試到考÷書審通過、正取÷面試到考。報到含備取遞補；正取報到率＝(報到－備取遞補)÷正取；最終報到率＝報到÷正取。「—」表示該期尚無資料。';
+      // 學年度合計：加總同學年度各梯次的人數列（公式）
+      let yr = 2 + rows.length * 2;
+      const yrs = stYears(rows);
+      if (yrs.length) {
+        ws.mergeCells(yr, 1, yr, 12); cellSet(ws.getCell(yr, 1), '學年度合計（同一學年度各梯次加總）', { bold: true, left: true }); yr++;
+        yrs.forEach(y => {
+          const refs = rows.map((d, k) => d.r.academic_year === Number(y.r.id.slice(1)) ? 2 + k * 2 : null).filter(Boolean);
+          cellSet(ws.getCell(yr, 1), `${y.r.code}${y.ongoing ? '（進行中）' : ''}`, { bold: true });
+          ['B', 'C', 'D', 'E', 'F', 'G', 'H'].forEach((col, i) => {
+            const has = [y.apps.length, y.pass, y.present, y.admitted, y.waitlisted, y.enrolled, y.enrolledWait][i] != null;
+            cellSet(ws.getCell(yr, 2 + i), has ? { formula: refs.map(r => `N(${col}${r})`).join('+') } : '—', { bold: true });
+          });
+          cellSet(ws.getCell(yr, 9), y.admitted == null ? '—' : { formula: `IFERROR(E${yr}/B${yr},"")` }, { fmt: '0.0%', bold: true });
+          const eRefs = rows.map((d, k) => d.r.academic_year === Number(y.r.id.slice(1)) && d.admittedE != null ? 2 + k * 2 : null).filter(Boolean);
+          const den = eRefs.map(r => `N(E${r})`).join('+') || '0';
+          cellSet(ws.getCell(yr, 10), y.enrolled == null ? '—' : { formula: `IFERROR((G${yr}-H${yr})/(${den}),"")` }, { fmt: '0.0%', bold: true });
+          cellSet(ws.getCell(yr, 11), y.enrolled == null ? '—' : { formula: `IFERROR(G${yr}/(${den}),"")` }, { fmt: '0.0%', bold: true });
+          cellSet(ws.getCell(yr, 12), `${y.r.track}${stWaitReach(y.apps) ? '；' + stWaitReach(y.apps) : ''}`, { left: true });
+          yr++;
+        });
+      }
+      const nr = yr + 1;
+      ws.getCell(nr, 2).value = '第二列為「佔上一關」的比例：書審通過÷報考、面試到考÷書審通過、正取÷面試到考。報到含備取遞補；正取報到率＝(報到－備取遞補)÷正取；最終報到率＝報到÷正取；學年度合計依加總後的人數計算。「—」表示該期尚無資料。';
       ws.getCell(nr, 2).font = { ...F, size: 11 };
     }
     // 7. 考生明細（原始資料，方便自行分析）
