@@ -5998,7 +5998,7 @@ const CK_CSS = [
   '.ckf table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}.ckf thead{position:static}',
   '.ckf th,.ckf td{border:.3mm solid #000;padding:1.2mm 1.5mm;font-size:10.5pt;vertical-align:middle;white-space:pre-line;line-height:1.35;letter-spacing:0}',
   '.ckf th{background:#E8E8E8;font-size:9.5pt;font-weight:700;text-align:center;line-height:1.25;color:#000}',
-  '.ckf td.c{text-align:center}.ckf td.s{font-size:9pt;line-height:1.55}.ckf td.b{font-size:12pt;font-weight:700;letter-spacing:.5mm}',
+  '.ckf td.nw{white-space:nowrap}.ckf td.c{text-align:center}.ckf td.s{font-size:9pt;line-height:1.55}.ckf td.b{font-size:12pt;font-weight:700;letter-spacing:.5mm}',
   /* 表格、說明文字用標楷體（Windows：標楷體／DFKai-SB；Mac：BiauKai） */
   '.ckf table,.ckf .meta,.ckf .ft,.ckf .cap{font-family:"標楷體","DFKai-SB","BiauKai","Kaiti TC",serif}',
   '.ckf td.m{font-size:10.5pt;letter-spacing:.2mm}.ckf td.g{color:#888}.ckf td.sm{font-size:8.5pt}',
@@ -6092,8 +6092,8 @@ function ckPages(tab) {
   // 候考室公告：只印組號與考生編號，不印姓名
   return [{ sheet: '候考室公告', title: '面試場次公告', right: ckDate(), big: true,
     meta: [['日期', ckDate()], ['面試地點', st.main_room]],
-    head: [{ t: '組別', w: 20 }, { t: '報到時間', w: 30 }, { t: '面試時間', w: 40 }, { t: '考生（組號　考生編號）', w: 92 }],
-    rows: G.map(g => ({ h: Math.max(18, g.apps.length * 8.5), cells: [C(`第 ${g.seq} 組`, 'c b'), C(`${ckRep(g)} 前`, 'c b'), C(ckTime(g), 'c'), C(g.apps.map(a => `${a.interview_no}　${a.exam_no}`).join('\n'), 'm')] })),
+    head: [{ t: '組別', w: 30 }, { t: '報到時間', w: 34 }, { t: '面試時間', w: 40 }, { t: '考生（組號　考生編號）', w: 78 }],
+    rows: G.map(g => ({ h: Math.max(18, g.apps.length * 8.5), cells: [C(`第${g.seq}組`, 'c b nw'), C(`${ckRep(g)} 前`, 'c b'), C(ckTime(g), 'c'), C(g.apps.map(a => `${a.interview_no}　${a.exam_no}`).join('\n'), 'm')] })),
     foot: [`※ 請於報到時間前至${st.rest_room || '報到處'}完成報到，並出示身分證件（身分證、健保卡或護照）。`, '※ 面試順序依組號；請留意工作人員唱名，並將手機關機或靜音。'] }];
 }
 
@@ -6166,8 +6166,9 @@ async function exportCheckin() {
     P.forEach(pg => {
       const n = pg.head.length, ws = wb.addWorksheet(pg.sheet.slice(0, 31));
       ws.pageSetup = { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: .4, right: .4, top: .5, bottom: .5, header: .2, footer: .2 } };
-      pg.head.forEach((h, i) => { ws.getColumn(i + 1).width = Math.max(5, h.w / 1.95); });
-      const big = pg.big ? 1.25 : 1, totW = pg.head.reduce((t, h) => t + h.w / 1.95, 0);
+      const big = pg.big ? 1.25 : 1;
+      pg.head.forEach((h, i) => { ws.getColumn(i + 1).width = Math.max(5, h.w / 1.95 * big); });
+      const totW = pg.head.reduce((t, h) => t + h.w / 1.95 * big, 0);
       const lines = t => Math.max(1, Math.ceil(String(t).length * 2.1 * big / totW));   // 中文一字約佔 2 個欄寬單位
       ws.mergeCells(1, 1, 1, n); ws.getCell(1, 1).value = ckSub(); ws.getCell(1, 1).font = F(11, true); ws.getCell(1, 1).alignment = { horizontal: 'center' };
       ws.mergeCells(2, 1, 2, n); ws.getCell(2, 1).value = pg.title; ws.getCell(2, 1).font = F(16, true); ws.getCell(2, 1).alignment = { horizontal: 'center', vertical: 'middle' }; ws.getRow(2).height = 28;
@@ -6179,22 +6180,30 @@ async function exportCheckin() {
       pg.head.forEach((h, i) => { const x = ws.getCell(r, i + 1); x.value = h.t; x.font = F(10 * big, true); x.border = box; x.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8E8E8' } }; });
       ws.getRow(r).height = 30; ws.pageSetup.printTitlesRow = '4:4';
       const occ = new Set();
+      // 列高：依每格的行數（換行＋欄寬不足自動折行）估算，取「設計高度」與「內容所需高度」較大者，標楷體在 Excel 的實際行高約字級 2 倍
+      const need = (txt, fs, col, cs) => {
+        let wch = 0; for (let i = 0; i < cs; i++) wch += ws.getColumn(col + i).width || 8;
+        const per = Math.max(1, Math.floor(wch / (fs / 11 * 2.05)));
+        return String(txt).split('\n').reduce((n, l) => n + Math.max(1, Math.ceil([...l].length / per)), 0) * fs * 2.1 + 10;
+      };
       pg.rows.forEach(row => {
-        r++; let col = 1;
+        r++; let col = 1, hNeed = 0;
         row.cells.forEach(c => {
           while (occ.has(`${r},${col}`)) col++;
           const rs = c.rs || 1, cs = c.cs || 1;
           if (rs > 1 || cs > 1) { ws.mergeCells(r, col, r + rs - 1, col + cs - 1); for (let a = 0; a < rs; a++) for (let b = 0; b < cs; b++) occ.add(`${r + a},${col + b}`); }
           const x = ws.getCell(r, col), k = ' ' + c.k + ' ';
           x.value = c.v + (c.nd ? `\n【${c.nd}】` : '');
-          x.font = { ...F((k.includes(' b ') ? 12 : k.includes(' s ') || k.includes(' sm ') ? 9 : 10.5) * big, k.includes(' b ') || row.cls === 'sec'), ...(k.includes(' g ') ? { color: { argb: 'FF888888' } } : {}), ...(row.cls === 'sec' ? { color: { argb: 'FFFFFFFF' } } : {}) };
-          x.alignment = { horizontal: k.includes(' c ') || row.cls === 'lun' ? 'center' : 'left', vertical: 'middle', wrapText: true };
+          const fs = (k.includes(' b ') ? 12 : k.includes(' s ') || k.includes(' sm ') ? 9 : 10.5) * big;
+          if (rs === 1 && !k.includes(' nw ')) hNeed = Math.max(hNeed, need(x.value, fs, col, cs));
+          x.font = { ...F(fs, k.includes(' b ') || row.cls === 'sec'), ...(k.includes(' g ') ? { color: { argb: 'FF888888' } } : {}), ...(row.cls === 'sec' ? { color: { argb: 'FFFFFFFF' } } : {}) };
+          x.alignment = { horizontal: k.includes(' c ') || row.cls === 'lun' ? 'center' : 'left', vertical: 'middle', wrapText: !k.includes(' nw '), ...(k.includes(' nw ') ? { shrinkToFit: true } : {}) };
           if (row.cls === 'sec') x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF000000' } };
           if (row.cls === 'lun') x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF0F0F0' } };
           col += cs;
         });
         for (let i = 1; i <= n; i++) ws.getCell(r, i).border = row.cls === 'top' ? { ...box, top: { style: 'medium', color: { argb: 'FF000000' } } } : box;
-        ws.getRow(r).height = row.h ? row.h * 2.835 : 22;
+        ws.getRow(r).height = Math.min(409, Math.max(row.h ? row.h * 2.835 : 22, hNeed));
       });
       r += 2;
       [pg.tally, ...(pg.foot || [])].filter(Boolean).forEach(t => { ws.mergeCells(r, 1, r, n); const x = ws.getCell(r, 1); x.value = t; x.font = F(10.5 * big); x.alignment = { wrapText: true, vertical: 'top' }; ws.getRow(r).height = 18 * big * lines(t) + 2; r++; });
