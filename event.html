@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>發表會議程與海報｜福智佛教學院</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{--navy:#2B3A5C;--navy-d:#1E2A44;--brown:#A47260;--red:#C32A22;--bg:#F4F1EC;--card:#fff;--ink:#222;--ink2:#666;--line:#E4DED4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.hero{background:linear-gradient(160deg,var(--navy-d),var(--navy));color:#fff;padding:34px 20px 30px;text-align:center}
+.hero .org{font-size:13px;letter-spacing:.2em;opacity:.8}
+.hero h1{font-family:"Noto Serif TC","標楷體",serif;font-weight:700;font-size:26px;margin:10px 0 4px;letter-spacing:.06em;line-height:1.35}
+.hero .slogan{font-family:"Noto Serif TC","標楷體",serif;font-size:15px;opacity:.9;letter-spacing:.3em}
+.pill{display:inline-block;background:var(--brown);color:#fff;border-radius:999px;padding:2px 14px;font-size:13px;margin-left:8px;letter-spacing:.05em;vertical-align:middle}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:18px;font-size:15px}
+.meta span{white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h2{font-family:"Noto Serif TC",serif;font-size:19px;color:var(--navy);margin:26px 0 12px;padding-left:10px;border-left:4px solid var(--brown)}
+.row{display:grid;grid-template-columns:78px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.row .t{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700;font-size:16px;line-height:1.25;border-right:2px solid var(--line);padding-right:8px}
+.row .t small{display:block;color:var(--ink2);font-weight:400;font-size:13px}
+.row .who{font-weight:700;font-size:17px}
+.row .who .no{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;margin-right:6px;vertical-align:2px}
+.row .ttl{margin-top:2px;font-size:15px}
+.row .sub{margin-top:4px;font-size:12.5px;color:var(--ink2)}
+.row.break{background:#FFF4D6;border-color:#F0DFAE;grid-template-columns:78px 1fr}
+.row.break .who{font-weight:500;font-size:15px}
+.row.edge{background:#EEF1F7;border-color:#D9DFEC}
+.row.edge .who{font-weight:500;font-size:15px}
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.pc img{width:100%;max-width:260px;border:1px solid var(--line);border-radius:6px;display:block;margin:0 auto 10px;cursor:zoom-in}
+.pc .lb{font-weight:500;margin-bottom:8px}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:10px 8px;margin-top:6px;font:inherit;font-size:14px;cursor:pointer;background:var(--navy);color:#fff}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn:disabled{opacity:.6}
+.hint{font-size:12.5px;color:var(--ink2);margin-top:10px}
+.msg{text-align:center;padding:70px 20px;color:var(--ink2)}
+.msg b{display:block;font-size:19px;color:var(--navy);margin-bottom:8px}
+.foot{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:26px}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
+#lightbox img{max-width:100%;max-height:100%}
+@media(min-width:600px){.hero h1{font-size:32px}.row{grid-template-columns:96px 1fr}.row.break{grid-template-columns:96px 1fr}}
+</style>
+</head>
+<body>
+<div id="app"><div class="msg">載入中…</div></div>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lbimg" alt=""></div>
+<script>
+const SUPABASE_URL = 'https://pjyjpcumakxevxuxwcyx.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_Hxw2qfgBO5BTkX4wG4xeTQ_tEsPG3pc';
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const app = document.getElementById('app');
+let DATA = null;
+
+function msg(title, text) { app.innerHTML = `<div class="msg"><b>${esc(title)}</b>${esc(text)}</div>`; }
+
+async function load() {
+  const slug = new URLSearchParams(location.search).get('e');
+  if (!slug) { msg('找不到頁面', '網址不完整，請重新掃描海報上的 QR Code。'); return; }
+  try {
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    const { data, error } = await sb.from('v_presentation_public').select('*').eq('public_slug', slug).maybeSingle();
+    if (error) throw error;
+    if (!data || !data.public_schedule) { msg('尚未公開', '這場活動的議程還沒有發布，請稍後再來看看。'); return; }
+    DATA = data; render(data);
+  } catch (e) { console.warn(e); msg('載入失敗', '目前無法讀取資料，請稍後再試。'); }
+}
+
+function timeCell(t) {
+  const p = String(t || '').split('–');
+  return p.length === 2 ? `${esc(p[0])}<small>${esc(p[1])}</small>` : esc(t);
+}
+
+function render(d) {
+  const s = d.public_schedule, ag = s.agenda || [], posters = s.posters || [];
+  document.title = `${s.title || '發表會'}｜議程與海報`;
+  let no = 0;
+  const rows = ag.map(r => {
+    if (r.kind === 'talk') {
+      no++;
+      return `<div class="row"><div class="t">${timeCell(r.time)}</div><div>
+        <div class="who"><span class="no">${no}</span>${esc(r.who)}</div>
+        <div class="ttl">${esc(r.title)}</div>${r.detail ? `<div class="sub">${esc(r.detail)}</div>` : ''}</div></div>`;
+    }
+    if (r.kind === 'break') return `<div class="row break"><div class="t">${timeCell(r.time)}</div><div class="who">☕ ${esc(r.item)}</div></div>`;
+    return `<div class="row edge"><div class="t">${timeCell(r.time)}</div><div>
+      <div class="who">${esc(r.item)}</div>${(r.who || r.detail) ? `<div class="sub">${esc([r.who, r.detail].filter(Boolean).join('　｜　'))}</div>` : ''}</div></div>`;
+  }).join('');
+  const pcs = posters.map((p, i) => `<div class="pc"><img src="${esc(p.orig)}" alt="${esc(p.label)}" onclick="zoom(${i})" loading="lazy">
+      <div class="lb">${esc(p.label)}</div>
+      <button class="btn" onclick="dl(this,${i},'orig')">⬇ 下載原圖（直式）</button>
+      <button class="btn sec" onclick="dl(this,${i},'tv')">⬇ 下載電子看板版（橫式）</button></div>`).join('');
+  const pub = s.published_at ? new Date(s.published_at).toLocaleString('zh-TW', { hour12: false }) : '';
+  app.innerHTML = `
+    <div class="hero">
+      <div class="org">${esc(s.org || '福智佛教學院 佛法應用研究所')}</div>
+      <h1>${esc(s.title)}<span class="pill">${esc(s.term)}</span></h1>
+      ${s.slogan ? `<div class="slogan">${esc(s.slogan)}</div>` : ''}
+      <div class="meta"><span>📅 ${esc(s.date_long || d.event_date)}</span><span>🕘 ${esc(s.time_text)}</span><span>📍 ${esc(s.place)}${s.place_sub ? '（' + esc(s.place_sub) + '）' : ''}</span></div>
+    </div>
+    <div class="wrap">
+      <h2>議程</h2>${rows || '<div class="msg">議程尚未排定</div>'}
+      ${pcs ? `<h2>海報下載</h2><div class="posters">${pcs}</div><div class="hint">「電子看板版」已逆時針轉 90°，可直接放進電視看板播放；手機若沒有直接下載，請長按圖片儲存。</div>` : ''}
+      <div class="foot">${pub ? '資料更新時間：' + esc(pub) + '　' : ''}議程如有異動，以現場公告為準</div>
+    </div>`;
+}
+
+function zoom(i) { const p = DATA.public_schedule.posters[i]; document.getElementById('lbimg').src = p.orig; document.getElementById('lightbox').style.display = 'flex'; }
+
+async function dl(btn, i, kind) {
+  const s = DATA.public_schedule, p = s.posters[i], url = kind === 'tv' ? p.tv : p.orig, old = btn.textContent;
+  btn.disabled = true; btn.textContent = '下載中…';
+  try {
+    const r = await fetch(url, { mode: 'cors' }); if (!r.ok) throw new Error('http ' + r.status);
+    const blob = await r.blob(), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${s.file_prefix || ''}_${p.label.replace(/[\s　（）()]+/g, '_').replace(/_$/, '')}_${kind === 'tv' ? '看板版' : '原圖'}.jpg`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { console.warn(e); window.open(url, '_blank'); }
+  btn.disabled = false; btn.textContent = old;
+}
+load();
+</script>
+</body>
+</html>

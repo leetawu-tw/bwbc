@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.101 2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.103 2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -11519,6 +11519,19 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
   {
+    version: 'v10.103', date: '2026-12-06',
+    items: [
+      '發表會「④ 對外公開」新增「🚀 更新發布」：把目前的流程表與海報（原圖＋電子看板版）存成公開版，海報上的 QR Code 連到新的公開頁 event.html（免登入，顯示時間／項目／發表者／論文題目，並可下載海報）；另有「停止公開」「開啟公開頁」；需先執行 event_public.sql'
+    ]
+  },
+  {
+    version: 'v10.102', date: '2026-12-05',
+    items: [
+      '發表會「流程安排」新增「開場」與「結尾」兩段（預設 5 分鐘「主持人／師長鼓勵開場」、15 分鐘「主持人／師長勉勵與結總」，可改長度、發表人、內容、備註），畫面預覽、列印、Word 同步；場次開始時間改為開場時間（例：08:55），第一位同學時間維持 09:00',
+      '流程安排的「換場」預設改為 0 分鐘（已儲存過的場次維持原設定）；海報的時間文字預設改含開場與結尾'
+    ]
+  },
+  {
     version: 'v10.101', date: '2026-12-04',
     items: [
       '發表會「評審」每一列新增「✎ 編輯」，可修改姓名、職稱、用餐（與工作人員相同），列表同時顯示用餐'
@@ -20418,11 +20431,13 @@ function posterPublicUrl(slug) {
 }
 // 流程安排尚未儲存時的預設設定（與「流程安排」視窗的預設一致）
 function presSchedDefaultCfg(ev, n) {
-  const c = ev.schedule_config || {}, mid = Math.ceil(n / 2);
+  const c = ev.schedule_config || {}, mid = Math.ceil(n / 2), noCfg = !ev.schedule_config;   // 還沒存過流程設定的場次，預設帶入開場與結尾；已存過但沒設開場／結尾的舊場次維持不排
   return {
     first_start: c.first_start || (ev.start_time ? String(ev.start_time).slice(0, 5) : '09:00'),
     report_min: c.report_min ?? (ev.duration_minutes_per_person || 15),
-    comment_min: c.comment_min ?? 10, changeover_min: c.changeover_min ?? 2,
+    comment_min: c.comment_min ?? 10, changeover_min: c.changeover_min ?? 0,
+    open: Object.assign({ enabled: noCfg, minutes: 5, speaker: '主持人', content: '師長鼓勵開場', note: '主持人介紹' }, c.open || {}),
+    close: Object.assign({ enabled: noCfg, minutes: 15, speaker: '主持人', content: '師長勉勵與結總', note: '師長推派' }, c.close || {}),
     tea: Object.assign({ enabled: true, after: mid, minutes: 15, label: '茶點時間' }, c.tea || {}),
     other: Object.assign({ enabled: false, after: mid, minutes: 60, label: '午餐' }, c.other || {}),
   };
@@ -20439,13 +20454,17 @@ async function posterCollect() {
   const sc = presSchedDefaultCfg(ev, parts.length), cmp = presSchedCompute(sc, parts), t = presMinToTime;
   const hm = n => `${Math.floor(n / 60)}:${String(Math.round(n) % 60).padStart(2, '0')}`;
   const rows = cmp.rows.filter(r => r.type === 'talk').map(r => ({ name: r.p.students?.name_zh || '', title: r.p.title_zh || '', time: `${t(r.rS)}–${t(r.cE)}` }));
+  const agenda = cmp.rows.filter(r => r.type !== 'change').map(r => r.type === 'talk'
+    ? { kind: 'talk', time: `${t(r.rS)}–${t(r.cE)}`, item: '論文計畫發表', who: r.p.students?.name_zh || '', title: r.p.title_zh || '', detail: `報告 ${t(r.rS)}–${t(r.rE)}　評論 ${t(r.rE)}–${t(r.cE)}` }
+    : r.type === 'break' ? { kind: 'break', time: `${t(r.s)}–${t(r.e)}`, item: r.label, who: '', title: '', detail: '' }
+    : { kind: r.type, time: `${t(r.s)}–${t(r.e)}`, item: r.content || '', who: r.speaker || '', title: '', detail: r.note || '' });
   return {
-    slug: ev.public_slug || '',
+    slug: ev.public_slug || '', agenda,
     a: {
       slogan: c.slogan || '智慧啟航', termNum: term[0] || '', termSem: term[1] || '',
       sub1: c.sub1 || '佛法應用研究所', sub2: c.sub2 || (PRES_TYPE_LABEL[ev.type] || ''),
       dateParts: [String(roc), String(mo), String(d)], dateLong: `${roc}年${mo}月${d}日 星期${wk}`,
-      timeText: c.time_text || `${hm(presTimeToMin(sc.first_start))}-${hm(cmp.end)}`,
+      timeText: c.time_text || `${hm(cmp.start)}-${hm(cmp.end)}`,
       placeMain: c.place_main || ev.location || '', placeSub: c.place_sub || '', rows,
     }
   };
@@ -20462,7 +20481,7 @@ async function posterBuild(width) {
   await document.fonts.load('400 40px "LXGW WenKai TC"', '智慧啟航佛法應用研究所發表者時間論文題目掃描查看最新議程流程與海報梵語玲玲階梯教室上下' + d.a.slogan + d.a.sub1 + d.a.sub2 + d.a.placeMain + d.a.placeSub + d.a.rows.map(r => r.name + r.title).join(''));
   await document.fonts.load('400 40px "Yuji Boku"', posterSlogan(d.a.slogan));
   await document.fonts.load('700 40px "Noto Serif TC"', '0123456789/:–-');
-  return { cover: posterRenderCover(a, width), lists: posterRenderList(a, width) };
+  return { cover: posterRenderCover(a, width), lists: posterRenderList(a, width), agenda: d.agenda, a: d.a };
 }
 function presRenderPosterBox() {
   const box = document.getElementById('pres-poster-box'); if (!box) return;
@@ -20487,7 +20506,15 @@ function presRenderPosterBox() {
       <button class="btn btn-sec btn-sm" onclick="presPosterDownload('orig')">⬇ 下載原圖（直式 JPG）</button>
       <button class="btn btn-sec btn-sm" onclick="presPosterDownload('tv')">⬇ 下載電子看板版（逆時針轉 90°，JPG）</button>
     </div>
-    <div style="font-size:12.5px;color:var(--ink3)">公開網址：${url ? `<span style="user-select:all">${esc(url)}</span> <button class="btn btn-sec btn-sm" onclick="navigator.clipboard.writeText('${esc(url)}').then(()=>showToast('已複製公開網址'))">複製</button>　（公開頁下一步建置，海報上的 QR Code 已先指向這個網址）` : '儲存海報設定後會產生（海報上的 QR Code 指向這個網址）'}</div>`;
+    <div style="border-top:1px dashed var(--cr2);margin-top:12px;padding-top:12px">
+      <div style="font-weight:600;margin-bottom:6px">🌐 公開頁（海報上的 QR Code 連到這裡，不用登入）</div>
+      <div style="font-size:12.5px;color:var(--ink3);margin-bottom:8px">按「更新發布」會把目前的流程表與海報存成公開版；之後流程或海報有改，要再按一次才會更新。${ev.public_schedule?.published_at ? `<br>目前公開版發布時間：<strong>${esc(new Date(ev.public_schedule.published_at).toLocaleString('zh-TW', { hour12: false }))}</strong>` : '<br>目前<strong>尚未發布</strong>，掃 QR Code 會看到「尚未公開」。'}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="btn btn-pri btn-sm" onclick="presPosterPublish()">🚀 更新發布</button>
+        ${ev.public_schedule && url ? `<a class="btn btn-sec btn-sm" href="${esc(url)}" target="_blank" rel="noopener">🔗 開啟公開頁</a><button class="btn btn-sec btn-sm" onclick="presPosterUnpublish()">🚫 停止公開</button>` : ''}
+      </div>
+      <div style="font-size:12.5px;color:var(--ink3)">公開網址：${url ? `<span style="user-select:all">${esc(url)}</span> <button class="btn btn-sec btn-sm" onclick="navigator.clipboard.writeText('${esc(url)}').then(()=>showToast('已複製公開網址'))">複製</button>` : '儲存海報設定或按「更新發布」後會產生'}</div>
+    </div>`;
 }
 async function presPosterSave() {
   try {
@@ -20519,6 +20546,41 @@ async function presPosterPreview() {
     const img = c => `<img src="${c.toDataURL('image/jpeg', 0.85)}" style="width:240px;border:1px solid var(--cr2);border-radius:6px">`;
     presShowSimpleModal('👁 海報預覽（實際下載的圖更大更清楚）', `<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">${img(r.cover)}${r.lists.map(img).join('')}</div>`, async () => true);
   } catch (e) { showToast('預覽失敗：' + e.message, 'error'); console.warn(e); }
+}
+/* ── 更新發布：把目前流程表＋海報存成公開版（presentation_events.public_schedule），event.html 只讀這份快照 ── */
+async function presPosterPublish() {
+  try {
+    if (!confirm('確定要更新公開頁嗎？\n會用目前的流程表與海報取代公開版，所有掃 QR Code 的人都會看到新內容。')) return;
+    if (!(await presPosterSave())) return;
+    showToast('正在產生並上傳海報，請稍候…');
+    const ev = PRES_CUR_EVENT, c = ev.poster_config || {};
+    const rO = await posterBuild(1449), rT = await posterBuild(1080); if (!rO || !rT) return;
+    const bucket = sb.storage.from('presentation-files'), v = Date.now(), base = `posters/${ev.id}/published/`;
+    const items = [['海報1　主視覺', 'cover', rO.cover, rT.cover], ...rO.lists.map((cv, i) => [rO.lists.length > 1 ? `海報2　發表者名單（${i + 1}）` : '海報2　發表者名單', 'list' + (i + 1), cv, rT.lists[i]])];
+    const posters = [];
+    for (const [label, key, cvO, cvT] of items) {
+      const up = async (name, canvas) => {
+        const { error } = await bucket.upload(base + name, await posterToJpeg(canvas, 0.92), { upsert: true, contentType: 'image/jpeg' });
+        if (error) throw new Error('海報上傳失敗：' + error.message);
+        return bucket.getPublicUrl(base + name).data.publicUrl + '?v=' + v;
+      };
+      posters.push({ label, orig: await up(key + '.jpg', cvO), tv: await up(key + '_tv.jpg', posterRotateCCW(cvT)) });
+    }
+    const a = rO.a, m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ev.event_date || '');
+    const snap = { published_at: new Date().toISOString(), title: a.sub2, org: a.sub1, term: `${a.termNum} ${a.termSem}`.trim(), slogan: c.slogan || '智慧啟航',
+      date: ev.event_date, date_long: a.dateLong, time_text: a.timeText, place: a.placeMain, place_sub: a.placeSub, agenda: rO.agenda, posters, file_prefix: m ? `${m[1]}-${m[2]}-${m[3]}` : '' };
+    const { data, error } = await sb.from('presentation_events').update({ public_schedule: snap }).eq('id', ev.id).select();
+    if (error) { showToast(/public_schedule/.test(error.message) ? '發布失敗：資料庫還沒有 public_schedule 欄位，請先執行 SQL' : '發布失敗：' + error.message, 'error'); return; }
+    if (!data?.length) { showToast('發布失敗：沒有更新到任何資料（可能是權限不足）', 'error'); return; }
+    ev.public_schedule = snap; presRenderPosterBox(); showToast('✅ 已更新公開頁');
+  } catch (e) { showToast('發布失敗：' + e.message, 'error'); console.warn(e); }
+}
+async function presPosterUnpublish() {
+  if (!confirm('確定停止公開嗎？掃 QR Code 的人會看到「尚未公開」。之後可再按「更新發布」重新公開。')) return;
+  const ev = PRES_CUR_EVENT;
+  const { data, error } = await sb.from('presentation_events').update({ public_schedule: null }).eq('id', ev.id).select();
+  if (error || !data?.length) { showToast('操作失敗：' + (error ? error.message : '沒有更新到任何資料'), 'error'); return; }
+  ev.public_schedule = null; presRenderPosterBox(); showToast('已停止公開');
 }
 async function presPosterDownload(kind) {
   try {
@@ -20703,7 +20765,7 @@ async function openEditPresentationEvent() {
       duration_minutes_per_person: +document.getElementById('pres-edit-duration').value || null,
       location: document.getElementById('pres-edit-location').value || null
     };
-    if (ev.schedule_config && newTime) upd.schedule_config = Object.assign({}, ev.schedule_config, { first_start: newTime.slice(0, 5) }); // 流程安排的第一位時間跟著改
+    if (ev.schedule_config && newTime) { const oc = ev.schedule_config.open; upd.schedule_config = Object.assign({}, ev.schedule_config, { first_start: presMinToTime((presTimeToMin(newTime) ?? 540) + (oc && oc.enabled ? (+oc.minutes || 0) : 0)) }); } // 場次開始時間＝開場時間；流程安排的第一位時間＝開場時間＋開場長度
     const { data: updated, error } = await sb.from('presentation_events').update(upd).eq('id', ev.id).select();
     if (error) { showToast('更新失敗：' + error.message,'error'); return false; }
     if (!updated?.length) { showToast('更新失敗：沒有任何資料被更新（可能是權限不足或場次已不存在），時間沒有存到','error'); return false; }
@@ -20748,16 +20810,8 @@ async function presOpenSchedule() {
   const { data: judges } = await sb.from('presentation_judges').select('*').eq('event_id', ev.id).order('sort_order');
   if (!parts?.length) { showToast('要先加「參加學生」才能排流程','error'); return; }
   PRES_SCHED = { parts, judges: judges || [] };
-  const n = parts.length, mid = Math.ceil(n/2);
-  const c = ev.schedule_config || {};
-  const cfg = {
-    first_start: c.first_start || (ev.start_time ? String(ev.start_time).slice(0, 5) : '09:00'),
-    report_min: c.report_min ?? (ev.duration_minutes_per_person || 15),
-    comment_min: c.comment_min ?? 10,
-    changeover_min: c.changeover_min ?? 2,
-    tea: Object.assign({ enabled:true, after:mid, minutes:15, label:'茶點時間' }, c.tea || {}),
-    other: Object.assign({ enabled:false, after:mid, minutes:60, label:'午餐' }, c.other || {}),
-  };
+  const n = parts.length;
+  const cfg = presSchedDefaultCfg(ev, n);
   let modal = document.getElementById('pres-schedule-modal');
   if (!modal) {
     modal = document.createElement('div');
@@ -20771,10 +20825,28 @@ async function presOpenSchedule() {
       <button class="modal-close" onclick="closeModal('pres-schedule-modal')">✕</button></div>
     <div class="modal-body" style="max-height:72vh;overflow:auto">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
-        ${fld('第一位開始時間','sch-first',cfg.first_start,'time','')}
+        ${fld('第一位同學開始時間','sch-first',cfg.first_start,'time','')}
         ${fld('每人報告（分鐘）','sch-report',cfg.report_min)}
         ${fld('評論（分鐘）','sch-comment',cfg.comment_min)}
         ${fld('換場（分鐘）','sch-change',cfg.changeover_min)}
+      </div>
+      <div style="background:var(--cr3);border-radius:8px;padding:10px 12px;margin-bottom:10px">
+        <label style="font-weight:600"><input type="checkbox" id="sch-open-on" ${cfg.open.enabled?'checked':''} onchange="presSchedRefresh()"> 開場（排在第一位同學之前，場次開始時間＝開場時間）</label>
+        <div style="display:grid;grid-template-columns:90px 1fr 1fr 1fr;gap:10px;margin-top:8px">
+          ${fld('長度（分鐘）','sch-open-min',cfg.open.minutes)}
+          ${fld('發表人','sch-open-speaker',esc(cfg.open.speaker),'text','')}
+          ${fld('內容','sch-open-content',esc(cfg.open.content),'text','')}
+          ${fld('備註','sch-open-note',esc(cfg.open.note),'text','')}
+        </div>
+      </div>
+      <div style="background:var(--cr3);border-radius:8px;padding:10px 12px;margin-bottom:10px">
+        <label style="font-weight:600"><input type="checkbox" id="sch-close-on" ${cfg.close.enabled?'checked':''} onchange="presSchedRefresh()"> 結尾（排在最後一位同學之後）</label>
+        <div style="display:grid;grid-template-columns:90px 1fr 1fr 1fr;gap:10px;margin-top:8px">
+          ${fld('長度（分鐘）','sch-close-min',cfg.close.minutes)}
+          ${fld('發表人','sch-close-speaker',esc(cfg.close.speaker),'text','')}
+          ${fld('內容','sch-close-content',esc(cfg.close.content),'text','')}
+          ${fld('備註','sch-close-note',esc(cfg.close.note),'text','')}
+        </div>
       </div>
       <div style="background:var(--cr3);border-radius:8px;padding:10px 12px;margin-bottom:10px">
         <div style="font-weight:600;margin-bottom:6px">☕ 需要茶點時間嗎？</div>
@@ -20811,7 +20883,9 @@ function presSchedReadForm() {
   const num = (id, def) => { const v = parseInt(g(id).value, 10); return isNaN(v) || v < 0 ? def : v; };
   return {
     first_start: g('sch-first').value || '09:00',
-    report_min: num('sch-report', 15), comment_min: num('sch-comment', 10), changeover_min: num('sch-change', 2),
+    report_min: num('sch-report', 15), comment_min: num('sch-comment', 10), changeover_min: num('sch-change', 0),
+    open: { enabled: g('sch-open-on').checked, minutes: num('sch-open-min', 5), speaker: g('sch-open-speaker').value.trim(), content: g('sch-open-content').value.trim(), note: g('sch-open-note').value.trim() },
+    close: { enabled: g('sch-close-on').checked, minutes: num('sch-close-min', 15), speaker: g('sch-close-speaker').value.trim(), content: g('sch-close-content').value.trim(), note: g('sch-close-note').value.trim() },
     tea: { enabled: (document.querySelector('input[name="sch-tea"]:checked')||{}).value === 'yes',
            after: num('sch-tea-after', 1), minutes: num('sch-tea-min', 15), label: (g('sch-tea-label').value || '茶點時間').trim() },
     other: { enabled: g('sch-other-on').checked,
@@ -20822,6 +20896,8 @@ function presSchedReadForm() {
 function presSchedCompute(cfg, parts) {
   const rows = [], n = parts.length;
   let cur = presTimeToMin(cfg.first_start); if (cur == null) cur = 540;
+  const oc = cfg.open?.enabled ? Math.max(0, +cfg.open.minutes || 0) : 0, start = cur - oc;   // 開場排在第一位同學之前
+  if (cfg.open?.enabled) rows.push({ type:'open', no:'0', s:start, e:cur, minutes:oc, speaker:cfg.open.speaker, content:cfg.open.content, note:cfg.open.note });
   const breaks = [];
   if (cfg.tea?.enabled) breaks.push(Object.assign({ kind:'tea' }, cfg.tea));
   if (cfg.other?.enabled) breaks.push(Object.assign({ kind:'other' }, cfg.other));
@@ -20835,14 +20911,19 @@ function presSchedCompute(cfg, parts) {
     if (bs.length) bs.forEach(b => { rows.push({ type:'break', label:b.label, kind:b.kind, s:cur, e:cur+b.minutes, minutes:b.minutes }); cur += b.minutes; });
     else if (i+1 < n && cfg.changeover_min > 0) { rows.push({ type:'change', s:cur, e:cur+cfg.changeover_min, minutes:cfg.changeover_min }); cur += cfg.changeover_min; }
   });
-  return { rows, end: cur, warn };
+  if (cfg.close?.enabled) { const cm = Math.max(0, +cfg.close.minutes || 0); rows.push({ type:'close', no:'', s:cur, e:cur+cm, minutes:cm, speaker:cfg.close.speaker, content:cfg.close.content, note:cfg.close.note }); cur += cm; }
+  return { rows, start, end: cur, warn };
 }
 
+function presSchedHeadline(cfg, start, end) {
+  const t = presMinToTime;
+  return `每人報告 ${cfg.report_min} 分鐘、評論 ${cfg.comment_min} 分鐘${cfg.changeover_min > 0 ? `、換場 ${cfg.changeover_min} 分鐘` : ''}　預計 ${t(start)} 開始，${t(end)} 結束`;
+}
 function presSchedRefresh() {
   const box = document.getElementById('sch-preview'); if (!box || !PRES_SCHED) return;
   const cfg = presSchedReadForm();
-  const { rows, end, warn } = presSchedCompute(cfg, PRES_SCHED.parts);
-  const t = presMinToTime, first = presTimeToMin(cfg.first_start);
+  const { rows, start, end, warn } = presSchedCompute(cfg, PRES_SCHED.parts);
+  const t = presMinToTime, first = start;
   const tr = rows.map(r => {
     if (r.type === 'talk') {
       const s = r.p.students || {};
@@ -20850,6 +20931,7 @@ function presSchedRefresh() {
         <td style="white-space:nowrap">${esc(s.student_code||'')} ${esc(s.name_zh||'')}</td><td>${esc(r.p.title_zh||'')}</td>
         <td style="font-size:12px;color:var(--ink3)">報告 ${t(r.rS)}–${t(r.rE)}　評論 ${t(r.rE)}–${t(r.cE)}</td></tr>`;
     }
+    if (r.type === 'open' || r.type === 'close') return `<tr style="background:#EEF3FA"><td style="text-align:center">${r.no}</td><td style="white-space:nowrap">${t(r.s)}–${t(r.e)}</td><td style="white-space:nowrap">${esc(r.speaker)}</td><td>${esc(r.content)}</td><td style="font-size:12px;color:var(--ink3)">${esc(r.note)}</td></tr>`;
     if (r.type === 'break') return `<tr style="background:#FFF4D6"><td></td><td style="white-space:nowrap">${t(r.s)}–${t(r.e)}</td><td colspan="3"><strong>${r.kind==='tea'?'☕ ':'🍱 '}${esc(r.label)}</strong>（${r.minutes} 分鐘）</td></tr>`;
     return `<tr style="color:var(--ink3);font-size:12px"><td></td><td style="white-space:nowrap">${t(r.s)}–${t(r.e)}</td><td colspan="3">換場（${r.minutes} 分鐘）</td></tr>`;
   }).join('');
@@ -20864,7 +20946,7 @@ function presSchedRefresh() {
 
 async function presSchedSave() {
   const cfg = presSchedReadForm();
-  const { error } = await sb.from('presentation_events').update({ schedule_config: cfg, duration_minutes_per_person: cfg.report_min || null, start_time: cfg.first_start || null }).eq('id', PRES_CUR_EVENT.id); // 第一位開始時間＝場次開始時間，簽到表等才會一致
+  const { error } = await sb.from('presentation_events').update({ schedule_config: cfg, duration_minutes_per_person: cfg.report_min || null, start_time: presMinToTime(presSchedCompute(cfg, PRES_SCHED.parts).start) }).eq('id', PRES_CUR_EVENT.id); // 場次開始時間＝開場時間（沒開場則為第一位同學時間），簽到表等才會一致
   if (error) { showToast(/schedule_config/.test(error.message) ? '儲存失敗：資料庫還沒有 schedule_config 欄位，請先執行新增欄位的 SQL' : '儲存失敗：' + error.message, 'error'); return; }
   const { data } = await sb.from('presentation_events').select('*').eq('id', PRES_CUR_EVENT.id).maybeSingle();
   PRES_CUR_EVENT = data;
@@ -20875,13 +20957,14 @@ async function presSchedSave() {
 
 function presSchedPrint() {
   const ev = PRES_CUR_EVENT, cfg = presSchedReadForm();
-  const { rows, end } = presSchedCompute(cfg, PRES_SCHED.parts);
+  const { rows, start, end } = presSchedCompute(cfg, PRES_SCHED.parts);
   const t = presMinToTime;
   const body = rows.map(r => {
     if (r.type === 'talk') {
       const s = r.p.students || {};
       return `<tr><td>${r.no}</td><td class="nw">${t(r.rS)}–${t(r.cE)}</td><td class="nw">${esc(s.name_zh||'')}</td><td class="l">${esc(r.p.title_zh||'')}</td><td class="sm">報告 ${t(r.rS)}–${t(r.rE)}<br>評論 ${t(r.rE)}–${t(r.cE)}</td></tr>`;
     }
+    if (r.type === 'open' || r.type === 'close') return `<tr><td>${r.no}</td><td class="nw">${t(r.s)}–${t(r.e)}</td><td class="nw">${esc(r.speaker)}</td><td class="l">${esc(r.content)}</td><td class="sm">${esc(r.note)}</td></tr>`;
     if (r.type === 'break') return `<tr class="brk"><td></td><td class="nw">${t(r.s)}–${t(r.e)}</td><td colspan="3">${r.kind==='tea'?'☕ ':''}${esc(r.label)}（${r.minutes} 分鐘）</td></tr>`;
     return `<tr class="chg"><td></td><td class="nw">${t(r.s)}–${t(r.e)}</td><td colspan="3">換場</td></tr>`;
   }).join('');
@@ -20901,7 +20984,7 @@ function presSchedPrint() {
     + '<h2>福智學校財團法人福智佛教學院</h2>'
     + `<div class="sub">佛法應用研究所 ${esc(PRES_TYPE_LABEL[ev.type]||'')} 流程表</div>`
     + `<div class="info">日期：${esc(ev.event_date)}　地點：${esc(ev.location||'')}</div>`
-    + `<div class="info">每人報告 ${cfg.report_min} 分鐘、評論 ${cfg.comment_min} 分鐘、換場 ${cfg.changeover_min} 分鐘　預計 ${t(presTimeToMin(cfg.first_start) ?? 540)} 開始，${t(end)} 結束</div>`
+    + `<div class="info">${presSchedHeadline(cfg, start, end)}</div>`
     + (judges ? `<div class="info">評審：${judges}</div>` : '')
     + `<table><thead><tr><th style="width:36px">序</th><th style="width:100px">時間</th><th style="width:80px">同學</th><th>${esc(PRES_TITLE_LABEL[ev.type]||'題目')}</th><th style="width:120px">報告／評論</th></tr></thead><tbody>${body}</tbody></table>`
     + '<scr'+'ipt>window.onload=()=>window.print()<\/scr'+'ipt></bo'+'dy></ht'+'ml>';
@@ -20967,20 +21050,21 @@ function presSafeSheetName(s, used) {
 async function presSchedExportWord() {
   try {
     const ev = PRES_CUR_EVENT, cfg = presSchedReadForm();
-    const { rows, end } = presSchedCompute(cfg, PRES_SCHED.parts);
+    const { rows, start, end } = presSchedCompute(cfg, PRES_SCHED.parts);
     const t = presMinToTime;
     const judges = (PRES_SCHED.judges || []).map(j => j.name).join('、');
     const widths = [600, 1500, 1300, 4706, 2100];
     const tr = [{ header: true, cells: ['序', '時間', '同學', PRES_TITLE_LABEL[ev.type] || '題目', '報告／評論'] }];
     rows.forEach(r => {
       if (r.type === 'talk') tr.push({ height: 520, cells: [String(r.no), `${t(r.rS)}–${t(r.cE)}`, r.p.students?.name_zh || '', { t: r.p.title_zh || '', align: 'left' }, { t: `報告 ${t(r.rS)}–${t(r.rE)}\n評論 ${t(r.rE)}–${t(r.cE)}`, align: 'left', sz: 18 }] });
+      else if (r.type === 'open' || r.type === 'close') tr.push({ height: 520, cells: [r.no, `${t(r.s)}–${t(r.e)}`, r.speaker || '', { t: r.content || '', align: 'left' }, { t: r.note || '', align: 'left', sz: 18 }] });
       else if (r.type === 'break') tr.push({ cells: ['', `${t(r.s)}–${t(r.e)}`, { t: `${r.kind === 'tea' ? '☕ ' : ''}${r.label}（${r.minutes} 分鐘）`, span: 3, b: true, fill: 'FFF4D6' }] });
       else tr.push({ cells: ['', { t: `${t(r.s)}–${t(r.e)}`, sz: 16, color: '777777' }, { t: '換場', span: 3, sz: 16, color: '777777' }] });
     });
     const body = docxPara('福智學校財團法人福智佛教學院', { align: 'center', b: true, sz: 36, after: 40 })
       + docxPara(`佛法應用研究所 ${PRES_TYPE_LABEL[ev.type] || ''} 流程表`, { align: 'center', sz: 30, after: 120 })
       + docxPara(`日期：${ev.event_date}　地點：${ev.location || ''}`, { sz: 24 })
-      + docxPara(`每人報告 ${cfg.report_min} 分鐘、評論 ${cfg.comment_min} 分鐘、換場 ${cfg.changeover_min} 分鐘　預計 ${t(presTimeToMin(cfg.first_start) ?? 540)} 開始，${t(end)} 結束`, { sz: 24 })
+      + docxPara(presSchedHeadline(cfg, start, end), { sz: 24 })
       + (judges ? docxPara(`評審：${judges}`, { sz: 24 }) : '')
       + docxPara('', { after: 60 }) + docxTable(widths, tr);
     presDownloadBlob(await docxBuildBlob(body, false), `${ev.event_date}_流程表.docx`);
