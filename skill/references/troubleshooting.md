@@ -195,6 +195,28 @@ async function deleteX(id) {
 }
 ```
 
+## 症狀15：TA（或其他新角色）看到的名單「少幾筆」，而且每個人缺的人不一樣
+
+> 補回：原記於 2026-09-28，後來遺失，2026-12-06 依規則 29 與 course-materials 待辦文件重建。
+
+**症狀特徵**：「TA 課程管理／全班完成度總覽」補完 `enrollments_ta_read` 後，名單能出來了，但「應該 9 人只看到 8 人」，而且每位 TA 缺的人還不一樣（教師、admin 看都正常）。
+
+**原因**：程式用巢狀 select（`enrollments` 帶出 `students(...)`）。外層 `enrollments` 與子表 `students` 是**各自套用 RLS**；`students` 沒有 TA 可讀政策時，被擋的那幾筆子表欄位會安靜地變成 `null`，前端 `.filter(Boolean)` 又把它們濾掉，畫面就少幾筆。每位 TA 因為各自對少數學生碰巧有其他讀取權，缺的人才會不同。
+
+**排查順序**：
+1. 看查詢字串有沒有巢狀帶出其他表（`表名(欄位…)`）。
+2. 對每一張被帶出的子表查 `pg_policies`，確認該角色有可讀政策。
+3. 補政策（2026-10-03 已確認執行並核對）：
+```sql
+CREATE POLICY students_ta_read ON students
+FOR SELECT USING (
+  id IN (SELECT e.student_id FROM enrollments e WHERE is_offering_ta(e.offering_id))
+);
+```
+4. 請使用者用兩位不同 TA 帳號各看一次，人數一致才算完成。
+
+詳見 `conventions.md` 規則 29。
+
 ## 症狀16：統計頁或填答頁突然多出一批沒人填的題目（或某些課程看不到該有的題目）
 
 **可能原因**：`survey_questions` 是全域題庫。新增分類欄位（如 `kind='remote'`）或新題目後，沒有在讀取題目的地方加篩選。
@@ -359,3 +381,20 @@ FROM students WHERE student_code IN ('學號1','學號2') LIMIT 10;
 
 **補充說明存不進去**：toast 出現「請確認已執行 udb_report_notes.sql」→ 表或 GRANT 沒建（規則43）。教12「載入失敗」→ 還沒執行 `schema/udb_teacher_load.sql`。
 
+
+## 症狀30：發表會公開頁（event.html）打不開、顯示「尚未公開」或內容是舊的
+
+**先不要改程式**，依畫面看到的訊息對照：
+
+| 看到什麼 | 原因 | 做法 |
+|---|---|---|
+| Netlify 英文「Page not found」 | `event.html` 還沒 push／部署（2026-12-06 真實案例：「開啟公開頁」仍是 404） | `git add event.html`、commit、push；到 Netlify Deploys 等狀態變 Published |
+| 「網址不完整」 | 網址缺 `?e=代碼` | 用後台「🔗 開啟公開頁」或重新掃 QR Code |
+| 「尚未公開」 | `public_schedule` 還是空的，或按過「停止公開」 | 後台「④ 對外公開」按「🚀 更新發布」 |
+| 「載入失敗」 | view `v_presentation_public` 沒建或沒 GRANT anon | 執行 `event_public.sql`；F12 看 `rest/v1/v_presentation_public` 的回應碼 |
+| 海報圖破圖／下載失敗 | bucket 不是 public，或上傳失敗 | `SELECT id, public FROM storage.buckets WHERE id='presentation-files';` 應為 true；重按「更新發布」 |
+| 議程或海報是舊的 | 公開版是快照，改了流程或海報後沒再按「更新發布」 | 再按一次 |
+| 「發布失敗：沒有更新到任何資料」 | RLS 擋住（症狀13） | 確認登入帳號是 admin／有權限 |
+| 「發布失敗：資料庫還沒有 public_schedule 欄位」 | SQL 沒跑 | 執行 `event_public.sql`（可重複執行） |
+
+**QR Code 掃了沒反應**：先確認上面「已部署」「已發布」兩件事。QR Code 指向正式站網址，從 localhost 測試後台不影響網址，但網站沒部署前一定掃不到。
