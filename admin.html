@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.104 2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.105 2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -5062,6 +5062,7 @@ async function loadSurveyAdmin() {
           ${(s.status==='open'||s.status==='closed') ? `<button class="btn" onclick="viewSurveyIncompleteByStudent('${s.id}')">📋 未填名單－依學生</button>` : ''}
           ${(s.status==='open'||s.status==='closed') ? `<button class="btn btn-pri" onclick="viewSurveyStats('${s.id}')">📊 統計結果</button>` : ''}
           ${(s.status==='open'||s.status==='closed') ? `<button class="btn" onclick="toggleSurveyTeacherVisible('${s.id}',${!s.teacher_visible})" style="${s.teacher_visible?'background:#FFF3E0;color:#B05010':'background:#EAF4EE;color:#1F5C3A'}">${s.teacher_visible?'🔒 收回老師可見':'👁 公開結果給老師'}</button>` : ''}
+          <button class="btn" onclick="previewSurveyQuestions('${s.id}')" title="預覽同學會看到的題目（唯讀）">👁 預覽題目</button>
           <button class="btn" onclick="editSurveyModal('${s.id}')">✏️ 編輯</button>
           ${s.status==='draft' ? `<button class="btn" onclick="deleteSurvey('${s.id}','${s.title.replace(/'/g,'')}')" style="background:#FEE;color:var(--red)">🗑 刪除</button>` : ''}
         </div>
@@ -5073,6 +5074,67 @@ async function loadSurveyAdmin() {
     wrap.innerHTML = `<div style="color:var(--red);padding:20px">載入失敗：${e.message}</div>`;
     console.warn('loadSurveyAdmin:', e);
   }
+}
+
+/* 預覽題目（唯讀）：題目全校共用，數位課程在一般題後多 8 題遠距題；不產生任何填答資料 */
+async function previewSurveyQuestions(surveyId) {
+  try {
+    const { data:survey } = await sb.from('surveys')
+      .select('id, title, semester_id, semesters(label)').eq('id', surveyId).maybeSingle();
+    const { data:qs, error:qErr } = await sb.from('survey_questions')
+      .select('id, question_text, type, options, required, sort_order, kind')
+      .eq('active', true).order('sort_order');
+    if (qErr) throw qErr;
+    const general = (qs||[]).filter(q=>q.kind !== 'remote');
+    const remote  = (qs||[]).filter(q=>q.kind === 'remote');
+
+    // 該學期的數位課程（會多出遠距題的課）
+    let digital = [];
+    if (survey?.semester_id) {
+      const { data:offs } = await sb.from('course_offerings')
+        .select('id, courses(code, name_zh, is_digital)')
+        .eq('semester_id', survey.semester_id).eq('is_active', true).eq('is_cancelled', false);
+      digital = (offs||[]).filter(o=>o.courses?.is_digital)
+        .map(o=>`${o.courses.name_zh||''}${o.courses.code?'（'+o.courses.code+'）':''}`)
+        .sort((a,b)=>a.localeCompare(b,'zh'));
+    }
+
+    const qHtml = (q, n) => {
+      const opts = Array.isArray(q.options) ? q.options : [];
+      const body = q.type === 'single'
+        ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${opts.map(o=>`<span style="font-size:12px;padding:3px 10px;border:1px solid var(--cr2);border-radius:6px;color:var(--ink3)">${esc(String(o))}</span>`).join('')}</div>`
+        : `<div style="margin-top:6px;border:1px dashed var(--cr2);border-radius:6px;height:34px;font-size:12px;color:var(--ink3);padding:7px 10px">（開放填寫）</div>`;
+      return `<div style="padding:9px 0;border-bottom:1px solid var(--cr2)">
+        <div style="font-size:13.5px;line-height:1.6"><strong>${n}.</strong> ${esc(q.question_text||'')}${q.required?' <span style="color:var(--red)">*</span>':'<span style="color:var(--ink3);font-size:11.5px">（選填）</span>'}</div>${body}</div>`;
+    };
+    const genHtml = general.map((q,i)=>qHtml(q,i+1)).join('') || '<div style="padding:16px;color:var(--ink3)">目前沒有啟用的一般題</div>';
+    const remHtml = remote.map((q,i)=>qHtml(q,i+1)).join('');
+
+    const html = `
+      <div style="font-size:12.5px;color:var(--ink3);margin-bottom:10px">${esc(survey?.title||'')}　${esc(survey?.semesters?.label||'')}<br>
+        唯讀預覽，不會產生填答資料；呈現內容與同學填答頁的題目相同。</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="btn btn-pri" id="svpv-b1" onclick="svPvTab(1)">一般課程　共 ${general.length} 題</button>
+        <button class="btn" id="svpv-b2" onclick="svPvTab(2)">數位課程　共 ${general.length + remote.length} 題</button>
+      </div>
+      <div style="max-height:52vh;overflow-y:auto;border:1px solid var(--cr2);border-radius:8px;padding:4px 14px">
+        <div id="svpv-p1">${genHtml}</div>
+        <div id="svpv-p2" style="display:none">${genHtml}
+          <div style="margin:12px 0 2px;padding:7px 10px;background:#FFF3E0;color:#B05010;font-size:12.5px;border-radius:6px">
+            以下 ${remote.length} 題僅「數位課程」的同學會看到（遠距教學課程 教學品質調查；1＝非常不滿意，5＝非常滿意）</div>
+          ${remHtml}
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--ink3)">
+        本學期數位課程（${digital.length} 門，會多出遠距題）：${digital.length ? esc(digital.join('、')) : '無'}</div>`;
+    openThModal('題目預覽', html);
+  } catch(e) { showToast('載入失敗：'+e.message,'error'); console.warn('previewSurveyQuestions:', e); }
+}
+function svPvTab(n) {
+  document.getElementById('svpv-p1').style.display = n===1 ? '' : 'none';
+  document.getElementById('svpv-p2').style.display = n===2 ? '' : 'none';
+  document.getElementById('svpv-b1').className = 'btn' + (n===1 ? ' btn-pri' : '');
+  document.getElementById('svpv-b2').className = 'btn' + (n===2 ? ' btn-pri' : '');
 }
 
 /* 建立調查 */
@@ -5138,7 +5200,7 @@ async function editSurveyModal(surveyId) {
   const semOpts = SURVEY_SEMESTERS.map(s=>
     `<option value="${s.id}" ${s.id===sv.semester_id?'selected':''}>${s.label}</option>`
   ).join('');
-  const toLocal = iso => iso ? new Date(iso).toISOString().slice(0,16) : '';
+  const toLocal = iso => utcIsoToTaipeiInputValue(iso); // 台灣時間顯示（原本用 toISOString 是 UTC，少 8 小時）
   const html = `
     <div style="margin-bottom:14px"><label class="flabel">學期</label>
       <select id="sv-sem" class="finput">${semOpts}</select></div>
@@ -5173,8 +5235,8 @@ async function updateSurvey(surveyId) {
   if (new Date(start)>=new Date(end)) { showToast('結束時間需晚於開始時間','error'); return; }
   const {error} = await sb.from('surveys').update({
     semester_id, round, title,
-    start_at: new Date(start).toISOString(),
-    end_at:   new Date(end).toISOString(),
+    start_at: taipeiInputValueToUtcIso(start),
+    end_at:   taipeiInputValueToUtcIso(end),
   }).eq('id', surveyId);
   if (error) { showToast('更新失敗：'+error.message,'error'); return; }
   closeThModal();
@@ -5270,7 +5332,7 @@ async function genSurveyTokens(surveyId) {
 async function reopenSurvey(surveyId, oldEndAt) {
   // 預設新截止時間：從現在起再往後推7天，admin可自行調整
   const defaultNew = new Date(Date.now() + 7*24*60*60*1000);
-  const defaultStr = defaultNew.toISOString().slice(0,16);
+  const defaultStr = utcIsoToTaipeiInputValue(defaultNew.toISOString()); // 台灣時間（原用UTC，預設值少8小時）
   const oldStr = oldEndAt ? new Date(oldEndAt).toLocaleString('zh-TW') : '—';
   const html = `
     <div style="font-size:13px;color:var(--ink3);margin-bottom:12px">原本截止時間：${oldStr}<br>重新開放後，狀態會變回「開放中」，並套用下面設定的新截止時間。</div>
@@ -5285,10 +5347,11 @@ async function reopenSurvey(surveyId, oldEndAt) {
 async function confirmReopenSurvey(surveyId) {
   const newEndVal = document.getElementById('reopen-new-end').value;
   if (!newEndVal) { showToast('請選擇新截止時間','error'); return; }
-  const newEnd = new Date(newEndVal);
+  const newEndIso = taipeiInputValueToUtcIso(newEndVal);
+  const newEnd = new Date(newEndIso);
   if (newEnd <= new Date()) { showToast('新截止時間必須晚於現在','error'); return; }
   try {
-    const { error } = await sb.from('surveys').update({ status:'open', end_at: newEnd.toISOString() }).eq('id', surveyId);
+    const { error } = await sb.from('surveys').update({ status:'open', end_at: newEndIso }).eq('id', surveyId);
     if (error) { showToast('操作失敗：'+error.message,'error'); return; }
     closeThModal();
     showToast('✅ 已重新開放，新截止時間：'+newEnd.toLocaleString('zh-TW'));
@@ -11527,6 +11590,15 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
       這裡每次忘記手動同步的bug已發生多次(v10.52這次又重演一次)，從此不用再記得這條規則
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
+  {
+    version: 'v10.105', date: '2026-12-11',
+    items: [
+      '教學意見調查：每張調查卡片新增「👁 預覽題目」（草稿／開放中／已截止都可按），不用再進同學的填答連結才能看題目',
+      '預覽視窗有「一般課程」「數位課程」兩個分頁：題目是全校共用的，數位課程在一般題之後多出 8 題遠距教學調查題；視窗下方列出該學期的數位課程',
+      '預覽為唯讀，不會產生填答資料；題目讀 survey_questions（active=true），與統計結果使用同一份資料，不需要新增 SQL',
+      '修正「編輯調查」開始／結束時間每次開啟都少 8 小時：原本顯示時用 UTC、儲存時用瀏覽器時區，兩邊不一致，只要開啟編輯再按儲存，時間就會往前少 8 小時；改為顯示與儲存都用台灣時間（沿用學期行事曆的 utcIsoToTaipeiInputValue／taipeiInputValueToUtcIso）。「重新開放」的預設新截止時間也一併改為台灣時間。先前已被改動過的調查，請開編輯確認時間正確後再儲存一次'
+    ]
+  },
   {
     version: 'v10.104', date: '2026-12-07',
     items: [
