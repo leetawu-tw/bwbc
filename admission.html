@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admission v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取）、「備註：取到備 N」、學年度合計（報到率只計已登記報到的梯次），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
+<!-- BWBC Admission v0.16 2026-12-18 面試階段新增「書審成績參考」：依組別排序（組別／組號／書審成績／名次／研究類型／書審備註），組別篩選、搜尋、可排序；v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取）、「備註：取到備 N」、學年度合計（報到率只計已登記報到的梯次），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -569,6 +569,7 @@ th.adm-rs{position:relative}
         <div class="nav-section">
           <div class="nav-label">第二階段 面試</div>
           <div class="nav-item" data-page="sessions" onclick="showPage('sessions',this)"><span class="nav-icon">🗓</span>面試分組</div>
+          <div class="nav-item" data-page="iv-review-ref" onclick="showPage('iv-review-ref',this)"><span class="nav-icon">📑</span>書審成績參考</div>
           <div class="nav-item" data-page="interview-scores" onclick="showPage('interview-scores',this)"><span class="nav-icon">🎤</span>面試評分</div>
           <div class="nav-item" data-page="admission" onclick="showPage('admission',this)"><span class="nav-icon">🏅</span>錄取名單</div>
         </div>
@@ -583,7 +584,7 @@ th.adm-rs{position:relative}
           <div class="nav-item" data-page="stats" onclick="showPage('stats',this)"><span class="nav-icon">📈</span>招生統計</div>
         </div>
       </div>
-      <div class="sidebar-footer">admission v0.15</div>
+      <div class="sidebar-footer">admission v0.16</div>
     </nav>
     <main class="content" id="content"></main>
   </div>
@@ -971,6 +972,7 @@ function renderPage() {
   if (CUR_PAGE === 'review-summary') { renderSummaryPage(); return; }
   if (CUR_PAGE === 'sessions') { renderSessionsPage(); return; }
   if (CUR_PAGE === 'interview-scores') { renderScoresPage('interview'); return; }
+  if (CUR_PAGE === 'iv-review-ref') { renderIvRefPage(); return; }
   if (CUR_PAGE === 'admission') { renderAdmissionPage(); return; }
   if (CUR_PAGE === 'staff') { renderStaffPage(); return; }
   if (CUR_PAGE === 'badges') { renderBadgesPage(); return; }
@@ -3421,6 +3423,96 @@ async function downloadChecklist() {
     saveBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${CUR.code}_報名系統回填檢核清單_書審${CUR.review_locked_at ? '' : '_未鎖定'}.xlsx`);
     writeAuditLog('招生', '下載回填檢核清單（書審）', 'adm_rounds', CUR.id, CUR.code, `考生 ${rows.length} 位${CUR.review_locked_at ? '' : '（未鎖定）'}`);
   } catch (e) { console.error(e); showToast('產生檢核清單失敗：' + (e.message || e), 'error'); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   面試階段：書審成績參考（依組別）
+   唯讀；只列書審「進入面試」的考生，依當天實際面試的組 → 組號排序；未分組的排最後
+   不顯示各委員分數（委員之間不互看分數），只顯示書審成績與總排名
+   ════════════════════════════════════════════════════════════════ */
+const IVR = { grp: '', q: '' };   // 畫面狀態：組別篩選、搜尋
+let IVR_ROWS = [];
+
+async function renderIvRefPage() {
+  const c = document.getElementById('content');
+  if (!CUR) { c.innerHTML = '<div class="adm-placeholder">請先在「梯次設定」建立梯次。</div>'; return; }
+  c.innerHTML = '<div class="adm-placeholder">讀取中…</div>';
+  if (!(await loadStageData('review'))) return;   // 考生與書審分數
+  const ss = await sb.from('adm_sessions').select('id,seq,start_time,end_time').eq('round_id', CUR.id).order('seq');
+  if (ss.error) { showToast('讀取面試分組失敗：' + ss.error.message, 'error'); return; }
+  IV_SESS = ss.data || [];
+  IVR_ROWS = buildIvRefRows();
+  if (IVR.grp && !IVR_ROWS.some(x => x.gKey === IVR.grp)) IVR.grp = '';
+  drawIvRefPage();
+}
+
+// 整理資料（畫面與之後的 Excel 共用）
+function buildIvRefRows() {
+  const { rows } = buildSummary();
+  const pass = rows.filter(x => x.status === 'pass');
+  const moved = a => a.actual_session_id && a.actual_session_id !== a.session_id ? 1 : 0;
+  const list = pass.map(x => {
+    const seq = x.a.interview_no ? sessSeq(effSessionId(x.a)) : null;
+    return { ...x, seq, gKey: seq == null ? 'none' : String(seq), gLabel: seq == null ? '未分組' : `第 ${GCODE[seq - 1] || seq} 組` };
+  });
+  list.sort((x, y) => ((x.seq ?? 999) - (y.seq ?? 999)) || moved(x.a) - moved(y.a) || ivOrder(x.a) - ivOrder(y.a) || String(x.a.exam_no).localeCompare(String(y.a.exam_no)));
+  return list;
+}
+function ivRefNote(a) { return [backgroundOf(a), (a.review_note || '').trim()].filter(Boolean).join('｜'); }
+
+function drawIvRefPage() {
+  const c = document.getElementById('content');
+  const rows = IVR_ROWS, locked = !!CUR.review_locked_at;
+  const groups = [...new Map(rows.map(x => [x.gKey, x])).values()];
+  const noGrp = rows.filter(x => x.gKey === 'none').length;
+  const timeOf = seq => { const s = IV_SESS.find(v => v.seq === seq); return s && s.start_time ? `${String(s.start_time).slice(0, 5)}～${String(s.end_time || '').slice(0, 5)}` : ''; };
+  c.innerHTML = `
+  <div class="page-hdr">
+    <div class="page-title">書審成績參考 <span style="font-size:14px;color:var(--ink3)">${esc(CUR.code)} · ${esc(CUR.name)}</span></div>
+    <span class="adm-lock ${locked ? 'on' : ''}">${locked ? '🔒 書審已鎖定' : '書審未鎖定（成績可能還會變動）'}</span>
+  </div>
+  <div class="adm-stats">
+    <div class="adm-stat"><b>${rows.length}</b>位進入面試</div>
+    <div class="adm-stat"><b>${groups.filter(g => g.gKey !== 'none').length}</b>組</div>
+    ${noGrp ? `<div class="adm-stat"><b style="color:var(--red)">${noGrp}</b>位尚未分組</div>` : ''}
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+    <select class="fselect" style="width:auto" onchange="IVR.grp=this.value;drawIvRefBody()">
+      <option value="">全部組別</option>
+      ${groups.map(g => `<option value="${g.gKey}" ${IVR.grp === g.gKey ? 'selected' : ''}>${esc(g.gLabel)}${g.seq != null && timeOf(g.seq) ? '　' + timeOf(g.seq) : ''}（${rows.filter(x => x.gKey === g.gKey).length} 人）</option>`).join('')}
+    </select>
+    <input class="finput" style="width:220px" placeholder="搜尋考生編號、姓名、研究類型" value="${esc(IVR.q)}" oninput="IVR.q=this.value;drawIvRefBody()">
+    <button class="btn btn-sm btn-sec" onclick="delete SORT_STATE['iv-review-ref'];drawIvRefPage()">↺ 依組別排序</button>
+  </div>
+  <div class="adm-hint" style="margin-bottom:6px">只列書審「進入面試」的考生，依當天面試的組別、組號排序；書審成績與總排名同「書審彙整」（總排名為全體考生排名），不顯示各委員分數。點表頭可改排序。</div>
+  ${rows.length ? `<div class="tbl-wrap"><table id="ivr-tbl">
+    <thead><tr><th>組別</th><th>組號</th><th>考生編號</th><th>姓名</th><th style="text-align:center">書審成績</th><th style="text-align:center">書審總排名</th><th>研究類型</th><th>書審備註（基本背景）</th></tr></thead>
+    <tbody id="ivr-body"></tbody></table></div>` : '<div class="adm-placeholder">目前沒有進入面試的考生（請先完成書審彙整）。</div>'}`;
+  if (!rows.length) return;
+  drawIvRefBody();
+  makeSortable(document.getElementById('ivr-tbl'), 'iv-review-ref');
+}
+
+function drawIvRefBody() {
+  const tb = document.getElementById('ivr-body'); if (!tb) return;
+  const q = IVR.q.trim().toLowerCase();
+  const order = [...new Set(IVR_ROWS.map(x => x.gKey))];
+  const list = IVR_ROWS.filter(x => (!IVR.grp || x.gKey === IVR.grp)
+    && (!q || [x.a.exam_no, x.a.name, x.a.research_tag, x.a.interview_no].some(v => String(v || '').toLowerCase().includes(q))));
+  tb.innerHTML = list.length ? list.map(x => {
+    const band = order.indexOf(x.gKey) % 2 ? 'background:var(--cr3)' : '';
+    const absent = x.a.attendance === 'absent';
+    return `<tr style="${band}">
+      <td data-sort="${x.seq ?? 999}" style="white-space:nowrap">${x.gKey === 'none' ? '<span class="sb-flag">未分組</span>' : esc(x.gLabel)}</td>
+      <td data-sort="${x.a.interview_no ? ivOrder(x.a) : 9999}" style="white-space:nowrap"><b>${esc(x.a.interview_no || '')}</b> ${movedTag(x.a)}</td>
+      <td style="white-space:nowrap">${esc(x.a.exam_no)}</td>
+      <td style="white-space:nowrap">${esc(x.a.name)}${absent ? ' <span class="sb-flag">缺考</span>' : ''}</td>
+      <td class="adm-calc" data-sort="${x.total ?? ''}" style="font-size:14px">${fmtN(x.total)}</td>
+      <td class="adm-calc" data-sort="${x.rank ?? ''}">${x.rank ?? ''}</td>
+      <td>${esc(x.a.research_tag || '')}</td>
+      <td style="min-width:280px;font-size:12.5px">${esc(ivRefNote(x.a))}</td></tr>`;
+  }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--ink3)">沒有符合的考生</td></tr>';
+  applySort(document.getElementById('ivr-tbl'), 'iv-review-ref');
 }
 
 /* ════════════════════════════════════════════════════════════════
