@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admission v0.16 2026-12-18 面試階段新增「書審成績參考」：依組別排序（組別／組號／書審成績／名次／研究類型／書審備註），組別篩選、搜尋、可排序；v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取）、「備註：取到備 N」、學年度合計（報到率只計已登記報到的梯次），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
+<!-- BWBC Admission v0.17 2026-12-18 書審成績參考 ⬆ 匯出 Excel（「全部」工作表依組別分段＋每組一個工作表，可直接列印）；v0.16 2026-12-18 面試階段新增「書審成績參考」：依組別排序（組別／組號／書審成績／名次／研究類型／書審備註），組別篩選、搜尋、可排序；v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取）、「備註：取到備 N」、學年度合計（報到率只計已登記報到的梯次），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -584,7 +584,7 @@ th.adm-rs{position:relative}
           <div class="nav-item" data-page="stats" onclick="showPage('stats',this)"><span class="nav-icon">📈</span>招生統計</div>
         </div>
       </div>
-      <div class="sidebar-footer">admission v0.16</div>
+      <div class="sidebar-footer">admission v0.17</div>
     </nav>
     <main class="content" id="content"></main>
   </div>
@@ -3458,6 +3458,7 @@ function buildIvRefRows() {
   list.sort((x, y) => ((x.seq ?? 999) - (y.seq ?? 999)) || moved(x.a) - moved(y.a) || ivOrder(x.a) - ivOrder(y.a) || String(x.a.exam_no).localeCompare(String(y.a.exam_no)));
   return list;
 }
+function ivRefTime(seq) { const s = IV_SESS.find(v => v.seq === seq); return s && s.start_time ? `${String(s.start_time).slice(0, 5)}～${String(s.end_time || '').slice(0, 5)}` : ''; }
 function ivRefNote(a) { return [backgroundOf(a), (a.review_note || '').trim()].filter(Boolean).join('｜'); }
 
 function drawIvRefPage() {
@@ -3465,11 +3466,12 @@ function drawIvRefPage() {
   const rows = IVR_ROWS, locked = !!CUR.review_locked_at;
   const groups = [...new Map(rows.map(x => [x.gKey, x])).values()];
   const noGrp = rows.filter(x => x.gKey === 'none').length;
-  const timeOf = seq => { const s = IV_SESS.find(v => v.seq === seq); return s && s.start_time ? `${String(s.start_time).slice(0, 5)}～${String(s.end_time || '').slice(0, 5)}` : ''; };
+  const timeOf = ivRefTime;
   c.innerHTML = `
   <div class="page-hdr">
     <div class="page-title">書審成績參考 <span style="font-size:14px;color:var(--ink3)">${esc(CUR.code)} · ${esc(CUR.name)}</span></div>
     <span class="adm-lock ${locked ? 'on' : ''}">${locked ? '🔒 書審已鎖定' : '書審未鎖定（成績可能還會變動）'}</span>
+    <button class="btn btn-sec" ${rows.length ? '' : 'disabled'} onclick="downloadIvRefExcel()">⬆ 匯出 Excel</button>
   </div>
   <div class="adm-stats">
     <div class="adm-stat"><b>${rows.length}</b>位進入面試</div>
@@ -3513,6 +3515,77 @@ function drawIvRefBody() {
       <td style="min-width:280px;font-size:12.5px">${esc(ivRefNote(x.a))}</td></tr>`;
   }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--ink3)">沒有符合的考生</td></tr>';
   applySort(document.getElementById('ivr-tbl'), 'iv-review-ref');
+}
+
+/* ── 匯出 Excel：「全部」一張（依組別分段）＋每組一張；一律依組別排序，不受畫面上的排序與篩選影響 ── */
+async function downloadIvRefExcel() {
+  try {
+    if (!CUR.review_locked_at && !confirm('書審成績尚未鎖定，成績可能還會變動。\n\n仍要匯出嗎？（表頭會註明「未鎖定」）')) return;
+    await ensureExcelJS();
+    const rows = IVR_ROWS, locked = !!CUR.review_locked_at;
+    const head = ['組號', '考生編號', '姓名', '書審成績', '書審\n總排名', '研究類型', '書審備註（基本背景）'], nCol = head.length;
+    const dec = CUR.decimals ?? 2, numFmt = dec ? '0.' + '0'.repeat(dec) : '0';
+    const groups = [...new Set(rows.map(x => x.gKey))].map(k => {
+      const list = rows.filter(x => x.gKey === k), seq = list[0].seq;
+      const t = seq != null ? ivRefTime(seq) : '';
+      return { k, list, title: `${list[0].gLabel}${t ? '　' + t : ''}（${list.length} 人）` };
+    });
+    const title = `${CUR.academic_year} 學年度佛法應用研究所 ${CUR.track} 面試參考：書審成績（依組別）`;
+    const note = `※ 書審成績＝各項目委員平均 × 權重後加總，四捨五入至小數 ${dec} 位；書審總排名為全體 ${APPS.length} 位考生之排名。`
+      + (locked ? '' : ' 【書審尚未鎖定，本表僅供參考】');
+    const wb = new ExcelJS.Workbook(), used = new Set();
+    const addSheet = (name, subtitle, parts) => {
+      const ws = wb.addWorksheet(safeSheetName(name, used), { pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0,
+        horizontalCentered: true, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } } });
+      ws.pageSetup.printTitlesRow = '4:4';
+      ws.headerFooter.oddFooter = `&L&"新細明體"&10製表日期：${stamp()}&R&"新細明體"&10第 &P 頁／共 &N 頁`;
+      ws.columns = [7, 12, 10, 10, 8, 14, 46].map(w => ({ width: w }));
+      ws.mergeCells(1, 1, 1, nCol);
+      ws.getCell(1, 1).value = title; ws.getCell(1, 1).font = { ...TPL_FONT, size: 15, bold: true };
+      ws.getCell(1, 1).alignment = { horizontal: 'center', vertical: 'middle' };
+      ws.mergeCells(2, 1, 2, nCol);
+      ws.getCell(2, 1).value = subtitle; ws.getCell(2, 1).font = { ...TPL_FONT, bold: true };
+      ws.mergeCells(3, 1, 3, nCol);
+      ws.getCell(3, 1).value = note; ws.getCell(3, 1).alignment = { wrapText: true, vertical: 'middle' };
+      ws.getCell(3, 1).font = { ...TPL_FONT, size: 11, color: locked ? undefined : { argb: 'FFC00000' } };
+      head.forEach((h, i) => {
+        const c = ws.getRow(4).getCell(i + 1);
+        c.value = h; c.font = { ...TPL_FONT, bold: true }; c.border = TPL_BORDER;
+        c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEEEEEE' } };
+      });
+      let r = 5;
+      parts.forEach(g => {
+        if (g.title) {   // 組別分段列
+          ws.mergeCells(r, 1, r, nCol);
+          const c = ws.getCell(r, 1);
+          c.value = g.title; c.font = { ...TPL_FONT, bold: true, color: g.k === 'none' ? { argb: 'FFC00000' } : undefined };
+          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDCE6F2' } }; c.border = TPL_BORDER;
+          c.alignment = { vertical: 'middle' };
+          r++;
+        }
+        g.list.forEach(x => {
+          const vals = [x.a.interview_no || '', x.a.exam_no, x.a.name + (x.a.attendance === 'absent' ? '（缺考）' : ''), x.total, x.rank, x.a.research_tag || '', ivRefNote(x.a)];
+          const row = ws.getRow(r++);
+          vals.forEach((v, i) => {
+            const c = row.getCell(i + 1);
+            c.value = v ?? null; c.border = TPL_BORDER;
+            c.font = i === 3 ? { ...TPL_FONT, bold: true } : i === 6 ? { ...TPL_FONT, size: 11 } : TPL_FONT;
+            if (i === 3 && v != null) c.numFmt = numFmt;
+            c.alignment = { vertical: 'middle', horizontal: i === 0 || i === 3 || i === 4 ? 'center' : 'left', wrapText: i === 5 || i === 6 };
+          });
+        });
+      });
+      fitRowHeights(ws, 3, r - 1);
+    };
+    const nGrp = groups.filter(g => g.k !== 'none').length;
+    addSheet('全部（依組別）', `進入面試 ${rows.length} 位，共 ${nGrp} 組`, groups);
+    groups.forEach(g => addSheet(g.k === 'none' ? '未分組' : g.list[0].gLabel.replace(/\s/g, ''), g.title, [{ ...g, title: '' }]));
+    const buf = await wb.xlsx.writeBuffer();
+    saveBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+      `${CUR.code}_面試參考_書審成績依組別${locked ? '' : '_未鎖定'}.xlsx`);
+    writeAuditLog('招生', '下載面試參考書審成績 Excel', 'adm_rounds', CUR.id, CUR.code, `進入面試 ${rows.length} 位、${nGrp} 組${locked ? '' : '（未鎖定）'}`);
+  } catch (e) { console.error(e); showToast('匯出失敗：' + (e.message || e), 'error'); }
 }
 
 /* ════════════════════════════════════════════════════════════════
