@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.108 2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.110 2026-12-28 全系統勾選符號統一為 ■/□；v10.109：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」，匯入改讀新版勾選格式並修正多處換行；成績登錄（評分老師指定／全部套用預設／成績狀態）與衝堂偵測排除已停開課程；v10.108：2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -3243,8 +3243,15 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
           <div class="sy-info-item">必選修 <span class="sy-info-val" id="sy-req"></span></div>
           <div class="sy-info-item">課程名稱 <span class="sy-info-val" id="sy-name-zh"></span></div>
           <div class="sy-info-item">學分 <span class="sy-info-val" id="sy-credits"></span></div>
-          <div class="sy-info-item">數位課程 <span class="sy-info-val" id="sy-digital-flag"></span></div>
-          <div class="sy-info-item">隨班附讀 <span class="sy-info-val" id="sy-audit"></span></div>
+          <!-- v10.109：數位課程、隨班附讀（課程屬性，唯讀）與校際選課（每學期大綱填寫）排在同一列 -->
+          <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:center">
+            <div class="sy-info-item">數位課程 <span class="sy-info-val" id="sy-digital-flag"></span></div>
+            <div class="sy-info-item">隨班附讀 <span class="sy-info-val" id="sy-audit"></span></div>
+            <div class="sy-info-item" style="display:flex;align-items:center;gap:6px">校際選課
+              <select class="fselect" id="sy-intercollegiate" style="width:auto;padding:3px 8px;font-size:12.5px">
+                <option value="">未選</option><option value="true">提供</option><option value="false">不提供</option>
+              </select></div>
+          </div>
           <div class="sy-info-item" style="grid-column:1/-1">英文課程名稱 <span class="sy-info-val" id="sy-name-en"></span></div>
         </div>
       </div>
@@ -3260,7 +3267,7 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
         <input class="finput" id="sy-cohort-note" placeholder="例：佛法應用研究所全體學生" style="margin-bottom:10px">
         <label class="flabel">先備能力／知識／技能（選填）</label>
         <textarea class="finput" id="sy-prereq-note" rows="2" placeholder="例：建議先修過XX課程，或具備XX基礎" style="width:100%;resize:vertical;margin-bottom:10px"></textarea>
-        <label class="flabel">是否需要教學助理（選填，一般課程跟數位課程都可填）</label>
+        <label class="flabel">是否申請教學助理(TA)（選填，一般課程跟數位課程都可填）</label>
         <select class="fselect" id="sy-ta-needed" style="margin-bottom:10px">
           <option value="">未指定</option>
           <option value="true">需要</option>
@@ -3314,6 +3321,7 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
         <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
           <button type="button" onclick="toggleAllWeekDetails()" id="wk-toggle-all-btn" style="font-size:11.5px;padding:4px 10px;border:1px solid var(--cr2);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink3)">▼ 全部收合</button>
         </div>
+        <div style="font-size:12px;color:#BF4E14;margin-bottom:6px">※若是協同授課老師，授課老師欄請務必填寫※</div>
         <div style="display:grid;grid-template-columns:48px 1fr 140px 110px 32px;gap:8px;padding:0 2px;margin-bottom:6px" id="sy-wk-header">
           <div style="font-size:11px;color:var(--ink3)">週次</div>
           <div style="font-size:11px;color:var(--ink3)">主題</div>
@@ -3328,14 +3336,16 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
     <div class="sy-section">
       <div class="sy-section-hdr" onclick="toggleSection('interact')"><span class="sy-section-title">🗣 師生互動與作業繳交（各類課程皆適用）</span><span id="interact-arrow">▼</span></div>
       <div class="sy-section-body" id="interact-body">
-        <label class="flabel">師生互動討論方式</label>
+        <label class="flabel">師生互動方式（一般課程大綱用，自由文字，選填；沒填就不印）</label>
+        <textarea class="finput" id="sy-interaction-note" rows="2" style="width:100%;resize:vertical;margin-bottom:12px" placeholder="例：課堂上學習深入經典，課後輕鬆互動，教學相長。"></textarea>
+        <label class="flabel">師生互動討論方式（數位課程申請書用）</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
           <label style="display:flex;align-items:center;gap:5px;font-size:13px"><input type="checkbox" id="sy-d-im-board" checked>教學平臺討論區</label>
           <input class="finput" id="sy-d-im-office" placeholder="教師線上(網路)辦公室時間（選填）">
           <input class="finput" id="sy-d-im-email" placeholder="教師電子信箱（選填）">
           <input class="finput" id="sy-d-im-ext" placeholder="教師校內分機（選填）">
           <input class="finput" id="sy-d-im-group" placeholder="開課社群群組（選填）">
-          <div style="display:flex;align-items:center;gap:6px;font-size:13px;grid-column:span 2"><span style="color:var(--ink3)">☐其他：</span><input class="finput" id="sy-d-im-other" placeholder="請說明（選填，有填才會勾選）" style="flex:1"></div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;grid-column:span 2"><span style="color:var(--ink3)">□其他：</span><input class="finput" id="sy-d-im-other" placeholder="請說明（選填，有填才會勾選）" style="flex:1"></div>
         </div>
 
         <label class="flabel">作業繳交方式（可多選）</label>
@@ -3346,7 +3356,7 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
           <label style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="sy-d-am-quiz">線上測驗</label>
           <label style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="sy-d-am-grade">成績查詢</label>
           <label style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="sy-d-am-report">報告</label>
-          <div style="display:flex;align-items:center;gap:6px;font-size:13px"><span style="color:var(--ink3)">☐其他：</span><input class="finput" id="sy-d-am-other" placeholder="請說明（選填，有填才會勾選）" style="flex:1"></div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px"><span style="color:var(--ink3)">□其他：</span><input class="finput" id="sy-d-am-other" placeholder="請說明（選填，有填才會勾選）" style="flex:1"></div>
         </div>
 
         <label class="flabel">教材大綱（主題/單元清單，自由文字，每行一項，選填）</label>
@@ -3447,8 +3457,8 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
       </div>
     </div>
     <div class="sy-section">
-      <div class="sy-section-hdr" onclick="toggleSection('notes')"><span class="sy-section-title">💬 備註</span><span id="notes-arrow">▼</span></div>
-      <div class="sy-section-body" id="notes-body"><textarea id="sy-notes" class="finput" rows="3" placeholder="其他備註…" style="width:100%;resize:vertical"></textarea></div>
+      <div class="sy-section-hdr" onclick="toggleSection('notes')"><span class="sy-section-title">💬 修課注意事項或其他補充</span><span id="notes-arrow">▼</span></div>
+      <div class="sy-section-body" id="notes-body"><textarea id="sy-notes" class="finput" rows="3" placeholder="修課注意事項或其他補充…" style="width:100%;resize:vertical"></textarea></div>
     </div>
   </div>
 </div>
@@ -6984,8 +6994,9 @@ async function generateBlankSyllabusDocs() {
         '{{COURSE_NAME_EN}}': c.name_en || '',
         '{{CREDITS}}': c.credits != null ? String(c.credits) : '',
         '{{REQ_TYPE}}': REQ_TYPE_LABEL[c.req_type] || '',
-        '{{DIGITAL_CHECKBOX}}': c.is_digital ? '■是 □否' : '□是 ■否',
-        '{{AUDIT_CHECKBOX}}': c.is_audit ? '■提供□ 不提供' : '□提供■ 不提供',
+        '{{DIGITAL_CHECKBOX}}': c.is_digital ? '■是　□否' : '□是　■否',
+        '{{AUDIT_CHECKBOX}}': c.is_audit ? '■提供　□不提供' : '□提供　■不提供',
+        '{{SEMESTER_LABEL}}': semLabel,
       };
       for (const [key, val] of Object.entries(replacements)) {
         xml = xml.split(key).join(escapeXml(val));
@@ -7138,8 +7149,9 @@ function fillDynamicTableRows(xmlDoc, markerText, rowsData, buildCells) {
   parent.removeChild(templateTr); // 移除原本帶標記的列本身
 }
 
-function buildCheckbox(checked, label) { return (checked?'☒':'☐') + label; }
-// 數位報部大綱官方範本明確要求「表單勾選使用符號■」，跟校內大綱共用的buildCheckbox(☒/☐)不一樣，
+// v10.110：全系統勾選符號統一為「■ 勾選／□ 未勾」（原本校內大綱用 ☒/☐、報部大綱用 ■/□，同一份文件裡符號混雜）
+function buildCheckbox(checked, label) { return (checked?'■':'□') + label; }
+// 數位報部大綱官方範本明確要求「表單勾選使用符號■」；v10.110 起 buildCheckbox 也改成 ■/□，兩個函式結果相同，保留這個名稱避免改動呼叫處，
 // 另外獨立一個函式，只給buildDigitalReportBlob()用，不動到buildCheckbox避免影響校內大綱那份文件
 function buildCheckboxSquare(checked, label) { return (checked?'■':'□') + label; }
 
@@ -7184,7 +7196,8 @@ async function buildFilledSyllabusBlob(offeringId) {
   fillDynamicTableRows(xmlDoc, 'ASSESSMENT_ROWS', assessment, item => [item.name||'', item.pct!=null?String(item.pct):'', item.desc||'']);
 
   const weeksWithData = (d.weeks||[]).filter(w=>w.title||w.content);
-  fillDynamicTableRows(xmlDoc, 'WEEKS_ROWS', weeksWithData, w => [String(w.week), w.title||'', w.content||'']);
+  // v10.109：第4欄「授課老師」（協同授課才需要填；範本只有3欄時多出的值會被忽略）
+  fillDynamicTableRows(xmlDoc, 'WEEKS_ROWS', weeksWithData, w => [String(w.week), w.title||'', w.content||'', w.teacher||'']);
 
   // 每週教學型態統計（一般課程用不到，但先算好給數位課程的表格跟checkbox共用）
   const weekModeCount = {inperson:0,async:0,sync:0};
@@ -7230,6 +7243,9 @@ async function buildFilledSyllabusBlob(offeringId) {
   removeSectionIfEmpty(xmlDoc, 'ASSIGNMENT_METHODS', assignmentOpts.length === 0);
   removeSectionIfEmpty(xmlDoc, 'MATERIAL_OUTLINE', !((di.material_outline||'').trim()));
   removeSectionIfEmpty(xmlDoc, 'CLASS_NOTES', !((di.class_notes||'').trim()));
+  // v10.109：師生互動方式（一般課程，自由文字）沒填就整段不印
+  const interactionNote = (di.interaction_note||'').trim();
+  removeSectionIfEmpty(xmlDoc, 'INTERACTION_NOTE', !interactionNote);
 
   // 序列化回字串，接著做一般文字置換
   let xml = new XMLSerializer().serializeToString(xmlDoc);
@@ -7240,6 +7256,7 @@ async function buildFilledSyllabusBlob(offeringId) {
   // 正確做法是用它「關閉目前的文字節點與run、插入一個只放<w:br/>的獨立run、再開一個新的run與文字節點」，
   // 這樣代入到範本原本的<w:t>{{TAG}}</w:t>位置時，前後才能跟原本的<w:r><w:t>...</w:t></w:r>正確接起來
   const joinBr = (items) => items.map(escapeXml).join('</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space="preserve">');
+  const splitLines = (txt) => String(txt||'').split('\n').map(t=>t.trim()).filter(Boolean);
 
   const objectives = joinBr((d.objectives||[]).map((o,i)=>`${i+1}. ${stripLeadingNumber(o.text||o)}`));
   // 數位課程的教學方法完全由系統依每週型態自動產生(不讀 d.methods)，一般課程維持原本自由清單
@@ -7273,14 +7290,16 @@ async function buildFilledSyllabusBlob(offeringId) {
     '{{COURSE_NAME}}': escapeXml(o.name_zh||''), '{{COURSE_CODE}}': escapeXml(o.code||''), '{{COURSE_NAME_EN}}': escapeXml(o.name_en||''),
     '{{REQ_TYPE}}': escapeXml(REQ_LABEL[o.req_type]||o.req_type||''),
     '{{CREDITS}}': escapeXml(o.credits!=null?String(o.credits):''),
-    '{{DIGITAL_CHECKBOX}}': escapeXml(buildCheckbox(isDigital,'是')+' '+buildCheckbox(!isDigital,'否')),
-    '{{AUDIT_CHECKBOX}}': escapeXml(o.is_audit ? '■提供□ 不提供' : '□提供■ 不提供'),
-    '{{COHORT_NOTE}}': escapeXml(d.cohort_note||''), '{{PREREQUISITE_NOTE}}': escapeXml(d.prerequisite_note||''),
+    '{{DIGITAL_CHECKBOX}}': escapeXml(buildCheckbox(isDigital,'是')+'　'+buildCheckbox(!isDigital,'否')),
+    '{{AUDIT_CHECKBOX}}': escapeXml(o.is_audit ? '■提供　□不提供' : '□提供　■不提供'),
+    '{{COHORT_NOTE}}': joinBr(splitLines(d.cohort_note)), '{{PREREQUISITE_NOTE}}': joinBr(splitLines(d.prerequisite_note)),
+    '{{INTERCOLLEGIATE_CHECKBOX}}': escapeXml((d.intercollegiate_open===true?'■':'□')+'提供　'+(d.intercollegiate_open===false?'■':'□')+'不提供'),
+    '{{INTERACTION_NOTE}}': joinBr(splitLines(interactionNote)),
     '{{SEMESTER_LABEL}}': escapeXml(o.semester_label || ((o.academic_year!=null&&o.semester_num!=null)?(o.academic_year+'-'+o.semester_num):'')),
     '{{TA_YES_CHECKBOX}}': escapeXml(buildCheckbox(taNeededGeneral,'需要')),
     '{{TA_NO_CHECKBOX}}': escapeXml(buildCheckbox(!taNeededGeneral,'不需要')),
     '{{TA_CONDITION}}': escapeXml(taNeededGeneral && taCondText ? taCondText : '_________________________________'),
-    '{{OVERVIEW}}': escapeXml(d.overview_zh||''), '{{OBJECTIVES}}': objectives, '{{METHODS}}': methods,
+    '{{OVERVIEW}}': joinBr(splitLines(d.overview_zh)), '{{OBJECTIVES}}': objectives, '{{METHODS}}': methods,
     '{{BIB_REQUIRED}}': bibReq, '{{BIB_OPTIONAL}}': bibOpt,
     '{{NOTES}}': joinBr(notesLines),
     // 這幾項不分課程類型都共用同一份資料(digital_info裡的欄位，儘管命名沿用舊有的di變數，實際上任何課程都會存取)
@@ -7309,11 +7328,11 @@ async function buildFilledSyllabusBlob(offeringId) {
 
     Object.assign(rawReplacements, {
       '{{ACADEMIC_YEAR}}': escapeXml(o.academic_year!=null?String(o.academic_year):''),
-      '{{SEMESTER_CHECKBOX}}': escapeXml(buildCheckbox(o.semester_num===1,'上學期')+'  '+buildCheckbox(o.semester_num===2,'下學期')+'  ☐其他：'),
+      '{{SEMESTER_CHECKBOX}}': escapeXml(buildCheckbox(o.semester_num===1,'上學期')+'  '+buildCheckbox(o.semester_num===2,'下學期')+'  □其他：'),
       '{{FIRST_APPLICATION_CHECKBOX}}': escapeXml(buildCheckbox(!!di.is_first_application,'是')+'  '+buildCheckbox(!di.is_first_application,'否')),
-      '{{REQ_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(o.req_type==='req','必修')+'  '+buildCheckbox(o.req_type==='sel'||o.req_type==='go','選修')+'  ☐其他：'),
+      '{{REQ_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(o.req_type==='req','必修')+'  '+buildCheckbox(o.req_type==='sel'||o.req_type==='go','選修')+'  □其他：'),
       '{{TEACHER_NAME}}': escapeXml(teacherNames),
-      '{{TEACHER_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(teacherType==='full_time','專任')+'  '+buildCheckbox(teacherType&&teacherType!=='full_time','兼任')+'  ☐其他：'),
+      '{{TEACHER_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(teacherType==='full_time','專任')+'  '+buildCheckbox(teacherType&&teacherType!=='full_time','兼任')+'  □其他：'),
       '{{TEACHING_MODE_CHECKBOX}}': joinBr([
         buildCheckbox(autoMode==='async'||weekModeCount.inperson+weekModeCount.async+weekModeCount.sync===0,'非同步遠距教學'),
         buildCheckbox(autoMode==='sync','同步遠距教學')
@@ -7330,8 +7349,8 @@ async function buildFilledSyllabusBlob(offeringId) {
       ]),
       '{{PLAN_FILE_URL}}': escapeXml(di.plan_file_url||''),
       '{{TA_NEEDED_CHECKBOX}}': escapeXml(buildCheckbox(finalTA,'是')+'  '+buildCheckbox(!finalTA,'否')),
-      '{{OVERVIEW}}': escapeXml(d.overview_zh||''),
-      '{{COHORT_AND_PREREQ}}': joinBr([d.cohort_note,d.prerequisite_note].filter(Boolean)),
+      '{{OVERVIEW}}': joinBr(splitLines(d.overview_zh)),
+      '{{COHORT_AND_PREREQ}}': joinBr([d.cohort_note,d.prerequisite_note].filter(Boolean).flatMap(splitLines)),
       '{{WEEKS_SUMMARY}}': joinBr(weeksSummaryItems),
       '{{HOURS_INPERSON_CHECKBOX}}': escapeXml(buildCheckbox((hb.inperson_weeks||0)>0,'')),
       '{{HOURS_INPERSON_WEEKS}}': escapeXml(hb.inperson_weeks?String(hb.inperson_weeks):''),
@@ -8326,7 +8345,7 @@ async function openSyllabus(offeringId, name, code) {
   const { data } = await sb.from('syllabi').select('*').eq('offering_id',offeringId).maybeSingle();
   SY.data = data || { overview_zh:'', objectives:[], methods:[], assessment:[],
     weeks:Array.from({length:16},(_,i)=>({week:i+1,title:'',teacher:'',content:'',mode:''})),
-    bibliography:{required:[],optional:[]}, notes:'', cohort_note:'', prerequisite_note:'', digital_info:{} };
+    bibliography:{required:[],optional:[]}, notes:'', cohort_note:'', prerequisite_note:'', intercollegiate_open:null, digital_info:{} };
   renderSyllabus();
   document.getElementById('sy-save-msg').textContent=data?'已有存檔':'尚未儲存';
 
@@ -8365,6 +8384,8 @@ function renderSyllabus() {
   document.getElementById('sy-ta-note').value=d.ta_requirement_note||'';
   document.getElementById('sy-ta-open').checked = !!d.ta_open_for_apply;
   document.getElementById('sy-ta-slots').value = d.ta_slots||1;
+  document.getElementById('sy-intercollegiate').value = d.intercollegiate_open===true?'true':(d.intercollegiate_open===false?'false':'');
+  document.getElementById('sy-interaction-note').value = (d.digital_info||{}).interaction_note || '';
   renderObjs(); renderMths(); renderAsmnt(); renderWeeks(); renderBib();
   renderDigitalInfo(); // 一律執行：師生互動/作業繳交/教材大綱/上課注意事項這幾項共用欄位，不分課程類型都要正確載入
 }
@@ -8645,7 +8666,11 @@ async function saveSyllabus() {
     assessment: SY.data.assessment||[], weeks: SY.data.weeks||[],
     bibliography: SY.data.bibliography||{required:[],optional:[]},
     notes: document.getElementById('sy-notes').value,
-    digital_info: collectDigitalInfo(), // 一律收集：師生互動/作業繳交/教材大綱/上課注意事項這幾項不分課程類型都要存
+    intercollegiate_open: document.getElementById('sy-intercollegiate').value===''?null:(document.getElementById('sy-intercollegiate').value==='true'),
+    // 一律收集：師生互動/作業繳交/教材大綱/上課注意事項這幾項不分課程類型都要存；
+    // v10.109 先保留原有資料再蓋上畫面上的欄位，畫面上沒有的欄位(例如教師端才有的)不會被清掉
+    digital_info: Object.assign({}, SY.data.digital_info||{}, collectDigitalInfo(),
+                    { interaction_note: document.getElementById('sy-interaction-note').value }),
     updated_at: new Date().toISOString()
   };
   const { error } = await sb.from('syllabi').upsert(payload,{onConflict:'offering_id'});
@@ -8679,7 +8704,7 @@ const SYIMP_TARGET_DEFS = [
   ...Array.from({length:16},(_,i)=>({key:'week'+(i+1), label:`📅 第${i+1}週`})),
   {key:'bib_req', label:'📚 參考書目（必讀）'},
   {key:'bib_opt', label:'📚 參考書目（參考）'},
-  {key:'notes', label:'💬 備註'}
+  {key:'notes', label:'💬 修課注意事項或其他補充'}
 ];
 
 async function downloadStandardSyllabusTemplate() {
@@ -8693,10 +8718,11 @@ async function downloadStandardSyllabusTemplate() {
 /* ════ 大綱匯入：新舊資料比對選擇 ════ */
 const SYDIFF_FIELDS = [
   ['cohort_note','課程對象'], ['prerequisite_note','先備能力/知識/技能'],
-  ['ta_needed','是否需要教學助理'], ['ta_requirement_note','教學助理條件說明'],
+  ['intercollegiate_open','校際選課'],
+  ['ta_needed','是否申請教學助理(TA)'], ['ta_requirement_note','教學助理條件說明'],
   ['overview_zh','課程概述'],
-  ['objectives','教學目標'], ['methods','教學方法'], ['assessment','評量方式'], ['weeks','教學進度'],
-  ['bib_required','參考書目（必讀）'], ['bib_optional','參考書目（參考）'], ['notes','備註']
+  ['objectives','教學目標'], ['methods','教學方法'], ['interaction_note','師生互動方式'], ['assessment','評量方式'], ['weeks','教學進度'],
+  ['bib_required','參考書目（必讀）'], ['bib_optional','參考書目（參考）'], ['notes','修課注意事項或其他補充']
 ];
 
 function syDiffPreview(key, d) {
@@ -8706,13 +8732,17 @@ function syDiffPreview(key, d) {
       return d[key] || '（空白）';
     case 'ta_needed':
       return d.ta_needed===true ? '需要' : d.ta_needed===false ? '不需要' : '（未指定）';
+    case 'intercollegiate_open':
+      return d.intercollegiate_open===true ? '提供' : d.intercollegiate_open===false ? '不提供' : '（未選）';
+    case 'interaction_note':
+      return (d.digital_info||{}).interaction_note || '（空白）';
     case 'objectives': case 'methods':
       return (d[key]||[]).map((o,i)=>`${i+1}. ${o.text||o}`).join('\n') || '（空白）';
     case 'assessment':
       return (d.assessment||[]).map(a=>`${a.name||''}（${a.pct!=null?a.pct:0}%）${a.desc?'　'+a.desc:''}`).join('\n') || '（空白）';
     case 'weeks': {
       const filled = (d.weeks||[]).filter(w=>w.title||w.content);
-      return filled.length ? filled.map(w=>`第${w.week}週：${w.title||''}${w.content?'　'+w.content:''}`).join('\n') : '（空白）';
+      return filled.length ? filled.map(w=>`第${w.week}週：${w.title||''}${w.content?'　'+w.content:''}${w.teacher?'　（授課老師：'+w.teacher+'）':''}`).join('\n') : '（空白）';
     }
     case 'bib_required': return (d.bibliography?.required||[]).join('\n') || '（空白）';
     case 'bib_optional': return (d.bibliography?.optional||[]).join('\n') || '（空白）';
@@ -8766,13 +8796,24 @@ function cancelSyllabusDiffMerge() {
 function confirmSyllabusDiffMerge() {
   const merged = Object.assign({}, SYDIFF.new);
   merged.bibliography = Object.assign({required:[],optional:[]}, SYDIFF.new.bibliography);
+  // v10.109：digital_info 預設保留舊資料（師生互動、作業繳交、教材大綱、上課注意事項、LMS…），不再被匯入結果整包清空
+  const oldDi = SYDIFF.old.digital_info || {}, newDi = SYDIFF.new.digital_info || {};
+  merged.digital_info = Object.assign({}, oldDi);
   syDiffFieldList().forEach(([key])=>{
     const side = SYDIFF.choices[key] || 'new';
     const src = side==='old' ? SYDIFF.old : SYDIFF.new;
     if (key==='bib_required') merged.bibliography.required = (src.bibliography?.required)||[];
     else if (key==='bib_optional') merged.bibliography.optional = (src.bibliography?.optional)||[];
+    else if (key==='interaction_note') { /* 迴圈結束後再處理 */ }
+    else if (key==='digital_info') merged.digital_info = side==='old' ? Object.assign({}, oldDi)
+      : Object.assign({}, oldDi, newDi, {
+          interaction_methods: Object.assign({}, oldDi.interaction_methods, newDi.interaction_methods),
+          assignment_methods:  Object.assign({}, oldDi.assignment_methods,  newDi.assignment_methods),
+          hours_breakdown:     Object.assign({}, oldDi.hours_breakdown,     newDi.hours_breakdown) });
     else merged[key] = src[key];
   });
+  const inSide = SYDIFF.choices.interaction_note || 'new';
+  merged.digital_info.interaction_note = ((inSide==='old' ? oldDi : newDi).interaction_note) || '';
   closeModal('sydiff-modal');
   SYDIFF.resolve(merged);
   SYDIFF = null;
@@ -8887,40 +8928,63 @@ async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
     }
   });
 
-  const getText = (key) => (sections[key]||[]).filter(el=>el.tagName!=='TABLE').map(el=>el.textContent.trim()).filter(Boolean).join('\n');
+  // v10.109：Word 自動編號清單會被轉成 <ol>/<ul>，每一項各自一行（原本會黏成一段）
+  const elText = (el) => (el.tagName==='OL'||el.tagName==='UL') ? Array.from(el.querySelectorAll('li')).map(li=>li.textContent.trim()).join('\n') : el.textContent;
+  const getText = (key) => (sections[key]||[]).filter(el=>el.tagName!=='TABLE').map(el=>elText(el).trim()).filter(Boolean).join('\n');
   // 項目清單解析：Word裡常見兩種寫法——(a)每項各自獨立成一個段落 (b)全部擠在同一段落、用Shift+Enter軟換行分行
   // 這裡統一先把每個段落的文字用\n打散成一行一行，再依「數字.」或「數字、」開頭切出各項目，兩種寫法都能正確處理
+  // v10.109：編號除了「1.」「1、」，也認得「(一)」「（一）」「一、」；整段都沒有編號時，每一行各算一項（原本會整段漏掉）
+  const LIST_NUM_RE = /^\s*(\d+\s*[.、．]|[（(]\s*[一二三四五六七八九十\d]+\s*[)）]|[一二三四五六七八九十]+\s*、)\s*/;
   const getListItems = (key) => {
     const lines = (sections[key]||[]).filter(el=>el.tagName!=='TABLE')
-      .flatMap(el => el.textContent.split('\n')).map(l=>l.trim()).filter(Boolean);
+      .flatMap(el => elText(el).split('\n')).map(l=>l.trim()).filter(Boolean);
+    if (!lines.some(l => LIST_NUM_RE.test(l))) return lines;
     const items = [];
-    let cur = '';
+    let cur = null;
     lines.forEach(line => {
-      if (/^\d+[.、]/.test(line)) {
-        if (cur) items.push(cur.trim());
-        cur = line.replace(/^\d+[.、]\s*/, '');
-      } else if (cur) {
+      if (LIST_NUM_RE.test(line)) {
+        if (cur && cur.trim()) items.push(cur.trim());
+        cur = line.replace(LIST_NUM_RE, '');
+      } else if (cur !== null) {
         cur += ' ' + line;
       }
     });
-    if (cur) items.push(cur.trim());
+    if (cur && cur.trim()) items.push(cur.trim());
     return items;
   };
 
   // 改成全文件掃描所有表格，依表頭內容判斷是哪張表（不依賴標題分段，更耐受文件格式差異）
+  // v10.109：格子裡有多個段落時用換行接起來（原本會黏成一行）
+  const cellText = (td) => { const ps = Array.from(td.querySelectorAll('p')); return (ps.length > 1 ? ps.map(p=>p.textContent.trim()).filter(Boolean).join('\n') : td.textContent).trim(); };
   const allTables = Array.from(wrap.querySelectorAll('table')).map(t=>
-    Array.from(t.querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('td,th')).map(td=>td.textContent.trim()))
+    Array.from(t.querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('td,th')).map(cellText))
   );
   const findTableByHeader = (mustInclude) => allTables.find(rows => rows[0] && mustInclude.every(kw => rows[0].some(c=>c.includes(kw)))) || [];
 
   // 課程基本資訊：用正則抓「*課程對象：xxx」「*先備能力...：xxx」
   const basicText = getText('課程基本資訊');
-  const reField = (label) => { const m = basicText.match(new RegExp(label+'[：:]\\s*(.*)')); return m ? m[1].trim() : ''; };
+  // v10.109：冒號後只吃同一行的空白（原本 \\s* 會跨行，欄位沒填時會誤抓到下一行，例如課程對象抓到「*先備能力…」）
+  const reField = (label) => { const m = basicText.match(new RegExp(label+'[：:][ \\t\u3000]*([^\\n]*)')); return m ? m[1].trim() : ''; };
   const cohort_note = reField('課程對象');
   const prerequisite_note = reField('先備能力[\\/／]知識[\\/／]技能').replace(/（無則留空）$/,'').trim();
-  const taNeededRaw = reField('是否需要教學助理');
-  const ta_needed = /^不需要/.test(taNeededRaw) ? false : /^需要/.test(taNeededRaw) ? true : null;
-  const ta_requirement_note = reField('教學助理條件說明').replace(/（選填，無則留空）$/,'').trim();
+  // 勾選判斷：選項前面是 ☒■√✓✔☑ 任一個才算勾選
+  const MARK = '[☒■√✓✔☑▣●]';
+  const isTicked = (txt, opt) => new RegExp(MARK+'\\s*'+opt).test(txt||'');
+  // 教學助理：新版範本是勾選（是否申請教學助理(TA)：□需要，請註明條件：___ □不需要），舊版是打字（是否需要教學助理：需要／不需要）
+  let ta_needed = null, ta_requirement_note = '';
+  const taNewBlock = (basicText.split(/是否申請教學助理\s*[(（]TA[)）]\s*[：:]/)[1] || '');
+  if (taNewBlock) {
+    ta_needed = isTicked(taNewBlock,'不需要') ? false : isTicked(taNewBlock,'需要') ? true : null;
+    ta_requirement_note = ((taNewBlock.match(/請註明條件\s*[：:]\s*([^\n]*)/)||[])[1]||'').replace(/[_＿]+/g,'').replace(/[□☐☒■√✓✔☑▣●]?\s*不需要.*$/,'').trim();
+  } else {
+    const taNeededRaw = reField('是否需要教學助理');
+    ta_needed = /^不需要/.test(taNeededRaw) ? false : /^需要/.test(taNeededRaw) ? true : null;
+    ta_requirement_note = reField('教學助理條件說明').replace(/（選填，無則留空）$/,'').trim();
+  }
+  // 校際選課（115-2 起）：□提供 □不提供，兩個都沒勾或都勾 = 未選
+  const icRaw = reField('校際選課');
+  const icYes = isTicked(icRaw,'提供'), icNo = isTicked(icRaw,'不提供');
+  const intercollegiate_open = (icNo && !icYes) ? false : (icYes && !icNo) ? true : null;
 
   // 評量方式表格（依表頭「項目」「比例」判斷，跳過表頭列）
   const asmntRows = findTableByHeader(['項目','比例']).slice(1).filter(r=>r.some(c=>c));
@@ -8939,7 +9003,13 @@ async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
   }
 
   // 教學進度表格（依表頭「週次」「主題」判斷，跳過表頭列）
-  const weekRows = findTableByHeader(['週次','主題']).slice(1);
+  const weekTable = findTableByHeader(['週次','主題']);
+  const weekRows = weekTable.slice(1);
+  // v10.109：依表頭文字找欄位（不依位置）——新版有「授課老師」欄，數位課程另有「教學型態」欄
+  const wkHdr = weekTable[0] || [];
+  const wkCol = (...kws) => wkHdr.findIndex(c => kws.some(k => c.includes(k)));
+  const cTitle = wkCol('主題'), cContent = wkCol('內容'), cTeacher = wkCol('授課老師','授課教師'), cMode = wkCol('教學型態');
+  const cell = (r, i) => i >= 0 ? (r[i]||'') : '';
   const matchMode = (txt) => {
     const t = (txt||'').trim();
     if (!t) return '';
@@ -8952,7 +9022,7 @@ async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
   if (weekRows.length) {
     weeks = weekRows.map((r,i)=>{
       const weekNum = parseInt(r[0]) || (i+1);
-      return { week:weekNum, title:r[1]||'', teacher:'', content:r[2]||'', mode: matchMode(r[3]) };
+      return { week:weekNum, title:cell(r,cTitle), teacher:cell(r,cTeacher), content:cell(r,cContent), mode: matchMode(cell(r,cMode)) };
     });
   } else {
     // 找不到表格 → 全文件掃描抓「第N週：內容」這種寫法的段落（數字前後允許有空格，兩種寫法都吃得下）。
@@ -8972,10 +9042,12 @@ async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
   const bibSection = sections['參考書目']||[];
   let bibMode = null;
   bibSection.forEach(el=>{
-    if (el.tagName==='H3') { bibMode = el.textContent.trim()==='必讀'?'req':(el.textContent.trim()==='參考'?'opt':null); }
+    // v10.109：「必讀」「參考」若不是標題格式、只是單獨一行的一般段落，也當成分段標題
+    const bt = el.textContent.trim();
+    if (el.tagName==='H3' || bt==='必讀' || bt==='參考') { bibMode = bt==='必讀'?'req':(bt==='參考'?'opt':(el.tagName==='H3'?null:bibMode)); }
     else if (bibMode && el.textContent.trim()) {
       const txt = el.textContent.replace(/^\d+[.、]\s*/,'').trim();
-      if (txt.startsWith('※')) return;
+      if (!txt || txt.startsWith('※')) return; // v10.109：範本預留的「1. 」空白行不算一筆書目
       if (bibMode==='req') bibReq.push(txt); else bibOpt.push(txt);
     }
   });
@@ -8985,11 +9057,13 @@ async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
     cohort_note, prerequisite_note, ta_needed, ta_requirement_note,
     objectives: getListItems('教學目標').map(t=>({text:t})),
     methods: getListItems('教學方法').map(t=>({text:t})),
-    assessment, weeks,
+    assessment, weeks, intercollegiate_open,
     bibliography: { required:bibReq, optional:bibOpt },
-    notes: getText('備註').replace(/^（選填）$/,'').trim(),
+    // 新版標題「修課注意事項或其他補充」，舊版標題「備註」也照樣認得
+    notes: (getText('修課注意事項或其他補充') || getText('備註')).replace(/^（選填）$/,'').trim(),
     digital_info: {}
   };
+  const interactionNote = getText('師生互動方式').replace(/^（選填）$/,'').trim();
 
   if (isDigital) {
     // 數位課程申請書資訊這張表格本身沒有「欄位/內容」表頭列（第一列就是第一筆資料），
@@ -9043,6 +9117,7 @@ async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
       notes_supplement: v('修課注意事項或其他補充')
     };
   }
+  data.digital_info.interaction_note = interactionNote;
   return data;
 }
 
@@ -11542,7 +11617,7 @@ async function runConflictCheck(silent=false) {
   if (!silent) showToast('⏳ 執行衝堂偵測中…');
   const semId=await getSemesterId();
   if (!semId) return;
-  const { data:offs,error }=await sb.from('course_offerings').select('id,day,start_time,end_time,week_pattern,classroom_id,courses(name_zh,code)').eq('semester_id',semId).eq('is_active',true).not('day','is',null).not('start_time','is',null);
+  const { data:offs,error }=await sb.from('course_offerings').select('id,day,start_time,end_time,week_pattern,classroom_id,courses(name_zh,code)').eq('semester_id',semId).eq('is_active',true).eq('is_cancelled',false).not('day','is',null).not('start_time','is',null);   // v10.109 規則34：已停開的課不參與衝堂偵測
   if (error) { if (!silent) showToast('偵測失敗：'+error.message,'error'); return; }
   const { data:otData }=await sb.from('offering_teachers').select('offering_id,teacher_id').in('offering_id',(offs||[]).map(o=>o.id));
   const wp=o=>o.week_pattern||'every';
@@ -11597,6 +11672,27 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
       這裡每次忘記手動同步的bug已發生多次(v10.52這次又重演一次)，從此不用再記得這條規則
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
+  {
+    version: 'v10.110', date: '2026-12-28',
+    items: [
+      '全系統勾選符號統一為「■ 勾選／□ 未勾」：校內大綱（一般／數位）、報部大綱、產生空白大綱原本混用 ☒/☐ 與 ■/□；選項之間統一用全形空格（隨班附讀原本是「□提供■ 不提供」）'
+    ]
+  },
+  {
+    version: 'v10.109', date: '2026-12-28',
+    items: [
+      '課程大綱新增「校際選課」（未選／提供／不提供，存在 syllabi.intercollegiate_open），與數位課程、隨班附讀排在同一列；匯入、新舊比對、儲存、下載 Word 都有',
+      '一般課程新增「師生互動方式」（一格自由文字，選填，存在 digital_info.interaction_note），放在「師生互動與作業繳交」區塊最上方；沒填時下載的大綱整段不印。數位課程申請書用的勾選格式維持不變',
+      '教學進度的「授課老師」欄：匯入時依表頭文字讀取（不依欄位位置），下載 Word 印在第4欄；畫面加提醒「※若是協同授課老師，授課老師欄請務必填寫※」',
+      '「備註」改名「修課注意事項或其他補充」；匯入時新舊標題都認得',
+      '匯入改讀新版範本：是否申請教學助理(TA)改勾選格式（舊版打字格式照樣認得）；教學目標／方法認得「(一)」「一、」等中文編號，整段沒編號時每行各算一項（原本會整段漏掉）；「參考」不是標題格式也能分段；範本預留的「1. 」空白行不算書目',
+      '修正換行：課程概述／課程對象／先備能力有多行時輸出不再擠成一段；匯入時 Word 自動編號清單、表格格子裡的多個段落各自換行；課程對象沒填時不再誤抓下一行',
+      '修正老師或管理端匯入大綱時，師生互動、作業繳交、教材大綱、上課注意事項、LMS 等欄位被匯入結果整包清空：digital_info 改成合併；儲存時也先保留原有資料再蓋上畫面欄位',
+      '「產生空白大綱」帶入授課學期（新版 standard_input.docx 有 {{SEMESTER_LABEL}}）',
+      '修正已停開(is_cancelled)的開課仍出現在成績登錄（評分老師指定、全部套用預設、成績狀態）與衝堂偵測（例：115-1 已停開的 AD22030）',
+      '⚠️ 需同時把新的 standard_input.docx 與 general_output.docx 上傳到 Storage（syllabus-templates）'
+    ]
+  },
   {
     version: 'v10.108', date: '2026-12-18',
     items: [
@@ -25772,6 +25868,7 @@ async function loadGradeAssignments() {
              grade_assignments(id, teacher_id, teachers(name_zh))`)
     .eq('semester_id', semId)
     .eq('is_active', true)
+    .eq('is_cancelled', false)   // v10.109 規則34：已停開的課不列入評分老師指定
     .order('course_id');
 
   if (error) { tbody.innerHTML=`<tr><td colspan="5" style="color:var(--red);padding:16px">${error.message}</td></tr>`; return; }
@@ -25859,7 +25956,7 @@ async function applyDefaultAssignments() {
   const { data: offerings, error } = await sb
     .from('course_offerings')
     .select(`id, offering_teachers(sort_order, teacher_id), grade_assignments(id, teacher_id)`)
-    .eq('semester_id', semId).eq('is_active', true);
+    .eq('semester_id', semId).eq('is_active', true).eq('is_cancelled', false);   // v10.109 規則34
   if (error) { showToast('載入失敗：' + error.message, 'error'); return; }
 
   const toInsert = [];
@@ -25908,7 +26005,7 @@ async function loadGradeStatus() {
   const { data: offerings, error } = await sb
     .from('course_offerings')
     .select(`id, courses(code, name_zh, req_type, credits), grade_assignments(teacher_id, teachers(name_zh))`)
-    .eq('semester_id', semId).eq('is_active', true).order('course_id');
+    .eq('semester_id', semId).eq('is_active', true).eq('is_cancelled', false).order('course_id');   // v10.109 規則34
   if (error) { tbody.innerHTML=`<tr><td colspan="6" style="color:var(--red);padding:16px">${error.message}</td></tr>`; return; }
   if (!offerings?.length) { tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--ink3)">此學期無開課資料</td></tr>'; return; }
 
