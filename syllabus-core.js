@@ -1,13 +1,14 @@
 /* ════════════════════════════════════════════════════════════════════
  * syllabus-core.js — admin.html / teacher.html 共用的課程大綱程式
  * v1.0  2026-12-29  第一階段 1a：Word 工具函式
+ * v1.1  2026-12-29  第一階段 1b：標準範本匯入解析 parseStandardSyllabusDocx（需要 mammoth）
  *
  * 規則：這裡的函式兩個頁面共用，只改這一份。頁面裡不要再複製一份，
  *       也不要寫同名函式（後面定義的會蓋掉這裡的版本）。
  * 載入：<script src="syllabus-core.js?v=1.0"></script>，放在 JSZip、mammoth 之後、頁面主程式之前。
  * ════════════════════════════════════════════════════════════════════ */
 
-const SYLLABUS_CORE_VERSION = '1.0';
+const SYLLABUS_CORE_VERSION = '1.1';
 
 /* ── 文字 ───────────────────────────────────────────────────────────── */
 
@@ -128,4 +129,226 @@ function fillDynamicTableRows(xmlDoc, markerText, rowsData, buildCells) {
     parent.insertBefore(newTr, templateTr);
   });
   parent.removeChild(templateTr);
+}
+
+/* ── 標準範本匯入解析（v1.1） ───────────────────────────────────────────
+ * 讀老師填好的 standard_input.docx（或格式相近的大綱）：
+ *   依 Heading 1 切區塊、依表頭文字找表格、勾選符號判斷校際選課／TA，
+ *   回傳 syllabi 一筆資料的形狀（overview_zh、objectives、methods、assessment、weeks、
+ *   bibliography、notes、intercollegiate_open、ta_needed、digital_info…）。
+ * isDigital=true 時另外讀「數位課程申請書資訊」那張表。
+ * 原本 admin.html 的 parseStandardSyllabusDocx 與 teacher.html 的 parseStandardSyllabusDocxForTeacher
+ * 兩份合併成這一份（以 admin 版為準：多了評量／進度的文字備援解析、數位課程「教學時數拆分」）。
+ */
+async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
+  const result = await mammoth.convertToHtml({ arrayBuffer });
+  const wrap = document.createElement('div');
+  wrap.innerHTML = result.value;
+  // 修正：Word段落內的手動換行(Shift+Enter)被mammoth轉成<br>標籤，但.textContent抓字時<br>會直接消失、
+  // 不會補上換行符，導致前後兩行文字黏在一起。這裡先把所有<br>換成真正的換行字元，後面所有textContent判斷才會正確。
+  Array.from(wrap.querySelectorAll('br')).forEach(br => br.replaceWith(document.createTextNode('\n')));
+
+  // 依 H1 切成 {標題: [內容元素...]}
+  const sections = {};
+  let curKey = null;
+  Array.from(wrap.children).forEach(el => {
+    if (el.tagName === 'H1') {
+      curKey = el.textContent.trim().split('（')[0].trim(); // 去掉「(只有數位課程需要填寫...)」這類括號說明
+      sections[curKey] = [];
+    } else if (curKey) {
+      sections[curKey].push(el);
+    }
+  });
+
+  // v10.109：Word 自動編號清單會被轉成 <ol>/<ul>，每一項各自一行（原本會黏成一段）
+  const elText = (el) => (el.tagName==='OL'||el.tagName==='UL') ? Array.from(el.querySelectorAll('li')).map(li=>li.textContent.trim()).join('\n') : el.textContent;
+  const getText = (key) => (sections[key]||[]).filter(el=>el.tagName!=='TABLE').map(el=>elText(el).trim()).filter(Boolean).join('\n');
+  // 項目清單解析：Word裡常見兩種寫法——(a)每項各自獨立成一個段落 (b)全部擠在同一段落、用Shift+Enter軟換行分行
+  // 這裡統一先把每個段落的文字用\n打散成一行一行，再依「數字.」或「數字、」開頭切出各項目，兩種寫法都能正確處理
+  // v10.109：編號除了「1.」「1、」，也認得「(一)」「（一）」「一、」；整段都沒有編號時，每一行各算一項（原本會整段漏掉）
+  const LIST_NUM_RE = /^\s*(\d+\s*[.、．]|[（(]\s*[一二三四五六七八九十\d]+\s*[)）]|[一二三四五六七八九十]+\s*、)\s*/;
+  const getListItems = (key) => {
+    const lines = (sections[key]||[]).filter(el=>el.tagName!=='TABLE')
+      .flatMap(el => elText(el).split('\n')).map(l=>l.trim()).filter(Boolean);
+    if (!lines.some(l => LIST_NUM_RE.test(l))) return lines;
+    const items = [];
+    let cur = null;
+    lines.forEach(line => {
+      if (LIST_NUM_RE.test(line)) {
+        if (cur && cur.trim()) items.push(cur.trim());
+        cur = line.replace(LIST_NUM_RE, '');
+      } else if (cur !== null) {
+        cur += ' ' + line;
+      }
+    });
+    if (cur && cur.trim()) items.push(cur.trim());
+    return items;
+  };
+
+  // 改成全文件掃描所有表格，依表頭內容判斷是哪張表（不依賴標題分段，更耐受文件格式差異）
+  // v10.109：格子裡有多個段落時用換行接起來（原本會黏成一行）
+  const cellText = (td) => { const ps = Array.from(td.querySelectorAll('p')); return (ps.length > 1 ? ps.map(p=>p.textContent.trim()).filter(Boolean).join('\n') : td.textContent).trim(); };
+  const allTables = Array.from(wrap.querySelectorAll('table')).map(t=>
+    Array.from(t.querySelectorAll('tr')).map(tr=>Array.from(tr.querySelectorAll('td,th')).map(cellText))
+  );
+  const findTableByHeader = (mustInclude) => allTables.find(rows => rows[0] && mustInclude.every(kw => rows[0].some(c=>c.includes(kw)))) || [];
+
+  // 課程基本資訊：用正則抓「*課程對象：xxx」「*先備能力...：xxx」
+  const basicText = getText('課程基本資訊');
+  // v10.109：冒號後只吃同一行的空白（原本 \\s* 會跨行，欄位沒填時會誤抓到下一行，例如課程對象抓到「*先備能力…」）
+  const reField = (label) => { const m = basicText.match(new RegExp(label+'[：:][ \\t\u3000]*([^\\n]*)')); return m ? m[1].trim() : ''; };
+  const cohort_note = reField('課程對象');
+  const prerequisite_note = reField('先備能力[\\/／]知識[\\/／]技能').replace(/（無則留空）$/,'').trim();
+  // 勾選判斷：選項前面是 ☒■√✓✔☑ 任一個才算勾選
+  const MARK = '[☒■√✓✔☑▣●]';
+  const isTicked = (txt, opt) => new RegExp(MARK+'\\s*'+opt).test(txt||'');
+  // 教學助理：新版範本是勾選（是否申請教學助理(TA)：□需要，請註明條件：___ □不需要），舊版是打字（是否需要教學助理：需要／不需要）
+  let ta_needed = null, ta_requirement_note = '';
+  const taNewBlock = (basicText.split(/是否申請教學助理\s*[(（]TA[)）]\s*[：:]/)[1] || '');
+  if (taNewBlock) {
+    ta_needed = isTicked(taNewBlock,'不需要') ? false : isTicked(taNewBlock,'需要') ? true : null;
+    ta_requirement_note = ((taNewBlock.match(/請註明條件\s*[：:]\s*([^\n]*)/)||[])[1]||'').replace(/[_＿]+/g,'').replace(/[□☐☒■√✓✔☑▣●]?\s*不需要.*$/,'').trim();
+  } else {
+    const taNeededRaw = reField('是否需要教學助理');
+    ta_needed = /^不需要/.test(taNeededRaw) ? false : /^需要/.test(taNeededRaw) ? true : null;
+    ta_requirement_note = reField('教學助理條件說明').replace(/（選填，無則留空）$/,'').trim();
+  }
+  // 校際選課（115-2 起）：□提供 □不提供，兩個都沒勾或都勾 = 未選
+  const icRaw = reField('校際選課');
+  const icYes = isTicked(icRaw,'提供'), icNo = isTicked(icRaw,'不提供');
+  const intercollegiate_open = (icNo && !icYes) ? false : (icYes && !icNo) ? true : null;
+
+  // 評量方式表格（依表頭「項目」「比例」判斷，跳過表頭列）
+  const asmntRows = findTableByHeader(['項目','比例']).slice(1).filter(r=>r.some(c=>c));
+  let assessment = asmntRows.map(r=>({ name:r[0]||'', pct:parseFloat(r[1])||0, desc:r[2]||'' }));
+  // 找不到表格 → 改用文字備援解析：逐行嚴格比對「數字. 項目名稱（NN%）：說明」格式
+  // （刻意不用getListItems的跨行接續邏輯，因為週教學進度可能沒有獨立標題、混在評量方式底下，
+  //   跨行接續會把週次內容誤黏到最後一項評量說明裡）
+  if (!assessment.length) {
+    const lines = (sections['評量方式']||[]).filter(el=>el.tagName!=='TABLE')
+      .flatMap(el => el.textContent.split('\n')).map(l=>l.trim()).filter(Boolean);
+    assessment = [];
+    lines.forEach(line => {
+      const m = line.match(/^\d+[.、]\s*(.*?)[（(]\s*(\d+)\s*%\s*[）)]\s*[:：]?\s*(.*)$/);
+      if (m) assessment.push({ name:m[1].trim(), pct:parseFloat(m[2]), desc:m[3].trim() });
+    });
+  }
+
+  // 教學進度表格（依表頭「週次」「主題」判斷，跳過表頭列）
+  const weekTable = findTableByHeader(['週次','主題']);
+  const weekRows = weekTable.slice(1);
+  // v10.109：依表頭文字找欄位（不依位置）——新版有「授課老師」欄，數位課程另有「教學型態」欄
+  const wkHdr = weekTable[0] || [];
+  const wkCol = (...kws) => wkHdr.findIndex(c => kws.some(k => c.includes(k)));
+  const cTitle = wkCol('主題'), cContent = wkCol('內容'), cTeacher = wkCol('授課老師','授課教師'), cMode = wkCol('教學型態');
+  const cell = (r, i) => i >= 0 ? (r[i]||'') : '';
+  const matchMode = (txt) => {
+    const t = (txt||'').trim();
+    if (!t) return '';
+    if (t === '非同步') return 'async';
+    if (t === '同步') return 'sync';
+    if (t.includes('實體')) return 'inperson';
+    return '';
+  };
+  let weeks;
+  if (weekRows.length) {
+    weeks = weekRows.map((r,i)=>{
+      const weekNum = parseInt(r[0]) || (i+1);
+      return { week:weekNum, title:cell(r,cTitle), teacher:cell(r,cTeacher), content:cell(r,cContent), mode: matchMode(cell(r,cMode)) };
+    });
+  } else {
+    // 找不到表格 → 全文件掃描抓「第N週：內容」這種寫法的段落（數字前後允許有空格，兩種寫法都吃得下）。
+    // 不符合這個格式的行（例如「第一部分：前行」這類分類標題）會被自然跳過，不會誤判成一週。
+    const allLines = Array.from(wrap.querySelectorAll('p, li'))
+      .flatMap(el => el.textContent.split('\n')).map(l=>l.trim()).filter(Boolean);
+    weeks = [];
+    allLines.forEach(line => {
+      const m = line.match(/^第\s*(\d+)\s*週[：:]\s*(.*)$/);
+      if (m) weeks.push({ week: parseInt(m[1]), title: m[2].trim(), teacher:'', content:'', mode:'' });
+    });
+  }
+  while (weeks.length < 16) weeks.push({week:weeks.length+1,title:'',teacher:'',content:'',mode:''});
+
+  // 參考書目：用 H3「必讀」「參考」切
+  let bibReq=[], bibOpt=[];
+  const bibSection = sections['參考書目']||[];
+  let bibMode = null;
+  bibSection.forEach(el=>{
+    // v10.109：「必讀」「參考」若不是標題格式、只是單獨一行的一般段落，也當成分段標題
+    const bt = el.textContent.trim();
+    if (el.tagName==='H3' || bt==='必讀' || bt==='參考') { bibMode = bt==='必讀'?'req':(bt==='參考'?'opt':(el.tagName==='H3'?null:bibMode)); }
+    else if (bibMode && el.textContent.trim()) {
+      const txt = el.textContent.replace(/^\d+[.、]\s*/,'').trim();
+      if (!txt || txt.startsWith('※')) return; // v10.109：範本預留的「1. 」空白行不算一筆書目
+      if (bibMode==='req') bibReq.push(txt); else bibOpt.push(txt);
+    }
+  });
+
+  const data = {
+    overview_zh: getText('課程概述').replace(/^（請填寫.*）$/,'').trim(),
+    cohort_note, prerequisite_note, ta_needed, ta_requirement_note,
+    objectives: getListItems('教學目標').map(t=>({text:t})),
+    methods: getListItems('教學方法').map(t=>({text:t})),
+    assessment, weeks, intercollegiate_open,
+    bibliography: { required:bibReq, optional:bibOpt },
+    // 新版標題「修課注意事項或其他補充」，舊版標題「備註」也照樣認得
+    notes: (getText('修課注意事項或其他補充') || getText('備註')).replace(/^（選填）$/,'').trim(),
+    digital_info: {}
+  };
+  const interactionNote = getText('師生互動方式').replace(/^（選填）$/,'').trim();
+
+  if (isDigital) {
+    // 數位課程申請書資訊這張表格本身沒有「欄位/內容」表頭列（第一列就是第一筆資料），
+    // 不能再靠「找表頭」去定位表格，改成把全文件所有表格的每一列都攤平掃一次，
+    // 直接比對標籤文字（其他表格如評量方式/教學進度的列，標籤對不上這12個key，不會誤蓋到）
+    const digRows = allTables.flatMap(rows => rows);
+    const map = {};
+    digRows.forEach(r=>{ if(r[0]) map[r[0].trim()] = (r[1]||'').trim(); });
+    const yn = (label) => { const v=map[label]||''; return /是/.test(v) && !/否/.test(v); };
+    const v = (label) => map[label]||'';
+    data.digital_info = {
+      is_first_application: yn('是否第一次申請開設遠距教學課程'),
+      full_english: yn('全英語教學'),
+      program_level: [
+        ...(/碩士班/.test(v('課程學制（可填多個）'))?['masters']:[]),
+        ...(/在職/.test(v('課程學制（可填多個）'))?['masters_inservice']:[])
+      ],
+      async_platform_url: v('非同步線上平台網址'),
+      sync_platform: /Teams/i.test(v('同步線上教學系統'))?'teams' : /Meet/i.test(v('同步線上教學系統'))?'meet' : (v('同步線上教學系統')&&!/本學期無/.test(v('同步線上教學系統'))?'other':''),
+      sync_platform_other: '',
+      plan_file_url: v('教學計畫檔案連結網址'),
+      interaction_methods: (() => {
+        const raw = v('師生互動討論方式');
+        const otherM = raw.match(/其他（?請說明）?[：:]\s*(.+)/);
+        return {
+          discussion_board:/討論區/.test(raw),
+          office_hours: (raw.match(/教師辦公室時間[：:]\s*([^\n]+)/)||[])[1] || '',
+          email: (raw.match(/教師電子信箱[：:]\s*([^\n]+)/)||[])[1] || '',
+          ext: (raw.match(/教師校內分機[：:]\s*([^\n]+)/)||[])[1] || '',
+          group: (raw.match(/開課社群群組[：:]\s*([^\n]+)/)||[])[1] || '',
+          other: otherM ? otherM[1].trim() : ''
+        };
+      })(),
+      assignment_methods: (() => {
+        const raw = v('作業繳交方式（可填多個）');
+        const otherM = raw.match(/其他做法\s*[（(]?請說明[）)]?\s*[：:]?\s*(.+)/);
+        return {
+          online_intro:/線上說明/.test(raw), online_realtime:/即時/.test(raw),
+          file_upload:/上傳/.test(raw), online_quiz:/測驗/.test(raw),
+          grade_query:/成績查詢/.test(raw), other: otherM ? otherM[1].trim() : ''
+        };
+      })(),
+      hours_breakdown: {
+        inperson_weeks: parseFloat((v('教學時數拆分-實體（週數/總時數）')||'').split('/')[0])||0,
+        inperson_hours: parseFloat((v('教學時數拆分-實體（週數/總時數）')||'').split('/')[1])||0,
+        async_weeks: parseFloat((v('教學時數拆分-非同步（週數/總時數）')||'').split('/')[0])||0,
+        async_hours: parseFloat((v('教學時數拆分-非同步（週數/總時數）')||'').split('/')[1])||0,
+        sync_weeks: parseFloat((v('教學時數拆分-同步（週數/總時數）')||'').split('/')[0])||0,
+        sync_hours: parseFloat((v('教學時數拆分-同步（週數/總時數）')||'').split('/')[1])||0
+      },
+      notes_supplement: v('修課注意事項或其他補充')
+    };
+  }
+  data.digital_info.interaction_note = interactionNote;
+  return data;
 }
