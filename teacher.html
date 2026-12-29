@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Teacher v3.53 2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 admin.html 共用；v3.52：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 admin.html 共用；v3.51：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 admin.html 共用（需一併部署 syllabus-core.js）；v3.50：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」；修正下載印出代碼、匯入清空管理端欄位、Word換行寫法、我的教學／成績登錄／獎學金推薦排除已停開課程；v3.49：2026-11-17 學生名單與已選人數排除新狀態「註銷學籍」(deceased)；v3.48：2026-10-24 單元管理可用滑鼠拖曳調整順序(▲▼保留)，並修正▲▼交換後排序值沒同步的問題。前次(v3.47) 「課程討論區」收進「我的教學」的課程小卡入口(新增「討論區」小卡，側邊欄不再有獨立項目)；課程卡片按鈕「教材/作業」改名「課程教學」。前次(v3.46) 右側內容區改為撐滿寬度(與學生端一致，不再限制1100px置中)。前次(v3.45) 側邊欄「我的課程」改名「我的教學」(只改顯示名稱，功能不變)。前次(v3.44) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件改列在「本學期進行中」，與管理端一致。前次(v3.43) 休學/退學不再顯示成停修、已結束學期名單不受學生現在學籍影響；「選課學生名單」/成績登錄/點名表學分班同學姓名旁加註類別(隨班附讀/學分專班)，點名Excel新增「類別」欄，獎學金推薦排除學分班；名單/成績登錄/點名一般生在前學分班在後並分組標題，休學→退學→停修判斷，點名表/點名Excel休學退學照列並標示(不能點名、不計人數)。前次(v3.41) 2026-10-14 教學意見調查統計：數位課程最後多出「遠距教學課程 教學品質調查」區塊(受「老師可見」開關控制)。前次(v3.40) 教學意見調查統計只讀一般題，不含遠距教學題(kind=remote)。前次(v3.39) 「教材與作業」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，各自有「＋教材」「＋作業」，可切換回表格。前次(v3.38) 老師端影片教材列表新增「▶ 線上看」，老師預覽不設限(可快轉/後退，不記錄進度)。前次(v3.37) 影片教材/教材不需批閱，只看觀看狀況。 前次(v3.36) 新增作業/教材預帶的截止時間改為「上傳日（單元課程還沒上完則為最後一堂課日期）+7天」晚上8:00，不再預帶到已經過去的日期。前次(v3.35) 修正影片教材「觀看中」(未達90%)的學生，在批閱面板按「查看進度」時視窗仍出現「儲存」按鈕、按下去會出錯的問題：這種情況現在只顯示進度，不給儲存前次(v3.34) 老師出題可設定選填的期限(過期仍可閱讀只顯示「已截止」,可選擇期限後鎖定回覆)，討論串內列出「還沒發表的同學」名單。前次(v3.33)新增「課程討論區」(老師端)：工作台(待處理的私下提問/問老師/無人回覆)、全部討論、出討論題(可設先發表才能看同學回覆、每人限發一則)、置頂/鎖定/標為已解決、認可同學的答案、「問得好」，以及統計儀表板(來源、師生與生生互動、第一個回覆者、回覆中位時間、參與情形含有閱讀沒發言)。前次(v3.32)配合影片觀看進度持久化：批閱面板/完成度總覽新增「觀看中」中間狀態，觀看中但未達90%完成門檻不會被誤判成已繳交，批閱表單也不會對還在觀看中的記錄顯示評分欄位。前次(v3.31)修正影片上傳卡死問題：上傳加上2分鐘逾時保護、失敗/逾時會顯示明確錯誤訊息、上傳中鎖住儲存按鈕避免重複送出。(v3.30)新增「影片教材」類型：學生需實際看完影片時長90%以上才自動記錄完成(防快轉跳過)，影片存至course-videos bucket，可列入正式成績/逾期政策/補交等正常繳交流程；批閱面板新增影片觀看進度顯示。(v3.29)新增「教材」類型 -->
+<!-- BWBC Teacher v3.54 2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 admin.html 共用，數位課程下載與管理端一致（作業「報告」、書目小標）；v3.53：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 admin.html 共用；v3.52：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 admin.html 共用；v3.51：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 admin.html 共用（需一併部署 syllabus-core.js）；v3.50：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」；修正下載印出代碼、匯入清空管理端欄位、Word換行寫法、我的教學／成績登錄／獎學金推薦排除已停開課程；v3.49：2026-11-17 學生名單與已選人數排除新狀態「註銷學籍」(deceased)；v3.48：2026-10-24 單元管理可用滑鼠拖曳調整順序(▲▼保留)，並修正▲▼交換後排序值沒同步的問題。前次(v3.47) 「課程討論區」收進「我的教學」的課程小卡入口(新增「討論區」小卡，側邊欄不再有獨立項目)；課程卡片按鈕「教材/作業」改名「課程教學」。前次(v3.46) 右側內容區改為撐滿寬度(與學生端一致，不再限制1100px置中)。前次(v3.45) 側邊欄「我的課程」改名「我的教學」(只改顯示名稱，功能不變)。前次(v3.44) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件改列在「本學期進行中」，與管理端一致。前次(v3.43) 休學/退學不再顯示成停修、已結束學期名單不受學生現在學籍影響；「選課學生名單」/成績登錄/點名表學分班同學姓名旁加註類別(隨班附讀/學分專班)，點名Excel新增「類別」欄，獎學金推薦排除學分班；名單/成績登錄/點名一般生在前學分班在後並分組標題，休學→退學→停修判斷，點名表/點名Excel休學退學照列並標示(不能點名、不計人數)。前次(v3.41) 2026-10-14 教學意見調查統計：數位課程最後多出「遠距教學課程 教學品質調查」區塊(受「老師可見」開關控制)。前次(v3.40) 教學意見調查統計只讀一般題，不含遠距教學題(kind=remote)。前次(v3.39) 「教材與作業」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，各自有「＋教材」「＋作業」，可切換回表格。前次(v3.38) 老師端影片教材列表新增「▶ 線上看」，老師預覽不設限(可快轉/後退，不記錄進度)。前次(v3.37) 影片教材/教材不需批閱，只看觀看狀況。 前次(v3.36) 新增作業/教材預帶的截止時間改為「上傳日（單元課程還沒上完則為最後一堂課日期）+7天」晚上8:00，不再預帶到已經過去的日期。前次(v3.35) 修正影片教材「觀看中」(未達90%)的學生，在批閱面板按「查看進度」時視窗仍出現「儲存」按鈕、按下去會出錯的問題：這種情況現在只顯示進度，不給儲存前次(v3.34) 老師出題可設定選填的期限(過期仍可閱讀只顯示「已截止」,可選擇期限後鎖定回覆)，討論串內列出「還沒發表的同學」名單。前次(v3.33)新增「課程討論區」(老師端)：工作台(待處理的私下提問/問老師/無人回覆)、全部討論、出討論題(可設先發表才能看同學回覆、每人限發一則)、置頂/鎖定/標為已解決、認可同學的答案、「問得好」，以及統計儀表板(來源、師生與生生互動、第一個回覆者、回覆中位時間、參與情形含有閱讀沒發言)。前次(v3.32)配合影片觀看進度持久化：批閱面板/完成度總覽新增「觀看中」中間狀態，觀看中但未達90%完成門檻不會被誤判成已繳交，批閱表單也不會對還在觀看中的記錄顯示評分欄位。前次(v3.31)修正影片上傳卡死問題：上傳加上2分鐘逾時保護、失敗/逾時會顯示明確錯誤訊息、上傳中鎖住儲存按鈕避免重複送出。(v3.30)新增「影片教材」類型：學生需實際看完影片時長90%以上才自動記錄完成(防快轉跳過)，影片存至course-videos bucket，可列入正式成績/逾期政策/補交等正常繳交流程；批閱面板新增影片觀看進度顯示。(v3.29)新增「教材」類型 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="syllabus-core.js?v=1.2"></script><!-- 課程大綱共用程式（admin／teacher 共用，只改這一份） -->
+<script src="syllabus-core.js?v=1.3"></script><!-- 課程大綱共用程式（admin／teacher 共用，只改這一份） -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -3832,156 +3832,15 @@ async function buildMyFilledSyllabusBlob(offeringId) {
     sb.from('offering_teachers').select('teachers(name_zh,teacher_type)').eq('offering_id', offeringId),
     sb.from('offering_staff').select('role').eq('offering_id', offeringId)
   ]);
-  const teacherTypeLabel = { full_time:'專任', adjunct:'兼任', external:'兼任', guest:'兼任' };
-  const teacherNames = (ot||[]).map(t=>t.teachers?.name_zh||'?').join('、') || '（尚未指派）';
-  const teacherType = (ot||[])[0]?.teachers?.teacher_type;
   const hasTA = (staff||[]).some(s=>s.role==='ta');
 
   const templateFile = isDigital ? 'digital_output.docx' : 'general_output.docx';
   const { data: signed, error: sErr } = await sb.storage.from('syllabus-templates').createSignedUrl(templateFile, 60);
   if (sErr || !signed) { showToast('找不到輸出範本，請確認已上傳 '+templateFile+' 到 syllabus-templates', true); return; }
   const templateBuf = await (await fetch(signed.signedUrl, { cache: 'no-store' })).arrayBuffer();
-  const zip = await JSZip.loadAsync(templateBuf);
-  await fixTemplateFonts(zip);
-  const xmlStr = await zip.file('word/document.xml').async('string');
-  const xmlDoc = new DOMParser().parseFromString(xmlStr, 'application/xml');
-
-  const assessment = d.assessment || [];
-  fillDynamicTableRows(xmlDoc, 'ASSESSMENT_ROWS', assessment, item => [item.name||'', item.pct!=null?String(item.pct):'', item.desc||'']);
-  const weeksWithData = (d.weeks||[]).filter(w=>w.title||w.content);
-  // v3.50：第4欄「授課老師」（協同授課才需要填；範本只有3欄時多出的值會被忽略）
-  fillDynamicTableRows(xmlDoc, 'WEEKS_ROWS', weeksWithData, w => [String(w.week), w.title||'', w.content||'', w.teacher||'']);
-  // v3.50：師生互動方式（一般課程，自由文字）沒填就整段不印
-  const interactionNote = ((d.digital_info||{}).interaction_note||'').trim();
-  removeSectionIfEmpty(xmlDoc, 'INTERACTION_NOTE', !interactionNote);
-
-  const weekModeCount = {inperson:0,async:0,sync:0};
-  (d.weeks||[]).forEach(w=>{ if(w.mode && weekModeCount[w.mode]!==undefined) weekModeCount[w.mode]++; });
-  const hoursPerWeek = o.credits || 0;
-
-  if (isDigital) {
-    fillDynamicTableRows(xmlDoc, 'DGTL_WEEK_TABLE', weeksWithData, w => [
-      String(w.week), w.content || w.title || '',
-      w.mode==='inperson' ? hoursPerWeek : '',
-      w.mode==='async' ? hoursPerWeek : '',
-      w.mode==='sync' ? hoursPerWeek : ''
-    ]);
-  }
-
-  let xml = new XMLSerializer().serializeToString(xmlDoc);
-
-  const objectives = joinBr((d.objectives||[]).map((ob,i)=>`${i+1}. ${stripLeadingNumber(ob.text||ob)}`));
-  const methods = joinBr((d.methods||[]).map((m,i)=>`${i+1}. ${stripLeadingNumber(m.text||m)}`));
-  // 空白書目不印；「參考」編號接續「必讀」往下算（同 admin.html）
-  const bibReqList = (d.bibliography?.required||[]).filter(b=>(b||'').trim());
-  const bibOptList = (d.bibliography?.optional||[]).filter(b=>(b||'').trim());
-  const bibReq = joinBr(bibReqList.map((b,i)=>`${i+1}. ${stripLeadingNumber(b)}`));
-  const bibOpt = joinBr(bibOptList.map((b,i)=>`${bibReqList.length+i+1}. ${stripLeadingNumber(b)}`));
-  // 授課學期、教學助理、校際選課（同 admin.html v10.84 的一般課程欄位）
-  const taNeededGeneral = (d.ta_needed===true || d.ta_needed===false) ? d.ta_needed : hasTA;
-  const taCondText = (d.ta_requirement_note||'').trim();
-  const ic = d.intercollegiate_open;
-  const intercollegiateCheckbox = (ic===true?'■':'□')+'提供　'+(ic===false?'■':'□')+'不提供';
-  // splitLines() 改用 syllabus-core.js 的共用版本
-
-  let rawReplacements = {
-    '{{COURSE_NAME}}': escapeXml(o.name_zh||''), '{{COURSE_CODE}}': escapeXml(o.code||''), '{{COURSE_NAME_EN}}': escapeXml(o.name_en||''),
-    '{{REQ_TYPE}}': escapeXml(REQ_LABEL[o.req_type]||o.req_type||''),
-    '{{CREDITS}}': escapeXml(o.credits!=null?String(o.credits):''),
-    '{{DIGITAL_CHECKBOX}}': escapeXml(buildCheckbox(isDigital,'是')+'　'+buildCheckbox(!isDigital,'否')),
-    '{{AUDIT_CHECKBOX}}': escapeXml(o.is_audit ? '■提供　□不提供' : '□提供　■不提供'),
-    '{{COHORT_NOTE}}': joinBr(splitLines(d.cohort_note)), '{{PREREQUISITE_NOTE}}': joinBr(splitLines(d.prerequisite_note)),
-    '{{OVERVIEW}}': joinBr(splitLines(d.overview_zh)), '{{OBJECTIVES}}': objectives, '{{METHODS}}': methods,
-    '{{BIB_REQUIRED}}': bibReq, '{{BIB_OPTIONAL}}': bibOpt,
-    '{{SEMESTER_LABEL}}': escapeXml(o.semester_label || ((o.academic_year!=null&&o.semester_num!=null)?(o.academic_year+'-'+o.semester_num):'')),
-    '{{TA_YES_CHECKBOX}}': escapeXml(buildCheckbox(taNeededGeneral,'需要')),
-    '{{TA_NO_CHECKBOX}}': escapeXml(buildCheckbox(!taNeededGeneral,'不需要')),
-    '{{TA_CONDITION}}': escapeXml(taNeededGeneral && taCondText ? taCondText : '_________________________________'),
-    '{{INTERCOLLEGIATE_CHECKBOX}}': escapeXml(intercollegiateCheckbox),
-    '{{INTERACTION_NOTE}}': joinBr(splitLines(interactionNote)),
-    // 一般課程的教學助理條件已印在「是否申請教學助理(TA)」那一行，不再重複放進修課注意事項；數位課程維持原樣
-    '{{NOTES}}': joinBr([d.notes, (isDigital && d.ta_requirement_note) ? `教學助理條件：${d.ta_requirement_note}` : ''].filter(Boolean).flatMap(splitLines))
-  };
-
-  if (isDigital) {
-    const di = d.digital_info || {};
-    const autoMode = Object.entries(weekModeCount).sort((a,b)=>b[1]-a[1])[0][0];
-    const hb = {
-      inperson_weeks: weekModeCount.inperson, inperson_hours: weekModeCount.inperson * hoursPerWeek,
-      async_weeks: weekModeCount.async, async_hours: weekModeCount.async * hoursPerWeek,
-      sync_weeks: weekModeCount.sync, sync_hours: weekModeCount.sync * hoursPerWeek
-    };
-    const weeksSummaryItems = weeksWithData.map(w=>`第${w.week}週｜主題：${w.title||''}｜說明：${w.content||''}`);
-    const im = di.interaction_methods||{};
-    const interactionLines = ['教學平臺討論區'];
-    if (im.office_hours) interactionLines.push('教師辦公室時間：'+im.office_hours);
-    if (im.email) interactionLines.push('教師電子信箱：'+im.email);
-    if (im.ext) interactionLines.push('教師校內分機：'+im.ext);
-    if (im.group) interactionLines.push('開課社群群組：'+im.group);
-    if (im.other) interactionLines.push('其他：'+im.other);
-    const am = di.assignment_methods||{};
-    const assignmentOpts = [];
-    if (am.online_intro) assignmentOpts.push('提供線上說明作業內容');
-    if (am.online_realtime) assignmentOpts.push('線上即時作業填答');
-    if (am.file_upload) assignmentOpts.push('作業檔案上傳及下載');
-    if (am.online_quiz) assignmentOpts.push('線上測驗');
-    if (am.grade_query) assignmentOpts.push('成績查詢');
-    if (am.other) assignmentOpts.push('其他：'+am.other);
-    if (!assignmentOpts.length) assignmentOpts.push('（未勾選任何選項）');
-    const assessmentItems = assessment.map(a=>`${a.name||''}（${a.pct!=null?a.pct:0}%）${a.desc?'　'+a.desc:''}`);
-    const override = di.ta_needed_override;
-    const finalTA = (d.ta_needed===true || d.ta_needed===false) ? d.ta_needed : (override==='yes' ? true : override==='no' ? false : hasTA);
-
-    Object.assign(rawReplacements, {
-      '{{ACADEMIC_YEAR}}': escapeXml(o.academic_year!=null?String(o.academic_year):''),
-      '{{SEMESTER_CHECKBOX}}': escapeXml(buildCheckbox(o.semester_num===1,'上學期')+'  '+buildCheckbox(o.semester_num===2,'下學期')+'  □其他：'),
-      '{{FIRST_APPLICATION_CHECKBOX}}': escapeXml(buildCheckbox(!!di.is_first_application,'是')+'  '+buildCheckbox(!di.is_first_application,'否')),
-      '{{REQ_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(o.req_type==='req','必修')+'  '+buildCheckbox(o.req_type==='sel'||o.req_type==='go','選修')+'  □其他：'),
-      '{{TEACHER_NAME}}': escapeXml(teacherNames),
-      '{{TEACHER_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(teacherType==='full_time','專任')+'  '+buildCheckbox(teacherType&&teacherType!=='full_time','兼任')+'  □其他：'),
-      '{{TEACHING_MODE_CHECKBOX}}': joinBr([
-        buildCheckbox(autoMode==='async'||weekModeCount.inperson+weekModeCount.async+weekModeCount.sync===0,'非同步遠距教學'),
-        buildCheckbox(autoMode==='sync','同步遠距教學')
-      ]),
-      '{{PROGRAM_LEVEL_CHECKBOX}}': escapeXml(buildCheckbox((di.program_level||[]).includes('masters'),'碩士班')+'  '+buildCheckbox((di.program_level||[]).includes('masters_inservice'),'碩士在職專班')),
-      '{{MAX_STUDENTS}}': escapeXml(o.max_students!=null?String(o.max_students):''),
-      '{{FULL_ENGLISH_CHECKBOX}}': escapeXml(buildCheckbox(!!di.full_english,'是')+'  '+buildCheckbox(!di.full_english,'否')),
-      '{{ASYNC_PLATFORM_URL}}': escapeXml(di.async_platform_url||''),
-      '{{SYNC_PLATFORM_CHECKBOX}}': joinBr([
-        buildCheckbox(di.sync_platform==='teams','Microsoft Teams'),
-        buildCheckbox(di.sync_platform==='meet','Google Meet'),
-        buildCheckbox(di.sync_platform==='other','其他：'+(di.sync_platform_other||'')),
-        buildCheckbox(!di.sync_platform,'本學期無同步遠距教學規劃')
-      ]),
-      '{{PLAN_FILE_URL}}': escapeXml(di.plan_file_url||''),
-      '{{TA_NEEDED_CHECKBOX}}': escapeXml(buildCheckbox(finalTA,'是')+'  '+buildCheckbox(!finalTA,'否')),
-      '{{OVERVIEW}}': joinBr(splitLines(d.overview_zh)),
-      '{{COHORT_AND_PREREQ}}': joinBr([d.cohort_note,d.prerequisite_note].filter(Boolean)),
-      '{{WEEKS_SUMMARY}}': joinBr(weeksSummaryItems),
-      '{{HOURS_INPERSON_CHECKBOX}}': escapeXml(buildCheckbox((hb.inperson_weeks||0)>0,'')),
-      '{{HOURS_INPERSON_WEEKS}}': escapeXml(hb.inperson_weeks?String(hb.inperson_weeks):''),
-      '{{HOURS_INPERSON_HOURS}}': escapeXml(hb.inperson_hours?String(hb.inperson_hours):''),
-      '{{HOURS_ASYNC_CHECKBOX}}': escapeXml(buildCheckbox((hb.async_weeks||0)>0,'')),
-      '{{HOURS_ASYNC_WEEKS}}': escapeXml(hb.async_weeks?String(hb.async_weeks):''),
-      '{{HOURS_ASYNC_HOURS}}': escapeXml(hb.async_hours?String(hb.async_hours):''),
-      '{{HOURS_SYNC_CHECKBOX}}': escapeXml(buildCheckbox((hb.sync_weeks||0)>0,'')),
-      '{{HOURS_SYNC_WEEKS}}': escapeXml(hb.sync_weeks?String(hb.sync_weeks):''),
-      '{{HOURS_SYNC_HOURS}}': escapeXml(hb.sync_hours?String(hb.sync_hours):''),
-      '{{HOURS_OTHER}}': '',
-      '{{BIBLIOGRAPHY}}': [bibReq,bibOpt].filter(Boolean).join('</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space="preserve">'),
-      '{{INTERACTION_METHODS}}': joinBr(interactionLines),
-      '{{ASSIGNMENT_METHODS}}': joinBr(assignmentOpts),
-      '{{ASSESSMENT}}': joinBr(assessmentItems),
-      '{{NOTES_SUPPLEMENT}}': joinBr([di.notes_supplement, d.ta_requirement_note ? `教學助理條件：${d.ta_requirement_note}` : ''].filter(Boolean).flatMap(splitLines))
-    });
-  }
-
-  for (const [key, val] of Object.entries(rawReplacements)) { xml = xml.split(key).join(val); }
-  zip.file('word/document.xml', xml);
-
-  const blob = await zip.generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-  const fileName = `${o.semester_label}_${o.code}${o.name_zh}課程大綱.docx`;
-  return { blob, fileName };
+  // v3.54 1d：把資料填進範本的部分改用 syllabus-core.js 的 buildSyllabusDocxBlob（與 admin.html 共用）
+  //   數位課程的教學方法改由每週教學型態自動產生、教材大綱／上課注意事項／作業「報告」／書目小標都跟管理端一致
+  return await buildSyllabusDocxBlob({ o, d, isDigital, teacherRows: ot||[], hasTA, templateBuf });
 }
 
 // 單一課程下載（大綱編輯畫面裡的按鈕用這個）
@@ -6534,6 +6393,13 @@ async function lpSaveSet() {
       (admin.html同樣的手動同步步驟已經漏改好幾次才改成自動，這裡直接從一開始就做成自動，不要重演)
    從 v3.15 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG_T = [
+  {
+    version: 'v3.54', date: '2026-12-30',
+    items: [
+      '課程大綱共用檔 syllabus-core.js v1.3（第一階段 1d）：下載校內大綱的 Word 組合改用與管理端共用的 buildSyllabusDocxBlob，頁面只保留讀資料與下載範本',
+      '數位課程下載的校內大綱與管理端一致（已用 digital_output.docx 實際範本核對）：作業繳交方式會列出「報告」；參考書目加上「必讀」「參考」小標'
+    ]
+  },
   {
     version: 'v3.53', date: '2026-12-29',
     items: [

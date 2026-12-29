@@ -3,13 +3,14 @@
  * v1.0  2026-12-29  第一階段 1a：Word 工具函式
  * v1.1  2026-12-29  第一階段 1b：標準範本匯入解析 parseStandardSyllabusDocx（需要 mammoth）
  * v1.2  2026-12-29  第一階段 1c：新舊比對欄位、預覽、合併（mergeSyllabusDiff、mergeDigitalInfo）
+ * v1.3  2026-12-30  第一階段 1d：校內大綱 Word 組合 buildSyllabusDocxBlob（一般＋數位）、buildDigitalTeachingModes（需要 JSZip）
  *
  * 規則：這裡的函式兩個頁面共用，只改這一份。頁面裡不要再複製一份，
  *       也不要寫同名函式（後面定義的會蓋掉這裡的版本）。
  * 載入：<script src="syllabus-core.js?v=1.0"></script>，放在 JSZip、mammoth 之後、頁面主程式之前。
  * ════════════════════════════════════════════════════════════════════ */
 
-const SYLLABUS_CORE_VERSION = '1.2';
+const SYLLABUS_CORE_VERSION = '1.3';
 
 /* ── 文字 ───────────────────────────────────────────────────────────── */
 
@@ -438,4 +439,229 @@ function mergeSyllabusDiff(oldData, newData, choices, isDigital) {
   const inSide = ch.interaction_note || 'new';
   merged.digital_info.interaction_note = ((inSide==='old' ? oldDi : newDi).interaction_note) || '';
   return merged;
+}
+
+/* ── 校內大綱 Word 組合（v1.3） ─────────────────────────────────────────
+ * 一般課程用 general_output.docx、數位課程用 digital_output.docx（範本由頁面自己下載後傳進來）。
+ * 頁面負責：找到開課資料 o、讀大綱 d、讀授課教師與幹部、下載範本；這裡負責把資料填進範本。
+ * 原本 admin.html 的 buildFilledSyllabusBlob 與 teacher.html 的 buildMyFilledSyllabusBlob 各有一份，
+ * 合併成這一份（以 admin 版為準）。教師端原本數位課程作業繳交少了「報告」、書目少了「必讀／參考」小標，
+ * 改用這一份後與管理端一致（2026-12-30 以 digital_output.docx 實際範本核對）。
+ */
+const SYLLABUS_REQ_LABEL = { req:'必修', sel:'選修', go:'二選一' };
+
+// 數位課程「教學方式」與每週時數：由每週教學型態自動計算（畫面預覽、校內大綱、報部大綱共用）
+function buildDigitalTeachingModes(weeks, hoursPerWeek, tm){
+  tm = tm || {};
+  const c = {inperson:0, async:0, sync:0};
+  (weeks||[]).forEach(w=>{ if(w.mode && c[w.mode]!==undefined) c[w.mode]++; });
+  const A = c.inperson*hoursPerWeek, B = c.sync*hoursPerWeek;
+  const weekly = Math.round(((A+B)/18 + Number.EPSILON)*100)/100;
+  const lines = [];
+  if (tm.material!==false) lines.push('提供線上課程主要及補充教材');
+  if (tm.assistant!==false) lines.push('有線上教師與線上助教');
+  if (c.inperson>0) lines.push('採用面授教學，次數：'+c.inperson+'次，總時數：A= '+A+'小時');
+  lines.push('採用線上非同步教學，即採用本校Moodle遠距教學平台進行線上教學');
+  if (c.sync>0) lines.push('提供線上同步教學，即同一時間透過網路視訊連線進行教學次數：'+c.sync+'次，總時數：B= '+B+'小時');
+  if ((tm.other_text||'').trim()) lines.push('其它：'+tm.other_text.trim());
+  return {counts:c, A, B, weekly, lines};
+}
+
+// params：{ o: 開課資料(v_course_schedule 一列), d: 大綱(syllabi 一列，可為 {}), isDigital,
+//           teacherRows: offering_teachers 查詢結果 [{teachers:{name_zh,teacher_type}}], hasTA, templateBuf }
+// 回傳 { blob, fileName }
+async function buildSyllabusDocxBlob({ o, d, isDigital, teacherRows, hasTA, templateBuf }) {
+  d = d || {};
+  const ot = teacherRows || [];
+  const teacherNames = ot.map(t=>t.teachers?.name_zh||'?').join('、') || '（尚未指派）';
+  const teacherType = ot[0]?.teachers?.teacher_type;
+  const zip = await JSZip.loadAsync(templateBuf);
+  await fixTemplateFonts(zip);
+  const xmlStr = await zip.file('word/document.xml').async('string');
+  const xmlDoc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+
+  // 動態表格：評量方式 / 教學進度
+  const assessment = d.assessment || [];
+  fillDynamicTableRows(xmlDoc, 'ASSESSMENT_ROWS', assessment, item => [item.name||'', item.pct!=null?String(item.pct):'', item.desc||'']);
+
+  const weeksWithData = (d.weeks||[]).filter(w=>w.title||w.content);
+  // v10.109：第4欄「授課老師」（協同授課才需要填；範本只有3欄時多出的值會被忽略）
+  fillDynamicTableRows(xmlDoc, 'WEEKS_ROWS', weeksWithData, w => [String(w.week), w.title||'', w.content||'', w.teacher||'']);
+
+  // 每週教學型態統計（一般課程用不到，但先算好給數位課程的表格跟checkbox共用）
+  const weekModeCount = {inperson:0,async:0,sync:0};
+  (d.weeks||[]).forEach(w=>{ if(w.mode && weekModeCount[w.mode]!==undefined) weekModeCount[w.mode]++; });
+  const hoursPerWeek = o.credits || 0;
+
+  if (isDigital) {
+    // 數位課程申請書裡「課程內容大綱及進度」是一個巢狀表格（週次/授課內容/實體/非同步/同步時數），
+    // 依每週實際填寫的mode，把該週時數(=這門課每週學分數小時)放進對應欄位，其他欄位留空
+    fillDynamicTableRows(xmlDoc, 'DGTL_WEEK_TABLE', weeksWithData, w => [
+      String(w.week), w.content || w.title || '',
+      w.mode==='inperson' ? hoursPerWeek : '',
+      w.mode==='async' ? hoursPerWeek : '',
+      w.mode==='sync' ? hoursPerWeek : ''
+    ]);
+  }
+
+  // 師生互動/作業繳交/教材大綱/上課注意事項這4項，任何課程都該有，不是數位課程專屬概念，
+  // 所以跟isDigital區塊拆開，搬到序列化之前先算好——這樣才能在還是DOM的階段，把「完全沒填」的欄位整段標題+內容一起刪掉，
+  // 而不是留著空白標題卡在那裡，或印出「（未勾選任何選項）」這種在正式文件裡顯得突兀的字樣
+  const di = d.digital_info || {};
+  const im = di.interaction_methods||{};
+  const interactionLines = ['教學平臺討論區'];
+  if (im.office_hours) interactionLines.push('教師辦公室時間：'+im.office_hours);
+  if (im.email) interactionLines.push('教師電子信箱：'+im.email);
+  if (im.ext) interactionLines.push('教師校內分機：'+im.ext);
+  if (im.group) interactionLines.push('開課社群群組：'+im.group);
+  if (im.other) interactionLines.push('其他：'+im.other);
+
+  const am = di.assignment_methods||{};
+  const assignmentOpts = [];
+  if (am.online_intro) assignmentOpts.push('提供線上說明作業內容');
+  if (am.online_realtime) assignmentOpts.push('線上即時作業填答');
+  if (am.file_upload) assignmentOpts.push('作業檔案上傳及下載');
+  if (am.report) assignmentOpts.push('報告');
+  if (am.online_quiz) assignmentOpts.push('線上測驗');
+  if (am.grade_query) assignmentOpts.push('成績查詢');
+  if (am.other) assignmentOpts.push('其他：'+am.other);
+  // 完全沒勾選時，不再印「（未勾選任何選項）」這種字樣，改成把整段標題+內容從文件裡拿掉(見下面removeSectionIfEmpty)
+
+  // 只有校內大綱(general_output.docx/digital_output.docx)才做「空白就整段隱藏」，
+  // 官方報部文件(digital_report_output.docx)是固定格式的申請書，走另一個函式buildDigitalReportBlob，不會被這裡影響
+  removeSectionIfEmpty(xmlDoc, 'ASSIGNMENT_METHODS', assignmentOpts.length === 0);
+  removeSectionIfEmpty(xmlDoc, 'MATERIAL_OUTLINE', !((di.material_outline||'').trim()));
+  removeSectionIfEmpty(xmlDoc, 'CLASS_NOTES', !((di.class_notes||'').trim()));
+  // v10.109：師生互動方式（一般課程，自由文字）沒填就整段不印
+  const interactionNote = (di.interaction_note||'').trim();
+  removeSectionIfEmpty(xmlDoc, 'INTERACTION_NOTE', !interactionNote);
+
+  // 序列化回字串，接著做一般文字置換
+  let xml = new XMLSerializer().serializeToString(xmlDoc);
+
+  // Word的文字節點裡 \n 不會變成換行，必須塞真正的 <w:br/> 標記才會換行；
+  // 這裡先把每一項分別escape，再用 <w:br/> 接起來（不能整段交給最後迴圈再escape，否則<w:br/>會被跟著轉成文字）
+  // <w:br/>不能直接塞進<w:t>文字內容裡(這是不合法的XML巢狀結構，w:t只能放純文字)，
+  // 正確做法是用它「關閉目前的文字節點與run、插入一個只放<w:br/>的獨立run、再開一個新的run與文字節點」，
+  // 這樣代入到範本原本的<w:t>{{TAG}}</w:t>位置時，前後才能跟原本的<w:r><w:t>...</w:t></w:r>正確接起來
+  // joinBr()／splitLines() 改用 syllabus-core.js 的共用版本
+
+  const objectives = joinBr((d.objectives||[]).map((o,i)=>`${i+1}. ${stripLeadingNumber(o.text||o)}`));
+  // 數位課程的教學方法完全由系統依每週型態自動產生(不讀 d.methods)，一般課程維持原本自由清單
+  const methods = joinBr(isDigital
+    ? buildDigitalTeachingModes(d.weeks, hoursPerWeek, (d.digital_info||{}).teaching_modes).lines.map((t,i)=>`${i+1}. ${t}`)
+    : (d.methods||[]).map((m,i)=>`${i+1}. ${stripLeadingNumber(m.text||m)}`));
+  // 過濾掉空白項目(例如老師點了「+新增參考書目」但沒實際打字)，避免出現「參考 / 2.」這種後面沒內容的空白編號
+  const bibReqList = (d.bibliography?.required||[]).filter(b=>(b||'').trim());
+  const bibOptList = (d.bibliography?.optional||[]).filter(b=>(b||'').trim());
+  const bibReq = joinBr(bibReqList.map((b,i)=>`${i+1}. ${stripLeadingNumber(b)}`));
+  const bibOpt = joinBr(bibOptList.map((b,i)=>`${bibReqList.length+i+1}. ${stripLeadingNumber(b)}`)); // 編號接續必讀繼續往下算，不重新從1開始
+  // digital_output.docx用的是單一{{BIBLIOGRAPHY}}佔位符（不像general_output.docx分開兩個佔位符），
+  // 沿用digital_report_output.docx同一套做法：必讀/參考標題+內容都組進同一段文字裡
+  const bibLines = [];
+  if (bibReqList.length) { bibLines.push('必讀'); bibReqList.forEach((b,i)=>bibLines.push(`${i+1}. ${stripLeadingNumber(b)}`)); }
+  if (bibOptList.length) { bibLines.push('參考'); bibOptList.forEach((b,i)=>bibLines.push(`${bibReqList.length+i+1}. ${stripLeadingNumber(b)}`)); }
+
+  // v10.84 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」：TA需求優先序＝d.ta_needed(明確指定) > 自動偵測(offering_staff有無TA)
+  const taNeededGeneral = (d.ta_needed===true || d.ta_needed===false) ? d.ta_needed : hasTA;
+  const taCondText = (d.ta_requirement_note||'').trim();
+  const assessmentItems = assessment.map(a=>`${a.name||''}（${a.pct!=null?a.pct:0}%）${a.desc?'　'+a.desc:''}`);
+  // NOTES：d.notes跟ta_requirement_note都可能是使用者自己打的多行內容(textarea輸入)，
+  // 各自先用\n拆開再攤平成一個陣列，才能正確套用joinBr產生真正的<w:br/>換行(不能直接join('\n')後escapeXml，
+  // 那樣換行符號只是原始字元留在XML文字節點裡，Word不會當成真正的換行，全部會擠成一段)
+  // 一般課程的教學助理條件改顯示在「是否申請教學助理(TA)」那一行(v10.84)，不再重複放進備註；數位課程維持原樣
+  const notesLines = [d.notes, (isDigital && d.ta_requirement_note) ? `教學助理條件：${d.ta_requirement_note}` : '']
+    .filter(Boolean).flatMap(s => s.split('\n')).filter(Boolean);
+
+  // raw：值本身已經escape好、可能含真正的<w:br/>標記，最後置換時不能再escape一次
+  let rawReplacements = {
+    '{{COURSE_NAME}}': escapeXml(o.name_zh||''), '{{COURSE_CODE}}': escapeXml(o.code||''), '{{COURSE_NAME_EN}}': escapeXml(o.name_en||''),
+    '{{REQ_TYPE}}': escapeXml(SYLLABUS_REQ_LABEL[o.req_type]||o.req_type||''),
+    '{{CREDITS}}': escapeXml(o.credits!=null?String(o.credits):''),
+    '{{DIGITAL_CHECKBOX}}': escapeXml(buildCheckbox(isDigital,'是')+'　'+buildCheckbox(!isDigital,'否')),
+    '{{AUDIT_CHECKBOX}}': escapeXml(o.is_audit ? '■提供　□不提供' : '□提供　■不提供'),
+    '{{COHORT_NOTE}}': joinBr(splitLines(d.cohort_note)), '{{PREREQUISITE_NOTE}}': joinBr(splitLines(d.prerequisite_note)),
+    '{{INTERCOLLEGIATE_CHECKBOX}}': escapeXml((d.intercollegiate_open===true?'■':'□')+'提供　'+(d.intercollegiate_open===false?'■':'□')+'不提供'),
+    '{{INTERACTION_NOTE}}': joinBr(splitLines(interactionNote)),
+    '{{SEMESTER_LABEL}}': escapeXml(o.semester_label || ((o.academic_year!=null&&o.semester_num!=null)?(o.academic_year+'-'+o.semester_num):'')),
+    '{{TA_YES_CHECKBOX}}': escapeXml(buildCheckbox(taNeededGeneral,'需要')),
+    '{{TA_NO_CHECKBOX}}': escapeXml(buildCheckbox(!taNeededGeneral,'不需要')),
+    '{{TA_CONDITION}}': escapeXml(taNeededGeneral && taCondText ? taCondText : '_________________________________'),
+    '{{OVERVIEW}}': joinBr(splitLines(d.overview_zh)), '{{OBJECTIVES}}': objectives, '{{METHODS}}': methods,
+    '{{BIB_REQUIRED}}': bibReq, '{{BIB_OPTIONAL}}': bibOpt,
+    '{{NOTES}}': joinBr(notesLines),
+    // 這幾項不分課程類型都共用同一份資料(digital_info裡的欄位，儘管命名沿用舊有的di變數，實際上任何課程都會存取)
+    '{{INTERACTION_METHODS}}': joinBr(interactionLines),
+    '{{ASSIGNMENT_METHODS}}': joinBr(assignmentOpts),
+    '{{ASSESSMENT}}': joinBr(assessmentItems),
+    '{{MATERIAL_OUTLINE}}': joinBr((di.material_outline||'').split('\n').filter(Boolean)),
+    '{{CLASS_NOTES}}': joinBr((di.class_notes||'').split('\n').filter(Boolean)),
+  };
+
+  if (isDigital) {
+    const autoMode = Object.entries(weekModeCount).sort((a,b)=>b[1]-a[1])[0][0];
+    // 教學時數拆分改成自動計算：週數=該模式統計出來的週數，總時數=週數×每週學分時數，不再讓admin手動輸入
+    const hb = {
+      inperson_weeks: weekModeCount.inperson, inperson_hours: weekModeCount.inperson * hoursPerWeek,
+      async_weeks: weekModeCount.async, async_hours: weekModeCount.async * hoursPerWeek,
+      sync_weeks: weekModeCount.sync, sync_hours: weekModeCount.sync * hoursPerWeek
+    };
+    const weeksSummaryItems = (d.weeks||[]).filter(w=>w.title||w.content)
+      .map(w=>`第${w.week}週｜主題：${w.title||''}｜說明：${w.content||''}`);
+
+    // 教學助理需求判斷優先順序：共同欄位(d.ta_needed，admin/老師明確指定) > 數位申請書裡的舊覆寫欄位 > 自動偵測(offering_staff有沒有指派TA)
+    const override = di.ta_needed_override;
+    const finalTA = (d.ta_needed===true || d.ta_needed===false) ? d.ta_needed
+                   : (override==='yes' ? true : override==='no' ? false : hasTA);
+
+    Object.assign(rawReplacements, {
+      '{{ACADEMIC_YEAR}}': escapeXml(o.academic_year!=null?String(o.academic_year):''),
+      '{{SEMESTER_CHECKBOX}}': escapeXml(buildCheckbox(o.semester_num===1,'上學期')+'  '+buildCheckbox(o.semester_num===2,'下學期')+'  □其他：'),
+      '{{FIRST_APPLICATION_CHECKBOX}}': escapeXml(buildCheckbox(!!di.is_first_application,'是')+'  '+buildCheckbox(!di.is_first_application,'否')),
+      '{{REQ_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(o.req_type==='req','必修')+'  '+buildCheckbox(o.req_type==='sel'||o.req_type==='go','選修')+'  □其他：'),
+      '{{TEACHER_NAME}}': escapeXml(teacherNames),
+      '{{TEACHER_TYPE_CHECKBOX}}': escapeXml(buildCheckbox(teacherType==='full_time','專任')+'  '+buildCheckbox(teacherType&&teacherType!=='full_time','兼任')+'  □其他：'),
+      '{{TEACHING_MODE_CHECKBOX}}': joinBr([
+        buildCheckbox(autoMode==='async'||weekModeCount.inperson+weekModeCount.async+weekModeCount.sync===0,'非同步遠距教學'),
+        buildCheckbox(autoMode==='sync','同步遠距教學')
+      ]),
+      '{{PROGRAM_LEVEL_CHECKBOX}}': escapeXml(buildCheckbox((di.program_level||[]).includes('masters'),'碩士班')+'  '+buildCheckbox((di.program_level||[]).includes('masters_inservice'),'碩士在職專班')),
+      '{{MAX_STUDENTS}}': escapeXml(o.max_students!=null?String(o.max_students):''),
+      '{{FULL_ENGLISH_CHECKBOX}}': escapeXml(buildCheckbox(!!di.full_english,'是')+'  '+buildCheckbox(!di.full_english,'否')),
+      '{{ASYNC_PLATFORM_URL}}': escapeXml(di.async_platform_url||''),
+      '{{SYNC_PLATFORM_CHECKBOX}}': joinBr([
+        buildCheckbox(di.sync_platform==='teams','Microsoft Teams'),
+        buildCheckbox(di.sync_platform==='meet','Google Meet'),
+        buildCheckbox(di.sync_platform==='other','其他：'+(di.sync_platform_other||'')),
+        buildCheckbox(!di.sync_platform,'本學期無同步遠距教學規劃')
+      ]),
+      '{{PLAN_FILE_URL}}': escapeXml(di.plan_file_url||''),
+      '{{TA_NEEDED_CHECKBOX}}': escapeXml(buildCheckbox(finalTA,'是')+'  '+buildCheckbox(!finalTA,'否')),
+      '{{OVERVIEW}}': joinBr(splitLines(d.overview_zh)),
+      '{{COHORT_AND_PREREQ}}': joinBr([d.cohort_note,d.prerequisite_note].filter(Boolean).flatMap(splitLines)),
+      '{{WEEKS_SUMMARY}}': joinBr(weeksSummaryItems),
+      '{{HOURS_INPERSON_CHECKBOX}}': escapeXml(buildCheckbox((hb.inperson_weeks||0)>0,'')),
+      '{{HOURS_INPERSON_WEEKS}}': escapeXml(hb.inperson_weeks?String(hb.inperson_weeks):''),
+      '{{HOURS_INPERSON_HOURS}}': escapeXml(hb.inperson_hours?String(hb.inperson_hours):''),
+      '{{HOURS_ASYNC_CHECKBOX}}': escapeXml(buildCheckbox((hb.async_weeks||0)>0,'')),
+      '{{HOURS_ASYNC_WEEKS}}': escapeXml(hb.async_weeks?String(hb.async_weeks):''),
+      '{{HOURS_ASYNC_HOURS}}': escapeXml(hb.async_hours?String(hb.async_hours):''),
+      '{{HOURS_SYNC_CHECKBOX}}': escapeXml(buildCheckbox((hb.sync_weeks||0)>0,'')),
+      '{{HOURS_SYNC_WEEKS}}': escapeXml(hb.sync_weeks?String(hb.sync_weeks):''),
+      '{{HOURS_SYNC_HOURS}}': escapeXml(hb.sync_hours?String(hb.sync_hours):''),
+      '{{HOURS_OTHER}}': '',
+      '{{BIBLIOGRAPHY}}': joinBr(bibLines),
+      // v1.3：多行內容改用標準 Word 換行（原本 join('\n') 後換行會消失）
+      '{{NOTES_SUPPLEMENT}}': joinBr([di.notes_supplement, d.ta_requirement_note ? `教學助理條件：${d.ta_requirement_note}` : ''].filter(Boolean).flatMap(splitLines))
+    });
+  }
+
+  for (const [key, val] of Object.entries(rawReplacements)) {
+    xml = xml.split(key).join(val);
+  }
+  zip.file('word/document.xml', xml);
+
+  const blob = await zip.generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  const fileName = `${o.semester_label}_${o.code}${o.name_zh}課程大綱.docx`;
+  return { blob, fileName };
 }
