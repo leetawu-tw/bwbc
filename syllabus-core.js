@@ -2,13 +2,14 @@
  * syllabus-core.js — admin.html / teacher.html 共用的課程大綱程式
  * v1.0  2026-12-29  第一階段 1a：Word 工具函式
  * v1.1  2026-12-29  第一階段 1b：標準範本匯入解析 parseStandardSyllabusDocx（需要 mammoth）
+ * v1.2  2026-12-29  第一階段 1c：新舊比對欄位、預覽、合併（mergeSyllabusDiff、mergeDigitalInfo）
  *
  * 規則：這裡的函式兩個頁面共用，只改這一份。頁面裡不要再複製一份，
  *       也不要寫同名函式（後面定義的會蓋掉這裡的版本）。
  * 載入：<script src="syllabus-core.js?v=1.0"></script>，放在 JSZip、mammoth 之後、頁面主程式之前。
  * ════════════════════════════════════════════════════════════════════ */
 
-const SYLLABUS_CORE_VERSION = '1.1';
+const SYLLABUS_CORE_VERSION = '1.2';
 
 /* ── 文字 ───────────────────────────────────────────────────────────── */
 
@@ -351,4 +352,90 @@ async function parseStandardSyllabusDocx(arrayBuffer, isDigital) {
   }
   data.digital_info.interaction_note = interactionNote;
   return data;
+}
+
+/* ── 新舊比對與合併（v1.2） ─────────────────────────────────────────────
+ * 匯入大綱時，若這門課已有大綱，會跳出新舊比對視窗讓使用者逐欄選「舊資料／新匯入」。
+ * 這裡只放資料處理：欄位清單、每欄的預覽文字、依選擇合併；比對視窗的畫面各頁面自己做。
+ */
+const SYDIFF_FIELDS = [
+  ['cohort_note','課程對象'], ['prerequisite_note','先備能力/知識/技能'],
+  ['intercollegiate_open','校際選課'],
+  ['ta_needed','是否申請教學助理(TA)'], ['ta_requirement_note','教學助理條件說明'],
+  ['overview_zh','課程概述'],
+  ['objectives','教學目標'], ['methods','教學方法'], ['interaction_note','師生互動方式'], ['assessment','評量方式'], ['weeks','教學進度'],
+  ['bib_required','參考書目（必讀）'], ['bib_optional','參考書目（參考）'], ['notes','修課注意事項或其他補充']
+];
+
+// 比對的欄位清單；數位課程多一欄「數位課程申請書資訊」
+function syllabusDiffFields(isDigital) {
+  return isDigital ? SYDIFF_FIELDS.concat([['digital_info','數位課程申請書資訊']]) : SYDIFF_FIELDS;
+}
+
+// 比對視窗裡每一欄顯示的預覽文字
+function syllabusDiffPreview(key, d) {
+  d = d || {};
+  switch(key) {
+    case 'cohort_note': case 'prerequisite_note': case 'overview_zh': case 'notes': case 'ta_requirement_note':
+      return d[key] || '（空白）';
+    case 'ta_needed':
+      return d.ta_needed===true ? '需要' : d.ta_needed===false ? '不需要' : '（未指定）';
+    case 'intercollegiate_open':
+      return d.intercollegiate_open===true ? '提供' : d.intercollegiate_open===false ? '不提供' : '（未選）';
+    case 'interaction_note':
+      return (d.digital_info||{}).interaction_note || '（空白）';
+    case 'objectives': case 'methods':
+      return (d[key]||[]).map((o,i)=>`${i+1}. ${o.text||o}`).join('\n') || '（空白）';
+    case 'assessment':
+      return (d.assessment||[]).map(a=>`${a.name||''}（${a.pct!=null?a.pct:0}%）${a.desc?'　'+a.desc:''}`).join('\n') || '（空白）';
+    case 'weeks': {
+      const filled = (d.weeks||[]).filter(w=>w.title||w.content);
+      return filled.length ? filled.map(w=>`第${w.week}週：${w.title||''}${w.content?'　'+w.content:''}${w.teacher?'　（授課老師：'+w.teacher+'）':''}`).join('\n') : '（空白）';
+    }
+    case 'bib_required': return (d.bibliography?.required||[]).join('\n') || '（空白）';
+    case 'bib_optional': return (d.bibliography?.optional||[]).join('\n') || '（空白）';
+    case 'digital_info': return JSON.stringify(d.digital_info||{}, null, 1);
+    default: return '';
+  }
+}
+
+// digital_info 合併：先保留原有資料，再蓋上新的內容。
+//  - 巢狀的師生互動、作業繳交、教學時數拆分逐項合併（新的沒有的子欄位保留舊值）
+//  - 只有某一端才有的欄位（管理端的教材大綱、上課注意事項、LMS、「報告」勾選…）不會被清掉
+//  - interactionNote 有給（包含空字串）就覆寫「師生互動方式」；給 null/undefined 則保留原值
+function mergeDigitalInfo(prevDi, incomingDi, interactionNote) {
+  const prev = prevDi || {};
+  const out = Object.assign({}, prev);
+  if (incomingDi) {
+    Object.assign(out, incomingDi, {
+      interaction_methods: Object.assign({}, prev.interaction_methods, incomingDi.interaction_methods),
+      assignment_methods:  Object.assign({}, prev.assignment_methods,  incomingDi.assignment_methods),
+      hours_breakdown:     Object.assign({}, prev.hours_breakdown,     incomingDi.hours_breakdown)
+    });
+  }
+  if (interactionNote !== undefined && interactionNote !== null) out.interaction_note = interactionNote;
+  return out;
+}
+
+// 依使用者在比對視窗的選擇合併新舊兩份大綱
+//  choices：{欄位key: 'old'|'new'}，沒選的欄位預設用新匯入
+//  digital_info 預設保留舊資料；「師生互動方式」最後才處理，避免被 digital_info 蓋掉
+function mergeSyllabusDiff(oldData, newData, choices, isDigital) {
+  const oldD = oldData || {}, newD = newData || {}, ch = choices || {};
+  const merged = Object.assign({}, newD);
+  merged.bibliography = Object.assign({required:[],optional:[]}, newD.bibliography);
+  const oldDi = oldD.digital_info || {}, newDi = newD.digital_info || {};
+  merged.digital_info = Object.assign({}, oldDi);
+  syllabusDiffFields(isDigital).forEach(([key])=>{
+    const side = ch[key] || 'new';
+    const src = side==='old' ? oldD : newD;
+    if (key==='bib_required') merged.bibliography.required = (src.bibliography?.required)||[];
+    else if (key==='bib_optional') merged.bibliography.optional = (src.bibliography?.optional)||[];
+    else if (key==='interaction_note') { /* 迴圈結束後再處理 */ }
+    else if (key==='digital_info') merged.digital_info = side==='old' ? Object.assign({}, oldDi) : mergeDigitalInfo(oldDi, newDi, null);
+    else merged[key] = src[key];
+  });
+  const inSide = ch.interaction_note || 'new';
+  merged.digital_info.interaction_note = ((inSide==='old' ? oldDi : newDi).interaction_note) || '';
+  return merged;
 }
