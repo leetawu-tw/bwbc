@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admission v0.21 2026-12-22 錄取名單新增「⬆ 匯出成績通知名冊」（Excel，合併寄信用：考生編號／姓名／書審成績／面試成績／總成績／Recipient／Email Sent／錄取結果／順序，只列進入面試的考生）；v0.18 2026-12-18 書審成績參考 ⬆ 匯出 Excel 改為一張表：依面試組號排序、不分段，欄位同書審總表（第一欄加面試組號、不含各委員分數）；v0.16 2026-12-18 面試階段新增「書審成績參考」：依組別排序（組別／組號／書審成績／名次／研究類型／書審備註），組別篩選、搜尋、可排序；v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取）、「備註：取到備 N」、學年度合計（報到率只計已登記報到的梯次），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
+<!-- BWBC Admission v0.26 2026-12-31 第三階段新增「榜單公告」（正取、備取榜單，列印／PDF、Word；戳章由使用者上傳）；v0.25 2026-12-31 未錄取通知的「最低錄取標準」改為優先帶入備取最低分數；v0.24 2026-12-31 測試收件人可以填多位；v0.23 2026-12-31 第三階段新增「通知寄送」（測試信、確認、預約、演練；由 enroll@ 的 Apps Script 寄出，程式在 gas/admission_mail.gs）；v0.22 2026-12-31 第三階段新增「信件範本」（成績、錄取、備取、未錄取通知與簽名檔；甄試、考試各一套，可從 Word 貼上，需先執行 schema/adm_batch11_mail_templates.sql）；v0.21 2026-12-22 錄取名單新增「⬆ 匯出成績通知名冊」（Excel，合併寄信用：考生編號／姓名／書審成績／面試成績／總成績／Recipient／Email Sent／錄取結果／順序，只列進入面試的考生）；v0.18 2026-12-18 書審成績參考 ⬆ 匯出 Excel 改為一張表：依面試組號排序、不分段，欄位同書審總表（第一欄加面試組號、不含各委員分數）；v0.16 2026-12-18 面試階段新增「書審成績參考」：依組別排序（組別／組號／書審成績／名次／研究類型／書審備註），組別篩選、搜尋、可排序；v0.15 2026-12-04 招生漏斗：報到標示「含備取 N」、新增「正取報到率」（正取報到÷正取）與「最終報到率」（報到含備取遞補÷正取）、「備註：取到備 N」、學年度合計（報到率只計已登記報到的梯次），考生名單與 Excel 考生明細加「報到」欄；v0.14：考生資料匯入：勾選後不再跳回第一位；檔案沒有的欄位不比對、不清空（保留原資料）；可直接匯回本系統匯出的 Excel（欄名對照＋無狀態欄時全列可匯入）；匯出補郵遞區號、報考身份別、畢業年度月份；招生統計總表「報考者學歷」改依學歷由低到高排列；v0.12 2026-12-04 招生統計新增「地區」（國發會北中南東＋其他）與「交叉分析」（拖曳分類到列／欄／篩選即時產生報表，人數／百分比／平均年齡，常用報表存在瀏覽器，Excel 與列印）；學歷：國中國小歸其他；v0.11：2026-12-04 新增「統計分析 → 招生統計」：跨梯次總表／性別／年齡／學歷／身份別／招生漏斗，數字可點開考生名單，⬆ Excel（每期人數＋百分比公式、考生明細）、🖨 列印；v0.10：試務文件（工作人員、名牌與桌牌）；v0.9：2026-11-21 正取最低分數與處理規則（兩者都要符合／名額優先／分數優先，每梯次自選）；評分頁彙總標籤可點開明細（給分差距、分數未齊、未達門檻，可列印供委員討論）；錄取名單：總成績＝書審 a%＋面試 b%、同分比序、正取／備取（名額、備取上限、最低分）、同分無法區分提示、鎖定錄取名單；面試總表（Excel／列印，可勾選加欄）；面試評分不顯示研究類型；v0.8：面試當天臨時改場（組號不變、記實際場次與原因）、評分表每組空白列；匯出改用 ⬆、匯入改用 ⬇；面試評分：沿用成績表格（只列面試考生、依組號排序、缺考、委員迴避）、面試評分表（每組一頁，Excel／列印，填回可匯入）；v0.7：面試時間簡化為只排主考場（開始～結束，可直接改）、距離分近中遠（縣市逐一選、排組提醒可勾選）；面試分組：面試設定（日期、試場、時間規則）、考生時間要求／特殊需求／委員迴避、建議分組、拖曳調整與即時提醒、組號、分組鎖定；v0.6：2026-11-19 Excel 換行列高由系統計算（Excel 開檔不一定自動調整）；書審總表簽名欄改為各書審委員簽名；評分畫面：評語自動換行長高、分數欄縮窄、計算值固定小數位；評分表與委員範本合併為一份（加權總分自動計算）、Excel 列高交給 Excel 自動調整；書審彙整：書審成績與排名、門檻判定、研究類型定案、鎖定／解鎖、書審總表（Excel／列印）、報名系統回填檢核清單；v0.5：書審備註移到最後一欄（評分表 Excel／列印／評分畫面，Excel 版面依承辦人修訂版）；書審評分：成績表格（依委員／依考生、逐格自動儲存、Excel 貼上）、匯入委員 Excel（欄位對應、新舊逐格比對）；v0.4：2026-11-19 套用開發規範：權限 key、Magic Link 導回、刪改驗證筆數、梯次依日期預設、拖曳限把手、匯入逐欄選擇；v0.3：2026-11-19 評分用表與委員 Excel 範本 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -574,6 +574,12 @@ th.adm-rs{position:relative}
           <div class="nav-item" data-page="admission" onclick="showPage('admission',this)"><span class="nav-icon">🏅</span>錄取名單</div>
         </div>
         <div class="nav-section">
+          <div class="nav-label">第三階段 放榜通知</div>
+          <div class="nav-item" data-page="notices" onclick="showPage('notices',this)"><span class="nav-icon">📨</span>通知寄送</div>
+          <div class="nav-item" data-page="mail-tpl" onclick="showPage('mail-tpl',this)"><span class="nav-icon">✉️</span>信件範本</div>
+          <div class="nav-item" data-page="admit-list" onclick="showPage('admit-list',this)"><span class="nav-icon">📜</span>榜單公告</div>
+        </div>
+        <div class="nav-section">
           <div class="nav-label">試務文件</div>
           <div class="nav-item" data-page="staff" onclick="showPage('staff',this)"><span class="nav-icon">👥</span>工作人員</div>
           <div class="nav-item" data-page="badges" onclick="showPage('badges',this)"><span class="nav-icon">🪪</span>名牌與桌牌</div>
@@ -584,7 +590,7 @@ th.adm-rs{position:relative}
           <div class="nav-item" data-page="stats" onclick="showPage('stats',this)"><span class="nav-icon">📈</span>招生統計</div>
         </div>
       </div>
-      <div class="sidebar-footer">admission v0.18</div>
+      <div class="sidebar-footer">admission v0.26</div>
     </nav>
     <main class="content" id="content"></main>
   </div>
@@ -974,6 +980,9 @@ function renderPage() {
   if (CUR_PAGE === 'interview-scores') { renderScoresPage('interview'); return; }
   if (CUR_PAGE === 'iv-review-ref') { renderIvRefPage(); return; }
   if (CUR_PAGE === 'admission') { renderAdmissionPage(); return; }
+  if (CUR_PAGE === 'notices') { renderNoticePage(); return; }
+  if (CUR_PAGE === 'admit-list') { renderListPage(); return; }
+  if (CUR_PAGE === 'mail-tpl') { renderMailTplPage(); return; }
   if (CUR_PAGE === 'staff') { renderStaffPage(); return; }
   if (CUR_PAGE === 'badges') { renderBadgesPage(); return; }
   if (CUR_PAGE === 'checkin') { renderCheckinPage(); return; }
@@ -6629,6 +6638,873 @@ async function exportCheckin() {
     a.download = `${CUR.code}_${ckName()}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
     writeAuditLog('招生', '匯出' + ckName(), 'adm_rounds', CUR.id, CUR.code, `${P.length} 個工作表`);
   } catch (e) { console.error(e); showToast('匯出失敗：' + (e.message || e), 'error'); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   第三階段：信件範本（adm_mail_templates）
+   每儲存一次新增一筆；round_id 空白＝預設（最新一筆就是目前預設），有值＝只用在該梯次
+   ════════════════════════════════════════════════════════════════ */
+const ML_KINDS = [['score', '成績通知'], ['admitted', '錄取通知'], ['waitlisted', '備取通知'], ['rejected', '未錄取通知'], ['signature', '共用簽名檔']];
+const ML_KZH = Object.fromEntries(ML_KINDS);
+// 欄位：名稱 → [說明, 取值函式, 只能用在哪些信（省略＝都可以）]
+const ML_FIELDS = {
+  '考生編號': ['考生編號', x => x.a.exam_no],
+  '姓名': ['考生姓名', x => x.a.name],
+  '書審成績': ['書審成績', x => mlScore(x.rv?.total), ['score']],
+  '面試成績': ['面試成績（缺考者顯示「缺考」）', x => x.absent ? '缺考' : mlScore(x.iv?.total), ['score']],
+  '總成績': ['總成績（缺考者顯示「缺考」）', x => x.absent ? '缺考' : mlScore(x.total), ['score']],
+  '總成績計算方式': ['依梯次設定的比重自動產生', () => mlWeightText(), ['score']],
+  '排名': ['正取名次', x => x.result === 'admitted' ? x.order : '', ['admitted']],
+  '順位': ['備取順位', x => x.result === 'waitlisted' ? x.order : '', ['waitlisted']],
+  '學年度': ['例：116', () => CUR.academic_year],
+  '入學管道': ['甄試入學／考試入學', () => CUR.track],
+  '屆別': ['碩士班第幾屆', () => mlSet().cohort || mlCohort()],
+  '最低錄取標準': ['備取最低分數；沒設時用正取最低分數', () => mlSet().min_score || mlMinDefault()],
+  '放榜日期': ['梯次設定的「放榜」', () => mlDate(normalizeKeyDates(CUR.key_dates).announce)],
+  '報到日期': ['梯次設定的「報到開始～截止」', () => { const k = normalizeKeyDates(CUR.key_dates); return mlDateRange(k.enroll_from, k.enroll_to); }],
+  '報到截止日': ['梯次設定的「報到截止」', () => { const k = normalizeKeyDates(CUR.key_dates); return mlDate(k.enroll_to || k.enroll_from); }],
+  '榜單網址': ['學校官網公告的榜單網址', () => mlSet().list_url || ''],
+};
+const ML_COLORS = [['#EE0000', '紅'], ['#C00000', '深紅'], ['#3A7C22', '綠'], ['#1B3A6B', '深藍'], ['#B05010', '橘']];
+const ML_CSS = `
+.ml-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;align-items:start}
+.ml-bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;border:1.5px solid var(--cr2);border-bottom:none;border-radius:6px 6px 0 0;background:var(--cr3)}
+.ml-bar button{min-width:30px;height:28px;padding:0 7px;border:1px solid var(--cr2);border-radius:4px;background:#fff;font-size:13px;color:var(--ink)}
+.ml-bar button:hover{border-color:var(--navy2)}
+.ml-bar i.sep{width:1px;height:20px;background:var(--cr2);margin:0 3px}
+.ml-ed{border:1.5px solid var(--cr2);border-radius:0 0 6px 6px;background:#fff;min-height:320px;max-height:62vh;overflow-y:auto;padding:14px 16px}
+.ml-ed:focus{outline:none;border-color:var(--navy2)}
+.ml-ed,.ml-pv{font-size:14px;line-height:1.8;color:#1A1510;overflow-wrap:anywhere}
+.ml-ed p,.ml-pv p{margin:0 0 10px}.ml-ed ul,.ml-ed ol,.ml-pv ul,.ml-pv ol{margin:0 0 10px;padding-left:26px}
+.ml-ed a,.ml-pv a{color:#1155CC;text-decoration:underline}
+.ml-f{background:#FBF1DC;color:#6B4708;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.ml-f.bad{background:#FEE;color:#C04030;outline:1px dashed #C04030}
+.ml-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.ml-chips button{border:1px solid #D9BE85;background:#FBF1DC;color:#6B4708;border-radius:5px;padding:3px 9px;font-size:12px}
+.ml-chips button:hover{border-color:#6B4708}
+.ml-pv{border:1px solid var(--cr2);border-radius:6px;background:#fff;padding:16px 18px}
+.ml-pv .sig{border-top:1px solid #D0D0D0;margin-top:16px;padding-top:12px}
+.ml-subj{font-weight:600;border-bottom:1px solid #D0D0D0;padding-bottom:8px;margin-bottom:12px}
+.ml-miss{background:#FEE;color:#C04030;border-radius:4px;padding:0 5px}`;
+let ML = null;   // { rows, term, kind, base, people, pick, savedRange }
+
+/* ── 欄位取值 ── */
+// 低於備取最低分數就是未錄取，所以優先用它；沒設才用正取最低分數
+function mlMinDefault() { const has = v => v != null && v !== ''; return has(CUR.waitlist_min_score) ? CUR.waitlist_min_score : has(CUR.admit_min_score) ? CUR.admit_min_score : ''; }
+function mlSet() { return CUR.notice_settings || {}; }
+function mlScore(v) { return v == null ? '' : Number(v).toFixed(CUR.decimals ?? 2); }
+function mlWeightText() {
+  const r = Number(CUR.weight_review || 0), i = Number(CUR.weight_interview || 0);
+  if (!r) return '依面試成績計算'; if (!i) return '依書審成績計算';
+  return `依據書審成績(${r}%)及面試成績(${i}%)加總計算`;
+}
+// 113 學年度入學為第一屆
+function mlCohort() {
+  const n = Number(CUR.academic_year) - 112, z = '零一二三四五六七八九';
+  if (!(n >= 1 && n <= 99)) return '';
+  return n < 10 ? z[n] : (n >= 20 ? z[Math.floor(n / 10)] : '') + '十' + (n % 10 ? z[n % 10] : '');
+}
+function mlDate(s, noYear) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return '';
+  const w = '日一二三四五六'[new Date(+m[1], +m[2] - 1, +m[3]).getDay()];
+  return `${noYear ? '' : (+m[1] - 1911) + '年'}${+m[2]}月${+m[3]}日(${w})`;
+}
+function mlDateRange(a, b) {
+  if (!a || !b || a === b) return mlDate(a || b);
+  const days = Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  return mlDate(a) + (days === 1 ? '、' : '至') + mlDate(b, a.slice(0, 4) === b.slice(0, 4));
+}
+function mlSample(kind) {
+  return { a: { exam_no: 'RLG00001', name: '範例考生' }, rv: { total: 85 }, iv: { total: 88 },
+           total: round2(85 * Number(CUR.weight_review || 0) / 100 + 88 * Number(CUR.weight_interview || 0) / 100),
+           result: kind === 'score' || kind === 'signature' ? 'admitted' : kind, order: 1 };
+}
+
+/* ── 整理貼上的內容：只留粗體、斜體、底線、刪除線、文字顏色、底色、連結、段落、清單、對齊，其餘（Word 隱藏格式、字型字級、圖片）全部去掉 ── */
+const _mlCtx = document.createElement('canvas').getContext('2d');
+function mlHex(c) {
+  if (!c || /^(windowtext|window|auto|inherit|initial|unset|currentcolor|transparent|canvastext|var\()/i.test(c.trim())) return '';
+  _mlCtx.fillStyle = '#010203'; _mlCtx.fillStyle = c;
+  const v = _mlCtx.fillStyle;
+  return /^#[0-9a-f]{6}$/i.test(v) && v !== '#010203' ? v.toUpperCase() : '';
+}
+const ML_DROP_FG = new Set(['#000000', '#1A1510', '#FFFFFF', '#6B4708', '#C04030', '#1155CC']);   // 預設文字色、欄位標籤與連結的顯示色，不算格式
+const ML_DROP_BG = new Set(['#FFFFFF', '#FBF1DC', '#FFEEEE', '#F0F0F0', '#F5F5F5']);
+const ML_BLOCK = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LI', 'TR', 'TABLE', 'TBODY', 'BLOCKQUOTE', 'UL', 'OL', 'PRE', 'SECTION', 'ARTICLE', 'CENTER']);
+function mlParse(html) {
+  const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  const blocks = []; let cur = null, images = 0;
+  const open = (list, align) => { cur = { list: list || '', align: align || '', runs: [] }; };
+  const flush = keepEmpty => {
+    if (!cur) return;
+    while (cur.runs.length && cur.runs[cur.runs.length - 1].br) cur.runs.pop();
+    if (cur.runs.some(r => r.br || r.t.replace(/[\s\u00a0]/g, '')) || keepEmpty) {
+      if (!cur.runs.some(r => r.br || r.t.replace(/[\s\u00a0]/g, ''))) cur.runs = [];
+      blocks.push(cur);
+    }
+    cur = null;
+  };
+  const add = (t, f) => { if (!cur) { if (!t.replace(/ /g, '')) return; open(f.list, f.align); } cur.runs.push({ t, ...f.fmt }); };
+  const walk = (node, f) => {
+    if (node.nodeType === 3) {
+      // Word 的 HTML 會在中文句子中間換行，直接去掉；其他換行視為空白
+      const t = node.nodeValue.replace(/\u200b/g, '').replace(/([\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF])[ \t]*[\r\n]+[ \t]*(?=[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF])/g, '$1').replace(/[ \t\r\n]+/g, ' ');
+      if (t) add(t, f);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName, st = node.style || {}, raw = (node.getAttribute('style') || '').toLowerCase();
+    if (node.dataset && node.dataset.f != null) { add('{{' + node.dataset.f + '}}', { ...f, fmt: mlFmt(node, f.fmt) }); return; }
+    if (/^(SCRIPT|STYLE|META|LINK|TITLE|HEAD|XML|IFRAME|OBJECT|TEMPLATE|NOSCRIPT)$/.test(tag) || tag === 'O:P' || st.display === 'none' || /mso-hide:\s*all/.test(raw)) return;
+    if (/^(IMG|PICTURE|SVG|V:IMAGEDATA|VIDEO)$/i.test(tag)) { images++; return; }
+    if (tag === 'BR') { if (!cur) open(f.list, f.align); cur.runs.push({ br: true, t: '' }); return; }
+    if (/mso-list:\s*ignore/.test(raw)) {   // Word 自動編號：數字編號留成文字，項目符號統一成「•」
+      const n = node.textContent.replace(/[\s\u00a0]+/g, '');
+      if (n) add((/[0-9a-zA-Z一-龥][.)、）．]|^[(（]/.test(n) ? n : '•') + ' ', f);
+      return;
+    }
+    const g = { ...f, fmt: mlFmt(node, f.fmt) };
+    if (ML_BLOCK.has(tag)) {
+      flush();
+      if (tag === 'UL' || tag === 'OL') { g.list = tag.toLowerCase(); [...node.childNodes].forEach(n => walk(n, g)); flush(); return; }
+      const al = (st.textAlign || node.getAttribute('align') || (tag === 'CENTER' ? 'center' : '')).toLowerCase();
+      if (al) g.align = al === 'center' || al === 'right' ? al : '';
+      if (tag === 'LI') g.list = f.list || 'ul'; else if (tag !== 'P' && tag !== 'DIV') { if (!/^(TBODY|TR)$/.test(tag)) g.list = ''; }
+      const before = blocks.length, leaf = /^(P|LI|H\d)$/.test(tag) || (tag === 'DIV' && ![...node.children].some(x => ML_BLOCK.has(x.tagName)));
+      if (leaf) open(g.list, g.align);
+      [...node.childNodes].forEach(n => walk(n, g));
+      flush(leaf && blocks.length === before && tag !== 'LI');
+      return;
+    }
+    [...node.childNodes].forEach(n => walk(n, g));
+    if ((tag === 'TD' || tag === 'TH') && node.nextElementSibling) add('　', f);
+  };
+  walk(doc.body, { list: '', align: '', fmt: {} });
+  flush();
+  blocks.forEach(b => { b.runs = mlJoinFields(b.runs); });
+  while (blocks.length > 1 && !blocks[blocks.length - 1].runs.length) blocks.pop();
+  return { blocks, images };
+}
+function mlFmt(el, base) {
+  const o = { ...base }, st = el.style || {}, tag = el.tagName;
+  if (/^(B|STRONG|H[1-6]|TH)$/.test(tag)) o.b = true;
+  if (/^(I|EM)$/.test(tag)) o.i = true;
+  if (tag === 'U') o.u = true;
+  if (/^(S|STRIKE|DEL)$/.test(tag)) o.s = true;
+  const w = st.fontWeight; if (w) o.b = w === 'bold' || w === 'bolder' || Number(w) >= 600;
+  if (st.fontStyle) o.i = st.fontStyle === 'italic';
+  const td = st.textDecorationLine || st.textDecoration || '';
+  if (tag !== 'A') { if (/underline/.test(td)) o.u = true; if (/line-through/.test(td)) o.s = true; if (/^none/.test(td)) { o.u = false; o.s = false; } }
+  const col = st.color || (tag === 'FONT' ? el.getAttribute('color') : '');
+  if (col && tag !== 'A') { const c = mlHex(col); o.c = c && !ML_DROP_FG.has(c) ? c : (c === '' && !/windowtext|auto|text/i.test(col) ? o.c : ''); }
+  const bg = tag === 'MARK' ? (st.backgroundColor || '#FFFF00') : st.backgroundColor;
+  if (bg) { const c = mlHex(bg); o.bg = c && !ML_DROP_BG.has(c) ? c : ''; }
+  if (tag === 'A') { const h = (el.getAttribute('href') || '').trim(); if (/^(https?:|mailto:)/i.test(h)) { o.a = h; o.u = false; } }
+  return o;
+}
+// Word 常把 {{姓名}} 拆成好幾段格式，這裡併回第一段；全形括號、中間的空白一併處理
+function mlJoinFields(runs) {
+  const out = [];
+  let seg = [];
+  const done = () => {
+    const s = seg.map(r => r.t).join('').replace(/｛/g, '{').replace(/｝/g, '}');
+    const cut = (a, z) => { let q = 0; seg.forEach(r => { const x = Math.max(a, q), y = Math.min(z, q + r.t.length); q += r.t.length; if (y > x) out.push({ ...r, t: s.slice(x, y) }); }); };
+    const at = i => { let q = 0; return seg.find(r => (q += r.t.length) > i); };
+    let p = 0;
+    for (const m of s.matchAll(/\{\{([^{}]*)\}\}/g)) {
+      cut(p, m.index);
+      out.push({ ...at(m.index + 2), t: '{{' + m[1].replace(/[\s\u00a0\u3000]+/g, '') + '}}' });
+      p = m.index + m[0].length;
+    }
+    cut(p, s.length);
+    seg = [];
+  };
+  runs.forEach(r => { if (r.br) { done(); out.push(r); } else seg.push(r); });
+  done();
+  const same = (x, y) => !x.br && !y.br && ['b', 'i', 'u', 's', 'c', 'bg', 'a'].every(k => (x[k] || '') === (y[k] || ''));
+  const mg = [];
+  out.forEach(r => { const l = mg[mg.length - 1]; if (l && same(l, r)) l.t += r.t; else mg.push({ ...r }); });
+  return mg;
+}
+function mlRunsHtml(runs, txt) {
+  return runs.map(r => {
+    if (r.br) return '<br>';
+    let h = txt(r.t, r);
+    const st = [r.c ? 'color:' + r.c : '', r.bg ? 'background-color:' + r.bg : ''].filter(Boolean).join(';');
+    if (st) h = `<span style="${st}">${h}</span>`;
+    if (r.s) h = `<s>${h}</s>`; if (r.u) h = `<u>${h}</u>`; if (r.i) h = `<em>${h}</em>`; if (r.b) h = `<strong>${h}</strong>`;
+    if (r.a) h = `<a href="${esc(r.a)}">${h}</a>`;
+    return h;
+  }).join('');
+}
+function mlHtml(blocks, txt, css) {
+  let o = '', list = ''; const at = (k, al) => { const s = [css ? css[k] : '', al ? 'text-align:' + al : ''].filter(Boolean).join(';'); return s ? ` style="${s}"` : ''; };
+  blocks.forEach(b => {
+    if (b.list !== list) { if (list) o += `</${list}>`; if (b.list) o += `<${b.list}${at('list')}>`; list = b.list; }
+    const h = mlRunsHtml(b.runs, txt) || '<br>';
+    o += b.list ? `<li${at('li', b.align)}>${h}</li>` : `<p${at('p', b.align)}>${h}</p>`;
+  });
+  return o + (list ? `</${list}>` : '');
+}
+function mlText(t) { return esc(t).replace(/^ | $/g, '\u00a0').replace(/ {2}/g, ' \u00a0'); }
+function mlFieldOk(name, kind) { const f = ML_FIELDS[name]; return !!f && (!f[2] || f[2].includes(kind)); }
+function mlChip(name, kind) { return `<span class="ml-f${mlFieldOk(name, kind) ? '' : ' bad'}" data-f="${esc(name)}" contenteditable="false">${esc(name) || '（空白）'}</span>\u200b`; }   // 後面的零寬字元讓游標能停在標籤後面，整理時會去掉
+const mlClean = html => mlHtml(mlParse(html).blocks, mlText);
+const mlToEditor = (html, kind) => mlHtml(mlParse(html).blocks, t => t.split(/(\{\{[^{}]*\}\})/).map(s => { const m = /^\{\{([^{}]*)\}\}$/.exec(s); return m ? mlChip(m[1], kind) : mlText(s); }).join(''));
+
+/* ── 套用考生資料（預覽與之後的寄送共用）；沒有值的欄位記在 miss ── */
+const ML_MAIL_CSS = { p: 'margin:0 0 12px', list: 'margin:0 0 12px;padding-left:26px', li: 'margin:0 0 4px' };
+function mlFill(s, x, miss, wrap) {
+  return s.replace(/\{\{([^{}]*)\}\}/g, (_, n) => { n = n.replace(/\s+/g, ''); const f = ML_FIELDS[n], v = f ? f[1](x) : null;
+    if (v == null || v === '') { miss.add(n); return wrap ? '\u0001' + n + '\u0002' : ''; } return String(v); });
+}
+function mlRender(html, x, miss) {
+  const link = u => `<a href="${u}">${u}</a>`;
+  return mlHtml(mlParse(html).blocks, (t, r) => {
+    let h = mlText(mlFill(t, x, miss, true)).replace(/\u0001(.*?)\u0002/g, '<span class="ml-miss">未填：$1</span>');
+    if (!r.a) h = h.replace(/https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+/g, link);
+    return h;
+  }, ML_MAIL_CSS);
+}
+
+/* ── 讀取 ── */
+async function mlLoadRows() {
+  const { data, error } = await sb.from('adm_mail_templates').select('*').or(`round_id.is.null,round_id.eq.${CUR.id}`).order('created_at', { ascending: false }).limit(1000);
+  if (error) throw error;
+  ML.rows = data || [];
+}
+const mlTermOf = kind => kind === 'signature' ? 0 : ML.term;
+const mlDefaults = (kind, term) => ML.rows.filter(r => !r.round_id && r.kind === kind && r.term === (term ?? mlTermOf(kind)));
+// 簽名檔兩邊共用，但仍可以只在本梯次改用專用版本；切到另一種入學管道時不看本梯次的專用版本
+const mlOwn = kind => ML.term === CUR.term ? ML.rows.find(r => r.round_id === CUR.id && r.kind === kind && r.term === mlTermOf(kind)) : null;
+const mlActive = kind => mlOwn(kind) || mlDefaults(kind)[0] || { subject: '', body_html: '' };
+
+async function renderMailTplPage() {
+  const c = document.getElementById('content');
+  if (!CUR) { c.innerHTML = '<div class="adm-placeholder">請先在「梯次設定」建立梯次。</div>'; return; }
+  c.innerHTML = '<div class="adm-placeholder">讀取中…</div>';
+  if (!document.getElementById('ml-style')) { const s = document.createElement('style'); s.id = 'ml-style'; s.textContent = ML_CSS; document.head.appendChild(s); }
+  const rid = CUR.id, st = ML = { rows: [], term: CUR.term, kind: ML?.kind || 'score', people: [], pick: '' };
+  try { await mlLoadRows(); }
+  catch (e) { c.innerHTML = `<div class="adm-warn">讀取信件範本失敗：${esc(e.message || e)}<br>第一次使用前，請先在 Supabase 執行 schema/adm_batch11_mail_templates.sql。</div>`; return; }
+  if (await loadAdmissionData() && stageApps('interview').length) st.people = buildAdmission().rows;
+  if (CUR_PAGE !== 'mail-tpl' || CUR.id !== rid || ML !== st) return;
+  drawMailTplPage();
+}
+function mlPeople() {
+  const k = ML.kind;
+  return ML.people.filter(x => k === 'score' ? x.result !== 'missing' : k === 'signature' ? true : k === 'rejected' ? x.result === 'rejected' || x.result === 'absent' : x.result === k);
+}
+function drawMailTplPage(keep) {
+  const c = document.getElementById('content'), k = ML.kind, sig = k === 'signature', own = mlOwn(k), cur = keep || mlActive(k);
+  const other = ML.term === 1 ? 2 : 1, ro = !canWrite(), kd = normalizeKeyDates(CUR.key_dates), s = mlSet(), here = ML.term === CUR.term;
+  const ppl = mlPeople(), hist = mlDefaults(k);
+  if (!ppl.some(x => x.a.id === ML.pick)) ML.pick = ppl[0]?.a.id || '';
+  const noDate = [!kd.announce && '放榜', !kd.enroll_from && '報到開始'].filter(Boolean);
+  const tool = (cmd, label, tip, v) => `<button type="button" title="${tip}" aria-label="${tip}" onmousedown="event.preventDefault()" onclick="mlCmd('${cmd}'${v ? `,'${v}'` : ''})">${label}</button>`;
+  c.innerHTML = `
+  <div class="page-hdr">
+    <div class="page-title">信件範本 <span style="font-size:14px;color:var(--ink3)">${esc(CUR.code)} · ${esc(CUR.name)}</span></div>
+    ${[1, 2].map(t => `<button class="btn ${ML.term === t ? 'btn-pri' : 'btn-sec'}" aria-pressed="${ML.term === t}" onclick="mlSwitch(${t},'${k}')">${TRACK_BY_TERM[t]}（-${t}）</button>`).join('')}
+  </div>
+  <div class="ml-tabs">${ML_KINDS.map(([v, z]) => `<button class="btn ${v === k ? 'btn-pri' : 'btn-sec'}" aria-pressed="${v === k}" onclick="mlSwitch(${ML.term},'${v}')">${z}</button>`).join('')}</div>
+  ${here ? '' : `<div class="adm-warn">您正在看「${TRACK_BY_TERM[ML.term]}」的範本，但目前選的梯次是 ${esc(CUR.code)}；右邊預覽用的是 ${esc(CUR.code)} 的資料。</div>`}
+  ${own ? `<div class="adm-warn">${esc(CUR.code)} 正在使用專用版本（${esc(fmtTime(own.created_at))} 儲存），其他梯次仍用預設範本。<button class="btn btn-sm btn-sec adm-write" style="margin-left:8px" onclick="mlDropOwn()">改回預設範本</button></div>` : ''}
+  <div class="ml-grid">
+    <div class="adm-card"><div class="adm-card-hdr"><div class="adm-card-title">編修：${ML_KZH[k]}${sig ? '（甄試、考試共用，接在每封信最後）' : ''}</div><span class="adm-hint" id="adm-dirty" aria-live="polite"></span></div>
+      <div class="adm-card-body">
+        ${sig ? '' : `<div class="frow"><label class="flabel" for="ml-subj">主旨</label><input class="finput" id="ml-subj" ${ro ? 'readonly' : ''} value="${esc(cur.subject)}" onfocus="ML.focus='subj'" oninput="mlDirty()"></div>`}
+        ${ro ? '' : `<div class="flabel">插入欄位（點一下放到游標位置；寄出時換成每位考生的資料）</div>
+        <div class="ml-chips">${Object.entries(ML_FIELDS).filter(([n]) => mlFieldOk(n, k)).map(([n, f]) => `<button type="button" title="${esc(f[0])}" onmousedown="event.preventDefault()" onclick="mlInsertField('${n}')">${n}</button>`).join('')}</div>
+        <div class="ml-bar" role="toolbar" aria-label="文字格式">
+          ${tool('bold', '<b>B</b>', '粗體')}${tool('italic', '<i>I</i>', '斜體')}${tool('underline', '<u>U</u>', '底線')}<i class="sep"></i>
+          ${ML_COLORS.map(([v, z]) => tool('foreColor', `<span style="color:${v};font-weight:700">A</span>`, '文字顏色：' + z, v)).join('')}${tool('foreColor', 'A', '文字顏色：黑（預設）', '#000000')}<i class="sep"></i>
+          ${tool('hiliteColor', '<span style="background:#FFFF00;padding:0 4px">底</span>', '螢光底色', '#FFFF00')}${tool('hiliteColor', '無底', '取消底色', '#FFFFFF')}<i class="sep"></i>
+          ${tool('insertUnorderedList', '• 項目', '項目符號')}${tool('insertOrderedList', '1. 編號', '編號')}${tool('justifyCenter', '置中', '置中')}${tool('justifyLeft', '靠左', '靠左')}<i class="sep"></i>
+          ${tool('link', '連結', '把選取的文字設為超連結')}${tool('removeFormat', '清除格式', '清除選取文字的格式')}${tool('undo', '復原', '復原')}
+        </div>`}
+        <div class="ml-ed" id="ml-ed" role="textbox" aria-multiline="true" aria-label="信件內容" ${ro ? '' : 'contenteditable="true"'} style="${ro ? 'border-radius:6px' : ''}">${mlToEditor(cur.body_html, k)}</div>
+        <div class="adm-hint">可以直接從 Word 複製貼上，粗體、底線、顏色會保留；圖片不會貼進來。按 Shift＋Enter 換行、Enter 分段。</div>
+        <div class="adm-write" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+          <button class="btn-save" onclick="mlSave('default')">儲存，並成為下次預設</button>
+          ${here ? `<button class="btn btn-edit" onclick="mlSave('round')">只用在 ${esc(CUR.code)}</button>` : ''}
+          ${sig ? '' : `<button class="btn btn-edit" onclick="mlSave('copy')">複製到${TRACK_BY_TERM[other]}</button>`}
+          <button class="btn-cancel" onclick="mlSwitch(ML.term,ML.kind)">放棄修改</button>
+        </div>
+      </div></div>
+    <div>
+      <div class="adm-card"><div class="adm-card-hdr"><div class="adm-card-title">考生收到的樣子</div>
+        <select class="fselect" style="width:auto" aria-label="預覽哪一位考生" onchange="ML.pick=this.value;mlPreview()">${ppl.length ? ppl.map(x => `<option value="${x.a.id}" ${x.a.id === ML.pick ? 'selected' : ''}>${esc(x.a.exam_no)} ${esc(x.a.name)}・${RES_ZH[x.result]}${x.order ? x.order : ''}</option>`).join('') : '<option value="">範例考生（目前沒有符合的考生）</option>'}</select></div>
+        <div class="adm-card-body"><div id="ml-miss" aria-live="polite"></div><div class="ml-pv" id="ml-pv"></div></div></div>
+      <div class="adm-card"><div class="adm-card-hdr"><div class="adm-card-title">${esc(CUR.code)} 的通知資料</div></div><div class="adm-card-body">
+        <div class="frow"><label class="flabel" for="ml-url">榜單網址（官網公告後貼上）</label><input class="finput" id="ml-url" ${ro ? 'readonly' : ''} placeholder="https://www.bwbc.edu.tw/…" value="${esc(s.list_url)}"></div>
+        <div class="frow-2"><div><label class="flabel" for="ml-min">最低錄取標準</label><input class="finput" id="ml-min" ${ro ? 'readonly' : ''} placeholder="${mlMinDefault() === '' ? '例：85' : '空白＝' + esc(mlMinDefault())}" value="${esc(s.min_score)}"></div>
+          <div><label class="flabel" for="ml-coh">碩士班第幾屆</label><input class="finput" id="ml-coh" ${ro ? 'readonly' : ''} placeholder="空白＝${esc(mlCohort())}" value="${esc(s.cohort)}"></div></div>
+        <div class="adm-hint">放榜：${esc(mlDate(kd.announce)) || '未設定'}；報到：${esc(mlDateRange(kd.enroll_from, kd.enroll_to)) || '未設定'}（在「梯次設定」的重要日程修改）${noDate.length ? `<br><span style="color:var(--red)">請先到梯次設定填：${noDate.join('、')}</span>` : ''}</div>
+        <button class="btn-save adm-write" style="margin-top:10px" onclick="mlSaveSettings()">儲存通知資料</button></div></div>
+      <div class="adm-card"><div class="adm-card-hdr"><div class="adm-card-title">預設範本的歷次版本</div></div><div class="adm-card-body">
+        <div class="tbl-wrap" style="max-height:260px"><table class="sl-compact" id="ml-hist" style="width:100%;min-width:0"><thead><tr><th>儲存時間</th><th>說明</th><th>儲存者</th><th></th></tr></thead><tbody>
+        ${hist.map((r, i) => `<tr><td data-sort="${esc(r.created_at)}">${esc(fmtTime(r.created_at))}</td><td>${esc(r.note || '')}${i ? '' : ' <span class="badge badge-ok">目前預設</span>'}</td><td>${esc(r.created_by || '')}</td><td>${ro ? '' : `<button class="btn btn-sm btn-edit" onclick="mlRestore('${r.id}')">載入</button>`}</td></tr>`).join('') || '<tr><td colspan="4">尚無範本</td></tr>'}
+        </tbody></table></div><div class="adm-hint">「載入」只會放進左邊編修區，要按儲存才會生效。</div></div></div>
+    </div>
+  </div>`;
+  makeSortable(document.getElementById('ml-hist'), 'ml-hist', [3]);
+  const ed = document.getElementById('ml-ed');
+  ML.focus = 'body';
+  if (!ro) {
+    ed.addEventListener('focus', () => { ML.focus = 'body'; });
+    ed.addEventListener('input', mlDirty);
+    ed.addEventListener('paste', mlPaste);
+    ed.addEventListener('drop', e => e.preventDefault());
+  }
+  mlPreview();
+}
+
+/* ── 編輯 ── */
+function mlDirty() { markDirty(); clearTimeout(ML.timer); ML.timer = setTimeout(mlPreview, 200); }
+function mlPreview() {
+  const pv = document.getElementById('ml-pv'), ed = document.getElementById('ml-ed'); if (!pv || !ed) return;
+  const k = ML.kind, x = mlPeople().find(p => p.a.id === ML.pick) || mlSample(k), miss = new Set();
+  const subj = document.getElementById('ml-subj');
+  const body = mlRender(ed.innerHTML, x, miss);
+  const sub = subj ? mlFill(subj.value, x, miss, false) : '';
+  pv.innerHTML = k === 'signature' ? body : `<div class="ml-subj">主旨：${esc(sub)}</div>${body}<div class="sig">${mlRender(mlActive('signature').body_html, x, miss)}</div>`;
+  document.getElementById('ml-miss').innerHTML = miss.size ? `<div class="adm-warn">這些欄位目前沒有資料：${esc([...miss].join('、'))}</div>` : '';
+}
+function mlCmd(cmd, v) {
+  const ed = document.getElementById('ml-ed'); if (document.activeElement !== ed) ed.focus();
+  if (cmd === 'link') {
+    const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) { showToast('請先選取要設為連結的文字', 'error'); return; }
+    const rg = sel.getRangeAt(0).cloneRange(), u = (prompt('連結網址：', 'https://') || '').trim();
+    if (!u) return; if (!/^(https?:\/\/.+|mailto:.+)/i.test(u) || u === 'https://') { showToast('網址要以 https:// 開頭', 'error'); return; }
+    ed.focus(); sel.removeAllRanges(); sel.addRange(rg); document.execCommand('createLink', false, u);
+  } else {
+    document.execCommand('styleWithCSS', false, cmd === 'foreColor' || cmd === 'hiliteColor');
+    const was = mlSelChips().map(mlFmtOf);   // 要在執行指令前先記下，指令會拿掉外層的格式
+    document.execCommand(cmd, false, v || null);
+    mlFmtChips(cmd, v, was);
+  }
+  mlDirty();
+}
+// 瀏覽器的格式指令會跳過欄位標籤，選取範圍裡的標籤另外套用
+function mlSelChips() {
+  const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return [];
+  return [...document.querySelectorAll('#ml-ed .ml-f')].filter(x => sel.getRangeAt(0).intersectsNode(x));
+}
+function mlFmtChips(cmd, v, was) {
+  const chips = mlSelChips(); if (!chips.length) return;
+  let rest = getSelection().toString().replace(/\u200b/g, ''); chips.forEach(x => { rest = rest.replace(x.textContent, ''); });
+  const on = (q, k) => rest.trim() ? document.queryCommandState(q) : !(was.length && was.every(f => f[k]));   // 只選到標籤時，依標籤原本的格式切換
+  const set = (p, val) => chips.forEach(x => { x.style[p] = val; });
+  if (cmd === 'foreColor') set('color', v);
+  if (cmd === 'hiliteColor') set('backgroundColor', v);
+  if (cmd === 'bold') set('fontWeight', on('bold', 'b') ? 'bold' : 'normal');
+  if (cmd === 'italic') set('fontStyle', on('italic', 'i') ? 'italic' : 'normal');
+  if (cmd === 'underline') set('textDecoration', on('underline', 'u') ? 'underline' : 'none');
+  if (cmd === 'removeFormat') chips.forEach(x => { x.style.cssText = 'color:#000000;background-color:#FFFFFF;font-weight:normal;font-style:normal;text-decoration:none'; });
+}
+function mlFmtOf(el) { const up = []; for (let n = el; n && n.id !== 'ml-ed'; n = n.parentElement) up.unshift(n); return up.reduce((f, n) => mlFmt(n, f), {}); }
+function mlInsertField(name) {
+  const subj = document.getElementById('ml-subj');
+  if (ML.focus === 'subj' && subj) { const a = subj.selectionStart ?? subj.value.length, z = subj.selectionEnd ?? a; subj.setRangeText(`{{${name}}}`, a, z, 'end'); subj.focus(); }
+  else { const ed = document.getElementById('ml-ed'); if (document.activeElement !== ed) ed.focus(); document.execCommand('insertHTML', false, mlChip(name, ML.kind)); }
+  mlDirty();
+}
+function mlPaste(e) {
+  e.preventDefault();
+  const cb = e.clipboardData, html = cb.getData('text/html');
+  const src = html || cb.getData('text/plain').split(/\r?\n/).map(l => `<p>${esc(l) || '<br>'}</p>`).join('');
+  const { blocks, images } = mlParse(src);
+  if (!blocks.length) { showToast(images ? '圖片不能貼進信件' : '沒有可以貼上的內容', 'error'); return; }
+  const chip = t => t.split(/(\{\{[^{}]*\}\})/).map(s => { const m = /^\{\{([^{}]*)\}\}$/.exec(s); return m ? mlChip(m[1], ML.kind) : mlText(s); }).join('');
+  document.execCommand('insertHTML', false, blocks.length === 1 && !blocks[0].list ? mlRunsHtml(blocks[0].runs, chip) : mlHtml(blocks, chip));
+  mlDirty();
+  const bad = mlUnknown(blocks);
+  if (bad.length) showToast('有不認得的欄位：' + bad.join('、'), 'error');
+  else if (images) showToast(`已貼上文字；略過 ${images} 張圖片`);
+}
+function mlUnknown(blocks, subject) {
+  const s = blocks.map(b => b.runs.map(r => r.t).join('')).join('\n') + '\n' + (subject || ''), out = new Set();
+  s.replace(/\{\{([^{}]*)\}\}/g, (_, n) => { n = n.replace(/\s+/g, ''); if (!mlFieldOk(n, ML.kind)) out.add(n || '（空白）'); });
+  if (/\{\{|\}\}/.test(s.replace(/\{\{[^{}]*\}\}/g, ''))) out.add('括號不成對的 {{ 或 }}');
+  return [...out];
+}
+function mlSwitch(term, kind) {
+  if (DIRTY && !confirm('有尚未儲存的修改，確定要放棄嗎？')) return;
+  DIRTY = false; ML.term = term; ML.kind = kind; drawMailTplPage();
+}
+function mlRestore(id) {
+  const r = ML.rows.find(x => x.id === id); if (!r) return;
+  if (DIRTY && !confirm('編修區有尚未儲存的修改，載入舊版本會蓋掉，確定嗎？')) return;
+  drawMailTplPage(r); markDirty(); showToast('已載入，確認後請按儲存');
+}
+
+/* ── 儲存 ── */
+async function mlSave(mode) {
+  if (!canWrite() || ML.busy) return;
+  const k = ML.kind, sig = k === 'signature', subject = sig ? '' : document.getElementById('ml-subj').value.trim();
+  const { blocks } = mlParse(document.getElementById('ml-ed').innerHTML);
+  if (!sig && !subject) { alert('請填寫主旨。'); return; }
+  if (!blocks.some(b => b.runs.length)) { alert('信件內容是空的，不能儲存。'); return; }
+  const bad = mlUnknown(blocks, subject);
+  if (bad.length) { alert(`這些欄位系統不認得，或不能用在「${ML_KZH[k]}」：\n\n${bad.join('、')}\n\n請改用上方的「插入欄位」。`); return; }
+  const own = mlOwn(k), otherTerm = ML.term === 1 ? 2 : 1, term = mode === 'copy' ? otherTerm : mlTermOf(k);
+  if (mode === 'copy' && !confirm(`把目前編修區的內容存成「${TRACK_BY_TERM[otherTerm]}」${ML_KZH[k]}的預設範本？\n\n原本的版本會留在歷次版本，可以還原。`)) return;
+  if (mode === 'default' && own && !confirm(`${CUR.code} 目前使用專用版本。\n\n儲存成預設後，專用版本會刪除，${CUR.code} 改用這份新的預設範本。確定嗎？`)) return;
+  const row = { term, kind: k, round_id: mode === 'round' ? CUR.id : null, subject, body_html: mlHtml(blocks, mlText), created_by: ME.name || ME.email,
+    note: mode === 'copy' ? `複製自${TRACK_BY_TERM[ML.term]}` : `${CUR.code} 編修` };
+  ML.busy = true;
+  try {
+    assertRows(await sb.from('adm_mail_templates').insert(row).select('id'), 1, '儲存範本');
+    if (mode === 'default' && own) assertRows(await sb.from('adm_mail_templates').delete().eq('round_id', CUR.id).eq('kind', k).eq('term', term).select('id'), 1, '刪除專用版本');
+    writeAuditLog('招生', { default: '儲存信件範本', round: '儲存梯次專用信件', copy: '複製信件範本' }[mode], 'adm_mail_templates', null, `${sig ? '共用' : TRACK_BY_TERM[term]} ${ML_KZH[k]}`, CUR.code);
+    await mlLoadRows();
+    // 複製到另一種入學管道，不等於儲存目前這一份：編修中的內容留著
+    if (mode === 'copy') { const h = document.getElementById('ml-ed').innerHTML, d = DIRTY; drawMailTplPage({ subject, body_html: h }); if (d) markDirty(); }
+    else { DIRTY = false; drawMailTplPage(); }
+    showToast({ default: '已儲存，並成為下次預設', round: `已儲存，只用在 ${CUR.code}`, copy: `已複製到${TRACK_BY_TERM[otherTerm]}` }[mode]);
+  } catch (e) { console.error(e); showToast('儲存失敗：' + (e.message || e), 'error'); }
+  finally { ML.busy = false; }
+}
+async function mlDropOwn() {
+  if (!canWrite() || !confirm(`刪除 ${CUR.code} 的專用版本，改回預設範本？\n\n專用版本刪除後不能還原${DIRTY ? '，編修中的內容也會放棄' : ''}。`)) return;
+  try {
+    assertRows(await sb.from('adm_mail_templates').delete().eq('round_id', CUR.id).eq('kind', ML.kind).eq('term', mlTermOf(ML.kind)).select('id'), 1, '刪除專用版本');
+    writeAuditLog('招生', '刪除梯次專用信件', 'adm_mail_templates', null, ML_KZH[ML.kind], CUR.code);
+    await mlLoadRows(); DIRTY = false; drawMailTplPage(); showToast('已改回預設範本');
+  } catch (e) { showToast('改回預設失敗：' + (e.message || e), 'error'); }
+}
+async function mlSaveSettings() {
+  if (!canWrite()) return;
+  const v = id => document.getElementById(id).value.trim(), list_url = v('ml-url'), min_score = v('ml-min'), cohort = v('ml-coh');
+  if (list_url && !/^https?:\/\/\S+$/i.test(list_url)) { alert('榜單網址要以 https:// 開頭，中間不能有空白。'); return; }
+  if (min_score && !(Number(min_score) >= 0 && Number(min_score) <= 100)) { alert('最低錄取標準請填 0 到 100 的數字。'); return; }
+  try {
+    await mnPatch(s => ({ ...s, list_url, min_score, cohort }));
+    writeAuditLog('招生', '儲存通知資料', 'adm_rounds', CUR.id, CUR.code, `榜單網址：${list_url || '空白'}；最低錄取標準：${min_score || '依梯次設定'}；屆別：${cohort || '自動'}`);
+    mlPreview(); showToast('已儲存通知資料');
+  } catch (e) { showToast('儲存通知資料失敗：' + (e.message || e), 'error'); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   第三階段：通知寄送（信由 enroll@ 的 Apps Script 寄出，程式在 gas/admission_mail.gs）
+   測試信、確認的紀錄存在 adm_rounds.notice_settings.mail；預約與寄送結果存在 enroll@ 的試算表
+   ════════════════════════════════════════════════════════════════ */
+const MN_KINDS = ML_KINDS.filter(([k]) => k !== 'signature');
+const MN_WAIT = '待寄送', MN_BUSY = '寄送中', MN_OK = '已寄出', MN_FAIL = '寄送失敗', MN_CANCEL = '已取消';
+const MN_MAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
+// 測試收件人：可用逗號、分號、空白分隔，最多 5 位；格式不對回傳空字串
+function mnTo() { const a = [...new Set(String(MN.to || '').split(/[\s,;，；、]+/).filter(Boolean))]; return a.length && a.length <= 5 && a.every(x => MN_MAIL.test(x)) ? a.join(',') : ''; }
+let MN = null;   // { kind, mode, log, quota, trigger, err, picked:{kind:Set}, resend:{kind:Set} }
+
+// 寄信程式網址：全系統共用一個，取各梯次中最後設定的那一筆
+function mnUrl() {
+  return ROUNDS.map(r => r.notice_settings || {}).filter(s => s.gas_url).sort((a, b) => String(b.gas_url_at).localeCompare(String(a.gas_url_at)))[0]?.gas_url || '';
+}
+async function mnCall(action, body) {
+  const url = mnUrl(); if (!url) throw new Error('尚未設定寄信程式網址');
+  const { data } = await sb.auth.getSession(), token = data?.session?.access_token;
+  if (!token) throw new Error('登入已過期，請重新登入');
+  let res;
+  // 用 text/plain 送出，瀏覽器才不會先發 Apps Script 不支援的預檢請求
+  try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token, round: CUR.code, ...body }) }); }
+  catch (e) { throw new Error('連不到寄信程式，請確認網址，以及部署時存取權選「任何人」'); }
+  let j; try { j = await res.json(); } catch (e) { throw new Error('寄信程式沒有正常回應，請確認部署時存取權選「任何人」'); }
+  if (!j.ok) throw new Error(j.error || '寄信程式發生錯誤');
+  return j;
+}
+async function mnRefresh() {
+  if (!mnUrl()) { MN.log = []; MN.err = ''; MN.ready = false; return; }
+  try { const j = await mnCall('status'); MN.log = j.rows; MN.quota = j.quota; MN.trigger = j.trigger; MN.err = ''; MN.ready = true; }
+  catch (e) { MN.err = e.message || String(e); MN.ready = false; }
+}
+// 通知設定寫入前先讀最新的，避免蓋掉別人剛存的內容
+async function mnPatch(fn) {
+  const { data, error } = await sb.from('adm_rounds').select('notice_settings').eq('id', CUR.id).single();
+  if (error) throw error;
+  const next = fn({ ...(data?.notice_settings || {}) });
+  assertRows(await sb.from('adm_rounds').update({ notice_settings: next }).eq('id', CUR.id).select('id'), 1, '儲存通知設定');
+  CUR.notice_settings = next; const r = ROUNDS.find(x => x.id === CUR.id); if (r) r.notice_settings = next;
+}
+
+/* ── 信件 ── */
+function mnHash(s) { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
+function mnLetter(kind, x) {
+  const t = mlActive(kind), miss = new Set(), subject = mlFill(t.subject || '', x, miss, false).trim();
+  const body = mlRender(t.body_html, x, miss), sig = mlActive('signature').body_html;
+  const html = `<div style="font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;font-size:16px;line-height:1.8">${body}`
+    + (sig ? `<div style="border-top:1px solid #D0D0D0;margin-top:20px;padding-top:12px">${mlRender(sig, x, miss)}</div>` : '') + '</div>';
+  return { subject, html, miss: [...miss] };
+}
+function mnPeople(kind) { const k = ML.kind; ML.kind = kind; const p = mlPeople(); ML.kind = k; return p; }
+function mnBuild(kind) {
+  const list = mnPeople(kind).map(x => ({ x, aid: x.a.id, no: String(x.a.exam_no), name: x.a.name, email: String(x.a.email || '').trim(), ...mnLetter(kind, x) }));
+  return { list, hash: mnHash(list.map(l => l.no + l.subject + l.html).sort().join('|')) };
+}
+// 每位考生最新一筆正式寄送紀錄；重寄時以最後排入的為準
+function mnLast(kind, aid, mode) { return MN.log.filter(r => r.kind === kind && r.aid === aid && r.mode === (mode || '正式')).sort((a, b) => b.created - a.created)[0]; }
+function mnBlocked(l, kind) {
+  if (!MN_MAIL.test(l.email)) return l.email ? 'Email 格式不對' : '沒有 Email';
+  if (l.miss.length) return '缺少資料：' + l.miss.join('、');
+  const r = MN.mode === '正式' ? mnLast(kind, l.aid) : null;
+  if (r && r.status === MN_WAIT) return '已預約';
+  if (r && (r.status === MN_OK || r.status === MN_BUSY) && !MN.resend[kind]?.has(l.aid)) return r.status;
+  return '';
+}
+function mnPicked(kind, list) {
+  if (!MN.picked[kind]) MN.picked[kind] = new Set(list.filter(l => l.x.result !== 'absent').map(l => l.aid));   // 缺考預設不勾
+  return list.filter(l => MN.picked[kind].has(l.aid) && !mnBlocked(l, kind));
+}
+
+async function renderNoticePage() {
+  const c = document.getElementById('content');
+  if (!CUR) { c.innerHTML = '<div class="adm-placeholder">請先在「梯次設定」建立梯次。</div>'; return; }
+  c.innerHTML = '<div class="adm-placeholder">讀取中…</div>';
+  const rid = CUR.id, st = ML = { rows: [], term: CUR.term, kind: 'score', people: [], pick: '' };
+  const mine = MN = { kind: MN?.kind || 'score', mode: '演練', log: [], picked: {}, resend: {}, to: MN?.to || lsGet('adm-mail-test-to') || ME.email || '', ready: false };
+  try { await mlLoadRows(); }
+  catch (e) { c.innerHTML = `<div class="adm-warn">讀取信件範本失敗：${esc(e.message || e)}<br>請先在 Supabase 執行 schema/adm_batch11_mail_templates.sql。</div>`; return; }
+  if (await loadAdmissionData() && stageApps('interview').length) st.people = buildAdmission().rows;
+  await mnRefresh();
+  if (CUR_PAGE !== 'notices' || CUR.id !== rid || MN !== mine) return;
+  drawNoticePage();
+}
+function drawNoticePage() {
+  const c = document.getElementById('content'), k = MN.kind, ro = !canWrite(), zh = ML_KZH[k], live = MN.mode === '正式';
+  const locked = !!CUR.admission_locked_at, { list, hash } = mnBuild(k), sel = mnPicked(k, list), g = (mlSet().mail || {})[k] || {};
+  const tested = !!g.test_hash && g.test_hash === hash, okd = tested && g.ok_hash === hash;
+  const waiting = MN.log.filter(r => r.kind === k && r.mode === MN.mode && r.status === MN_WAIT), stale = waiting.filter(r => r.hash !== hash);
+  const count = kd => { const p = mnPeople(kd), ls = p.map(x => mnLast(kd, x.a.id)).filter(Boolean), n = s => ls.filter(r => r.status === s).length;
+    const s = [[MN_OK, 'var(--green)'], [MN_WAIT, '#1565C0'], [MN_FAIL, 'var(--red)'], [MN_BUSY, 'var(--orange)']].filter(([v]) => n(v)).map(([v, col]) => `<span style="color:${col}">${v} ${n(v)}</span>`).join('　');
+    return `${p.length} 位<br>${s || '<span style="color:var(--ink3)">尚未正式寄送</span>'}`; };
+  const step = (n, t, done) => `<div class="adm-card-hdr"><div class="adm-card-title">${n}　${t}</div>${done ? '<span class="badge badge-ok">完成</span>' : ''}</div>`;
+  const dt = MN.at || (() => { const d = new Date(Date.now() + 36e5); d.setMinutes(0); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}:00`; })();
+  MN.at = dt;
+  c.innerHTML = `
+  <div class="page-hdr"><div class="page-title">通知寄送 <span style="font-size:14px;color:var(--ink3)">${esc(CUR.code)} · ${esc(CUR.name)}</span></div>
+    <span class="adm-lock ${locked ? 'on' : ''}">${locked ? '🔒 錄取名單已鎖定' : '錄取名單未鎖定'}</span>
+    <button class="btn btn-sec" onclick="mnReload()">重新整理狀態</button><button class="btn btn-sec" onclick="mnExport()">⬆ 匯出寄送紀錄</button></div>
+  ${mnUrl() ? '' : '<div class="adm-warn">還沒有設定寄信程式網址，請到本頁最下方填寫。</div>'}
+  ${MN.err ? `<div class="adm-warn">${esc(MN.err)}</div>` : ''}
+  ${MN.ready && !MN.trigger ? '<div class="adm-warn">寄信程式還沒啟動自動寄送，請到 Apps Script 執行一次 setup，否則預約的信不會寄出。</div>' : ''}
+  <div class="adm-stats">${MN_KINDS.map(([v, z]) => `<button class="adm-stat" aria-pressed="${v === k}" style="text-align:left;cursor:pointer;font-size:12.5px;line-height:1.7;min-width:150px;${v === k ? 'border-color:var(--navy);background:var(--navy3)' : ''}" onclick="MN.kind='${v}';drawNoticePage()"><span style="font-size:15px;font-weight:600;color:var(--navy)">${z}</span><br>${count(v)}</button>`).join('')}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+    <div class="adm-card" style="flex:3 1 560px;min-width:0"><div class="adm-card-hdr"><div class="adm-card-title">${zh} 收件名單（已勾 ${sel.length}／${list.length} 位）</div><button class="btn btn-sm btn-edit" onclick="ML={...ML,kind:'${k}'};showPage('mail-tpl')">編修信件</button></div><div class="adm-card-body">
+      ${list.length ? `<div class="tbl-wrap" style="max-height:60vh"><table class="sl-compact" id="mn-list" style="min-width:600px"><thead><tr><th><input type="checkbox" aria-label="全選" ${ro ? 'disabled' : ''} ${sel.length && sel.length === list.filter(l => !mnBlocked(l, k)).length ? 'checked' : ''} onclick="event.stopPropagation();mnAll(this.checked)"></th><th>結果</th><th>考生編號</th><th>姓名</th><th>Email</th><th>正式寄送狀態</th><th></th></tr></thead><tbody>
+      ${list.map(l => { const b = mnBlocked(l, k), r = mnLast(k, l.aid), bad = b && !['已預約', MN_OK, MN_BUSY].includes(b), on = !b && MN.picked[k].has(l.aid);
+        const ord = ['admitted', 'waitlisted', 'rejected', 'absent'].indexOf(l.x.result) * 1000 + (l.x.order || 0);
+        return `<tr><td><input type="checkbox" aria-label="寄給${esc(l.name)}" ${on ? 'checked' : ''} ${b || ro ? 'disabled' : ''} onchange="mnTick('${l.aid}',this.checked)"></td>
+          <td class="res-${l.x.result}" data-sort="${ord}">${RES_ZH[l.x.result]}${l.x.order || ''}</td><td>${esc(l.no)}</td><td>${esc(l.name)}</td><td>${esc(l.email)}</td>
+          <td data-sort="${esc(r?.status || '')}">${bad ? `<span style="color:var(--red)">${esc(b)}</span>` : mnState(r)}</td>
+          <td style="white-space:nowrap"><button class="btn btn-sm btn-sec" onclick="mnView('${l.aid}')">看信</button>${!ro && live && (b === MN_OK || b === MN_BUSY) ? ` <button class="btn btn-sm btn-edit" onclick="mnResend('${l.aid}')">重寄</button>` : ''}</td></tr>`; }).join('')}
+      </tbody></table></div>` : '<div class="adm-placeholder">目前沒有這一類的考生。</div>'}
+      <div class="adm-hint">${k === 'rejected' || k === 'score' ? '缺考的考生預設不勾，需要時再勾選。' : ''}${k === 'rejected' && list.some(l => l.x.result === 'absent') ? '信裡寫「未達最低標準」，寄給缺考者前請先看信確認是否適合。' : ''}</div>
+      <div id="mn-view"></div>
+    </div></div>
+    <div class="${ro ? 'adm-write' : ''}" style="flex:2 1 340px;min-width:0">
+      <div class="adm-card">${step(1, '先寄測試信', tested)}<div class="adm-card-body">
+        <div class="frow"><label class="flabel" for="mn-to">測試收件人（不會寄給考生；多位用逗號分開，最多 5 位）</label><input class="finput" id="mn-to" value="${esc(MN.to)}" oninput="MN.to=this.value;mnToSave()"></div>
+        <div class="frow"><label class="flabel" for="mn-who">套用哪一位考生的資料</label><select class="fselect" id="mn-who">${list.map(l => `<option value="${l.aid}">${esc(l.no)} ${esc(l.name)}・${RES_ZH[l.x.result]}${l.x.order || ''}</option>`).join('')}<option value="all">全部 ${list.length} 位（各寄一封給我）</option></select></div>
+        <button class="btn btn-pri" id="mn-b1" onclick="mnTest()">寄出測試信</button>
+        <div class="adm-hint">${g.test_at ? `${esc(fmtTime(g.test_at))} 寄到 ${esc(g.test_to)}${tested ? '' : '；<span style="color:var(--red)">之後內容有變動，請重新測試</span>'}` : '尚未寄過測試信'}</div></div></div>
+      <div class="adm-card">${step(2, '確認內容', okd)}<div class="adm-card-body">
+        <label style="display:flex;gap:8px;font-size:13px"><input type="checkbox" ${okd ? 'checked' : ''} ${tested ? '' : 'disabled'} onchange="mnConfirm(this.checked)"> 我已收到測試信，內容、名次和日期都正確</label>
+        <div class="adm-hint">信件、成績或名單有變動時會自動取消，需要重新測試。</div></div></div>
+      <div class="adm-card">${step(3, '預約寄出')}<div class="adm-card-body">
+        <div class="frow" role="radiogroup" aria-label="寄送方式" style="font-size:13px;line-height:2">
+          <label style="display:block"><input type="radio" name="mn-mode" ${live ? '' : 'checked'} onchange="mnMode('演練')"> <b>演練</b>：照正式流程排程，但全部寄到測試收件人</label>
+          <label style="display:block"><input type="radio" name="mn-mode" ${live ? 'checked' : ''} onchange="mnMode('正式')"> <b style="color:var(--red)">正式</b>：寄給考生本人</label></div>
+        ${live && !locked && k !== 'score' ? '<div class="adm-warn">錄取名單還沒鎖定，不能正式寄送這種通知。</div>' : live && !locked ? '<div class="adm-warn">錄取名單還沒鎖定，成績可能還會變動。</div>' : ''}
+        ${stale.length ? `<div class="adm-warn">預約之後內容又有變動，已預約的 ${stale.length} 封仍是舊內容。請取消後重新預約。</div>` : ''}
+        ${waiting.length ? `<div class="adm-hint" style="font-size:13px;color:#1565C0">已預約 ${waiting.length} 封${live ? '' : '演練信'}，${esc(fmtTime(Math.min(...waiting.map(r => r.at))))} 寄出　<button class="btn btn-sm btn-del" onclick="mnCancel()">取消預約</button></div>` : ''}
+        <div class="frow"><label class="flabel" for="mn-at">寄出時間</label><input class="finput" id="mn-at" type="datetime-local" value="${esc(dt)}" onchange="MN.at=this.value"></div>
+        <button class="btn ${live ? 'btn-del' : 'btn-pri'}" id="mn-b3" onclick="mnSchedule(false)">${live ? `預約寄給 ${sel.length} 位考生` : `預約演練 ${sel.length} 封`}</button>
+        <button class="btn btn-sec" id="mn-b4" onclick="mnSchedule(true)">盡快寄出</button>
+        <div class="adm-hint">程式每 5 分鐘檢查一次，實際寄出可能晚幾分鐘。預約後電腦可以關機。${MN.quota == null ? '' : `今天還可以寄 ${MN.quota} 封。`}</div>
+        ${mnDryLog(k)}</div></div>
+      <div class="adm-card"><div class="adm-card-hdr"><div class="adm-card-title">寄信程式</div>${MN.ready ? '<span class="badge badge-ok">已連線</span>' : ''}</div><div class="adm-card-body">
+        <div class="frow"><label class="flabel" for="mn-url">Apps Script 網頁應用程式網址（各梯次共用，設定一次就好）</label><input class="finput" id="mn-url" placeholder="https://script.google.com/…/exec" value="${esc(mnUrl())}"></div>
+        <button class="btn-save" onclick="mnSaveUrl()">儲存並測試連線</button></div></div>
+    </div>
+  </div>`;
+  makeSortable(document.getElementById('mn-list'), 'mn-list', [0, 6]);
+}
+function mnState(r) {
+  if (!r || r.status === MN_CANCEL) return `<span style="color:var(--ink3)">${r ? '已取消預約' : '未寄'}</span>`;
+  const t = esc(fmtTime(r.status === MN_WAIT ? r.at : r.sent || r.created));
+  return { [MN_WAIT]: `<span style="color:#1565C0">已預約 ${t}</span>`, [MN_OK]: `<span style="color:var(--green)">已寄出 ${t}</span>`,
+    [MN_BUSY]: '<span style="color:var(--orange)">寄送中；若一直沒變，請到 enroll@ 寄件備份確認</span>', [MN_FAIL]: `<span style="color:var(--red)">寄送失敗：${esc(r.note)}</span>` }[r.status] || esc(r.status);
+}
+function mnDryLog(k) {
+  const d = MN.log.filter(r => r.kind === k && r.mode === '演練'); if (!d.length) return '';
+  const n = s => d.filter(r => r.status === s).length;
+  return `<div class="adm-hint">演練紀錄：已寄出 ${n(MN_OK)}、待寄送 ${n(MN_WAIT)}、失敗 ${n(MN_FAIL)}</div>`;
+}
+
+/* ── 操作 ── */
+function mnToSave() { if (mnTo()) lsSet('adm-mail-test-to', MN.to); }   // 記在這台電腦，下次自動帶出
+function mnTick(aid, on) { MN.picked[MN.kind][on ? 'add' : 'delete'](aid); drawNoticePage(); }
+function mnAll(on) { MN.picked[MN.kind] = new Set(on ? mnBuild(MN.kind).list.map(l => l.aid) : []); drawNoticePage(); }
+function mnMode(m) { MN.mode = m; drawNoticePage(); }
+async function mnReload() { await mnRefresh(); if (CUR_PAGE === 'notices') drawNoticePage(); if (!MN.err) showToast('已更新寄送狀態'); }
+function mnView(aid) {
+  const l = mnBuild(MN.kind).list.find(x => x.aid === aid), el = document.getElementById('mn-view'); if (!l) return;
+  el.innerHTML = `<div class="adm-card" style="margin-top:12px"><div class="adm-card-hdr"><div class="adm-card-title">${esc(l.no)} ${esc(l.name)}</div><button class="btn btn-sm btn-sec" onclick="document.getElementById('mn-view').innerHTML=''">關閉</button></div>
+    <div class="adm-card-body"><div style="font-weight:600;margin-bottom:10px">主旨：${esc(l.subject)}</div>${l.html}</div></div>`;
+  el.scrollIntoView({ block: 'nearest' });
+}
+function mnResend(aid) {
+  const l = mnBuild(MN.kind).list.find(x => x.aid === aid);
+  if (!confirm(`${l.no} ${l.name} 已經寄過「${ML_KZH[MN.kind]}」。\n\n要讓這位考生可以再寄一次嗎？（還要按預約才會寄出）`)) return;
+  (MN.resend[MN.kind] = MN.resend[MN.kind] || new Set()).add(aid);
+  MN.picked[MN.kind] = new Set([aid]); drawNoticePage(); showToast('目前只勾選這一位，請按預約寄出');
+}
+async function mnBusy(id, fn) {
+  if (MN.busy || !canWrite()) return;
+  MN.busy = true; const b = document.getElementById(id), t = b?.textContent; if (b) { b.disabled = true; b.textContent = '處理中…'; }
+  try { await fn(); } catch (e) { console.error(e); alert(e.message || e); }
+  finally { MN.busy = false; if (b?.isConnected) { b.disabled = false; b.textContent = t; } }
+}
+const mnItem = l => ({ aid: l.aid, no: l.no, name: l.name, email: l.email, subject: l.subject, html: l.html, resend: !!MN.resend[MN.kind]?.has(l.aid) });
+function mnTest() {
+  return mnBusy('mn-b1', async () => {
+    const k = MN.kind, { list, hash } = mnBuild(k), who = document.getElementById('mn-who').value, to = mnTo();
+    if (!to) throw new Error('請填寫正確的測試收件人 Email（多位用逗號分開，最多 5 位）。');
+    const its = who === 'all' ? list : list.filter(l => l.aid === who); if (!its.length) throw new Error('沒有可以測試的考生資料。');
+    const bad = its.filter(l => l.miss.length); if (bad.length) throw new Error('信件還有欄位沒有資料：' + [...new Set(bad.flatMap(l => l.miss))].join('、') + '\n\n請到「信件範本」右側的通知資料，或「梯次設定」補上。');
+    if (its.length > 1 && !confirm(`把 ${its.length} 封測試信都寄到 ${to}？`)) return;
+    const j = await mnCall('test', { kind: k, to, hash, items: its.map(mnItem) }); MN.quota = j.quota;
+    await mnPatch(s => ({ ...s, mail: { ...s.mail, [k]: { test_hash: hash, test_at: new Date().toISOString(), test_to: to } } }));
+    writeAuditLog('招生', '寄送通知測試信', 'adm_rounds', CUR.id, CUR.code, `${ML_KZH[k]} ${its.length} 封 → ${to}`);
+    drawNoticePage(); showToast(`已寄出 ${its.length} 封測試信到 ${to}`);
+  });
+}
+function mnConfirm(on) {
+  return mnBusy('', async () => {
+    const k = MN.kind, { hash } = mnBuild(k);
+    await mnPatch(s => { const g = { ...((s.mail || {})[k] || {}) }; if (on) Object.assign(g, { ok_hash: hash, ok_at: new Date().toISOString(), ok_by: ME.name || ME.email }); else delete g.ok_hash; return { ...s, mail: { ...s.mail, [k]: g } }; });
+  }).then(() => drawNoticePage());
+}
+function mnSchedule(now) {
+  return mnBusy(now ? 'mn-b4' : 'mn-b3', async () => {
+    const k = MN.kind, live = MN.mode === '正式', zh = ML_KZH[k], { list, hash } = mnBuild(k), its = mnPicked(k, list), g = (mlSet().mail || {})[k] || {};
+    if (!its.length) throw new Error('沒有勾選可以寄送的考生。');
+    if (g.ok_hash !== hash) throw new Error('請先寄測試信，收到後勾選「確認內容」。');
+    if (!live && !mnTo()) throw new Error('請填寫正確的測試收件人 Email（多位用逗號分開，最多 5 位）。');
+    if (live && !CUR.admission_locked_at && k !== 'score') throw new Error('錄取名單還沒鎖定，不能正式寄送這種通知。');
+    const at = now ? Date.now() : new Date(document.getElementById('mn-at').value).getTime();
+    if (!at) throw new Error('請選擇寄出時間。');
+    if (!now && at < Date.now()) throw new Error('寄出時間已經過了，請改時間，或按「盡快寄出」。');
+    const when = now ? '盡快（約 5 分鐘內）' : fmtTime(at);
+    if (live) {
+      const ann = normalizeKeyDates(CUR.key_dates).announce, past = ann && ann < todayStr();
+      const v = prompt(`【正式寄送】${CUR.code} ${zh}\n\n收件人：${its.length} 位考生本人\n時間：${when}\n${past ? `\n⚠️ 這個梯次的放榜日（${ann}）已經過了，請確認考生沒有用其他方式收過這封信。\n` : ''}\n寄出後無法收回。確定的話，請輸入梯次代碼 ${CUR.code}：`);
+      if (v == null) return; if (v.trim() !== CUR.code) throw new Error('輸入的梯次代碼不符，沒有預約。');
+    } else if (!confirm(`演練：把 ${its.length} 封「${zh}」寄到 ${mnTo()}，考生不會收到。\n\n時間：${when}`)) return;
+    try { await mnCall('schedule', { kind: k, mode: MN.mode, to: mnTo(), at, hash, items: its.map(mnItem) }); }
+    catch (e) { await mnRefresh(); drawNoticePage(); throw new Error((e.message || e) + '\n\n請看名單上的狀態，確認有沒有預約成功，再決定要不要重試。'); }
+    if (live) delete MN.resend[k];
+    writeAuditLog('招生', live ? '預約寄送通知' : '預約演練通知', 'adm_rounds', CUR.id, CUR.code, `${zh} ${its.length} 位，${when}：${its.map(l => l.no).join('、')}`);
+    await mnRefresh(); drawNoticePage(); showToast(`已預約 ${its.length} 封${live ? '' : '演練信'}`);
+  });
+}
+function mnCancel() {
+  return mnBusy('', async () => {
+    const k = MN.kind; if (!confirm(`取消還沒寄出的「${ML_KZH[k]}」（${MN.mode}）？`)) return;
+    const j = await mnCall('cancel', { kind: k, mode: MN.mode });
+    writeAuditLog('招生', '取消預約通知', 'adm_rounds', CUR.id, CUR.code, `${ML_KZH[k]}（${MN.mode}）${j.cancelled} 封`);
+    await mnRefresh(); drawNoticePage(); showToast(j.cancelled ? `已取消 ${j.cancelled} 封` : '沒有可以取消的信，可能已經寄出', j.cancelled ? 'success' : 'error');
+  });
+}
+function mnSaveUrl() {
+  return mnBusy('', async () => {
+    const url = document.getElementById('mn-url').value.trim();
+    // 只接受 Google 的網址：呼叫時會帶登入通行證，不能送到別的地方
+    if (!/^https:\/\/script\.google\.com\/(a\/macros\/[\w.\-]+|macros)\/s\/[\w\-]+\/exec$/.test(url)) throw new Error('網址不對。請貼上部署後的「網頁應用程式」網址，開頭是 https://script.google.com/，結尾是 /exec。');
+    await mnPatch(s => ({ ...s, gas_url: url, gas_url_at: new Date().toISOString() }));
+    writeAuditLog('招生', '設定寄信程式網址', 'adm_rounds', CUR.id, CUR.code, url);
+    await mnRefresh(); drawNoticePage(); if (MN.err) throw new Error('網址已儲存，但連線失敗：\n' + MN.err); showToast('連線成功');
+  });
+}
+async function mnExport() {
+  const rows = [...MN.log].sort((a, b) => a.created - b.created); if (!rows.length) { showToast('還沒有寄送紀錄', 'error'); return; }
+  try {
+    await ensureExcelJS();
+    const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('寄送紀錄', { views: [{ state: 'frozen', ySplit: 1 }] });
+    ws.columns = [12, 8, 12, 12, 32, 48, 22, 11, 22, 30, 24].map(width => ({ width }));
+    ws.addRow(['信件', '模式', '考生編號', '姓名', '收件人', '主旨', '預約時間', '狀態', '寄出時間', '說明', '操作者']);
+    rows.forEach(r => ws.addRow([ML_KZH[r.kind] || r.kind, r.mode, r.no, r.name, r.email, r.subject, fmtTime(r.at), r.status, r.sent ? fmtTime(r.sent) : '', r.note, r.by]));
+    ws.eachRow((row, i) => row.eachCell({ includeEmpty: true }, x => { x.font = { ...TPL_FONT, bold: i === 1 }; x.border = TPL_BORDER; }));
+    saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${CUR.code}_通知寄送紀錄.xlsx`);
+  } catch (e) { showToast('匯出失敗：' + (e.message || e), 'error'); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   第三階段：榜單公告（預覽、列印／PDF、Word 用同一份資料）
+   設定存在 adm_rounds.notice_settings.list；戳章由使用者上傳存在資料庫，不寫在程式裡（GitHub 是公開的）
+   ════════════════════════════════════════════════════════════════ */
+const LS_EMB = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaEAAAF9CAMAAACaiiekAAABgFBMVEVZsm7b0KUimlASnDEXXixx0abnvWggMCFjq5Wm3dHo2sza0zut9LxhynUmeGCgpZ48pYPUvJvy83aAhX5BUD9ga1/9/v4Dd1Hqy1AjNSYdNSMOakwPiDD9+tHV/PHlyWnn0U3o6+jZyW0Lky9KV00EglbP2NE1RTitt7Dz568paFRVZFlrd22Ll47S5Nnp147o1HAUeTH89rIrdlF2hXq1xLrDy8WVpJkth0jbylVuqJTy5ZKy5tKv18vU6eP16czN+tdOh3MzhmyRxrMmdznYyYnZ02+jq6UyeWPp2awSXEVMeGmDi4WPuKwjhDlOlXG2ycJtmIotWEocNB48S0Ha0lZCTERTmYNxtZHb04+z+M52uKTo0jvmyYhaamFibGRVpYuXqaF4ioG2+ueR1bLrzDwSh2IvlE11yI12xKyr2LYoajiX18QIWDkQaDKKuZaKx5iq5blHhVhUpWxrmXVppnjZ1qtIlVr385c2lHJIeVSV5a3w5HWW5MwChhyH1Zu7A/rbAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAAE10SURBVHja7X0HexpLsrbsPXF37+7e8IGGkQYGw5ARiCgESAjlnIN1lJxz9nE46a9/VdU9eQaQJdmyPH2fu8eSYEK/XV3preo+nzcu9+jzpsBDyBseQh5Cl3IMwhgzDvyFh9ClwGV4eHh0dDQHI2gaQ0OjieErh9NXiFBibmhvejocDo+MMGTCHKFweArGXGJszEPoSwlPIoGSMzIy0t/fH7IO+F0/IZUDYRpFYfINegh9XuEZGjoA0Qn3uw+AJ4gfCR8MJa7IbveVIDQ4lkgMBTtA08+FSBsj06SVPIQ+z/aWQOEJdkTIDtjISDg4lPjqRenSIzQ4OjqUC5PmOd1Q9dLQ3Nigh9BFoeMbHB5CG+30+GiKqR8svNFhD6GLgigxNIXWWb9FyZwCITLCh75iMeq7zAoIBCgc7D/jIBMinBv+Wq2GS4zQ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';   // 校徽（417×381）
+const LS_REMIND = ['錄取通知與新生報到程序寄至考生個人E-mail信箱，請考生務必查閱電子郵件。相關說明及詳細規定請參閱招生簡章「拾壹、新生報到及繳驗證件」(P6-P8)。',
+  '正取生請於{{報到日期}}至本校報到，報到截止時間為{{報到截止日}}16時。未完成報到手續之正取生視同放棄，將依序通知備取生遞補。'].join('\n');
+const LS_NAMES = { masked: '中間字遮成 ○', full: '完整姓名', id: '只列考生編號' };
+const LS_CSS = `
+.ls-pg{width:210mm;min-height:296mm;padding:10mm 31.7mm;background:#fff;color:#000;font-family:"Times New Roman","DFKai-SB","標楷體","BiauKai","Kaiti TC",serif;font-size:12pt;line-height:1.45;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center}
+.ls-pg *{box-sizing:border-box}
+.ls-pg .em{width:44mm;height:40mm;object-fit:contain}
+.ls-pg .h{font-size:18pt;font-weight:bold;margin:3mm 0 1.5mm;text-align:center;line-height:1.4}
+.ls-pg .n{font-size:16pt;margin-bottom:1mm;line-height:1.3}
+.ls-pg table.ls-t{width:90.5mm;min-width:0;border-collapse:collapse;border-top:1px solid #000;font-size:12pt}
+.ls-pg table.ls-t thead{position:static}.ls-pg table.ls-t thead tr{background:#F2CEED}
+.ls-pg table.ls-t th,.ls-pg table.ls-t td{border:0;border-bottom:1px solid #000;padding:var(--p,.6mm) 1mm;text-align:center;color:#000;background:transparent;font-size:12pt;font-weight:normal;letter-spacing:0;line-height:1.3}
+.ls-pg td.nm{font-family:"DFKai-SB","標楷體","BiauKai","Kaiti TC",serif}
+.ls-pg table.ls-t th{background:#F2CEED;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ls-pg .r{width:100%;margin-top:5mm;text-align:justify}.ls-pg .r ol{margin:0;padding-left:8mm}
+.ls-pg .s{width:100%;text-align:right;margin-top:3mm;font-size:16pt;line-height:1.35}.ls-pg .s img{width:40mm;display:inline-block}.ls-pg .s small{font-size:12pt}
+.ls-pg .draft{position:absolute;top:42%;left:0;right:0;text-align:center;font-size:60pt;color:rgba(192,64,48,.18);transform:rotate(-25deg);pointer-events:none}
+.ls-scr .ls-pg{margin-bottom:24px;border:1px solid #D0D0D0}`;
+let LS = null;   // { date, names, remind, seal, url }
+
+function lsLatest(key, ok) {
+  return ROUNDS.filter(r => (r.notice_settings || {})[key] && (!ok || ok(r))).sort((a, b) => String(b.notice_settings[key + '_at'] || '').localeCompare(String(a.notice_settings[key + '_at'] || '')))[0]?.notice_settings[key];
+}
+const lsSeal = () => lsLatest('seal') || '';
+// 提醒文字：本梯次存過的 → 同一種入學管道最近一次存的 → 內建
+const lsRemindDefault = () => mlSet().list_remind || lsLatest('list_remind', r => r.term === CUR.term) || LS_REMIND;
+function lsMask(name) {
+  const s = String(name || '').trim(), c = [...s];
+  if (/^[\x20-\x7e]+$/.test(s)) { const w = s.split(/\s+/); return w.length > 1 ? w[0] + ' ○' : c[0] + '○'; }   // 英文姓名只留第一個字
+  return c.length < 2 ? s : c.length === 2 ? c[0] + '○' : c[0] + '○'.repeat(c.length - 2) + c[c.length - 1];
+}
+function lsData() {
+  const A = buildAdmission(), miss = new Set(), x = mlSample('admitted');
+  const rows = k => A.rows.filter(r => r.result === k).sort((p, q) => p.order - q.order).map(r => [(k === 'admitted' ? '正' : '備') + r.order, String(r.a.exam_no), ...(LS.names === 'id' ? [] : [LS.names === 'full' ? r.a.name : lsMask(r.a.name)])]);
+  const remind = LS.remind.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => mlFill(s, x, miss, false));
+  const date = mlDate(LS.date).replace(/\(.\)$/, '');
+  if (!date) miss.add('公告日期');
+  const pages = [['admitted', '正取', '名次'], ['waitlisted', '備取', '順位']].map(([k, z, h]) => ({ z, head: [h, '考生編號', ...(LS.names === 'id' ? [] : ['姓名'])], rows: rows(k) })).filter(p => p.rows.length);
+  return { title: `${CUR.academic_year}學年度 佛法應用研究所 ${CUR.track}錄取名單`, pages, remind, date: date ? date + '公告' : '', miss: [...miss], issues: A.issues.length, missing: A.rows.filter(r => r.result === 'missing').length };
+}
+function lsHtml(D) {
+  const seal = LS.useSeal ? lsSeal() : '';
+  return D.pages.map(p => `<section class="ls-pg" style="--p:${p.rows.length > 15 ? 0 : p.rows.length > 12 ? .25 : .6}mm"><img class="em" src="${LS_EMB}" alt="福智佛教學院校徽"><div class="h">${esc(D.title)}</div><div class="n">${p.z}${p.rows.length}名</div>
+    <table class="ls-t"><thead><tr>${p.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${p.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 2 ? ' class="nm"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    ${D.remind.length ? `<div class="r">【提醒】<ol>${D.remind.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : ''}
+    <div class="s">${seal ? `<img src="${esc(seal)}" alt="招生委員會戳章"><br>` : ''}福智佛教學院招生委員會${D.date ? `<br><small>${esc(D.date)}</small>` : ''}</div>
+    ${CUR.admission_locked_at ? '' : '<div class="draft">草稿</div>'}</section>`).join('');
+}
+
+async function renderListPage() {
+  const c = document.getElementById('content');
+  if (!CUR) { c.innerHTML = '<div class="adm-placeholder">請先在「梯次設定」建立梯次。</div>'; return; }
+  c.innerHTML = '<div class="adm-placeholder">讀取中…</div>';
+  if (!document.getElementById('ls-style')) { const s = document.createElement('style'); s.id = 'ls-style'; s.textContent = LS_CSS; document.head.appendChild(s); }
+  const rid = CUR.id; if (!(await loadAdmissionData()) || CUR_PAGE !== 'admit-list' || CUR.id !== rid) return;
+  const s = mlSet();
+  LS = { date: s.list_date || normalizeKeyDates(CUR.key_dates).announce || '', names: s.list_names || 'masked', remind: lsRemindDefault(), useSeal: s.list_seal !== false, url: s.list_url || '' };
+  drawListPage();
+}
+function drawListPage() {
+  const c = document.getElementById('content'), ro = !canWrite(), dis = ro ? 'disabled' : '', seal = lsSeal(), locked = !!CUR.admission_locked_at;
+  const hdr = `<div class="page-hdr"><div class="page-title">榜單公告 <span style="font-size:14px;color:var(--ink3)">${esc(CUR.code)} · ${esc(CUR.name)}</span></div><span class="adm-lock ${locked ? 'on' : ''}">${locked ? '🔒 錄取名單已鎖定' : '錄取名單未鎖定'}</span>`;
+  if (!stageApps('interview').length || !lsData().pages.length) { c.innerHTML = hdr + '</div><div class="adm-placeholder">目前沒有正取或備取的考生。請先完成面試評分與錄取名單。</div>'; return; }
+  c.innerHTML = `${hdr}<button class="btn btn-sec" onclick="lsWord()">⬆ 匯出 Word</button><button class="btn btn-pri" onclick="lsPrint()">🖨 列印／存成 PDF</button></div>
+  <div id="ls-warn" aria-live="polite"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+    <div class="adm-card" style="flex:1 1 320px;min-width:0"><div class="adm-card-hdr"><div class="adm-card-title">榜單設定</div><span class="adm-hint" id="adm-dirty" aria-live="polite"></span></div><div class="adm-card-body">
+      <div class="frow"><label class="flabel" for="ls-date">公告日期</label><input class="finput" id="ls-date" type="date" ${dis} value="${esc(LS.date)}" oninput="lsSetV('date',this.value)"></div>
+      <div class="frow"><label class="flabel" for="ls-names">姓名顯示</label><select class="fselect" id="ls-names" ${dis} onchange="lsSetV('names',this.value)">${Object.entries(LS_NAMES).map(([k, z]) => `<option value="${k}" ${LS.names === k ? 'selected' : ''}>${z}</option>`).join('')}</select></div>
+      <div class="frow"><label class="flabel" for="ls-remind">【提醒】文字（一行一項，會自動編號）</label><textarea class="finput" id="ls-remind" rows="9" ${dis} style="line-height:1.7;resize:vertical" oninput="lsSetV('remind',this.value)">${esc(LS.remind)}</textarea>
+        <div class="adm-hint">可用欄位：{{報到日期}}、{{報到截止日}}、{{學年度}}、{{入學管道}}。儲存後成為${esc(CUR.track)}下次的預設。</div></div>
+      <div class="frow"><span class="flabel">招生委員會戳章</span>${seal ? `<img src="${esc(seal)}" alt="目前的戳章" style="height:60px;display:block;margin-bottom:6px">` : '<div class="adm-hint" style="margin-bottom:6px">尚未上傳，榜單會留白讓您用印。</div>'}
+        <label style="font-size:13px;display:block;margin-bottom:6px"><input type="checkbox" ${LS.useSeal ? 'checked' : ''} ${dis} onchange="lsSetV('useSeal',this.checked)"> 榜單印出戳章</label>
+        <input type="file" id="ls-seal" accept="image/png,image/jpeg" style="display:none" onchange="lsSealUp(this)"><button class="btn btn-sm btn-sec adm-write" onclick="document.getElementById('ls-seal').click()">⬇ ${seal ? '更換' : '上傳'}戳章圖片</button></div>
+      <div class="frow"><label class="flabel" for="ls-url">官網榜單網址（公告後貼上，會帶入錄取通知）</label><input class="finput" id="ls-url" ${dis} placeholder="https://www.bwbc.edu.tw/…" value="${esc(LS.url)}" oninput="lsSetV('url',this.value.trim())"></div>
+      <button class="btn-save adm-write" onclick="lsSave()">儲存設定</button></div></div>
+    <div style="flex:2 1 460px;min-width:0" id="ls-pv"></div>
+  </div>`;
+  lsPreview();
+}
+function lsSetV(k, v) { LS[k] = v; markDirty(); lsPreview(); }
+function lsPreview() {
+  const el = document.getElementById('ls-pv'); if (!el) return;
+  const D = lsData(), w = el.clientWidth || 600, z = Math.min(1, w / 794), y = document.getElementById('content').scrollTop;
+  el.innerHTML = `<div class="ls-scr" style="zoom:${z.toFixed(3)}">${lsHtml(D)}</div>`;
+  document.getElementById('content').scrollTop = y;
+  document.getElementById('ls-warn').innerHTML = lsWarn(D).map(t => `<div class="adm-warn">${esc(t)}</div>`).join('');
+}
+function lsWarn(D) {
+  return [!CUR.admission_locked_at && '錄取名單還沒鎖定，榜單會標示「草稿」。', D.missing && `有 ${D.missing} 位考生分數未齊。`, D.issues && '有同分未處理，名次可能會變動。', D.miss.length && '缺少資料：' + D.miss.join('、') + '。日期請到「梯次設定」的重要日程填寫。'].filter(Boolean);
+}
+async function lsSave() {
+  if (!canWrite()) return;
+  if (LS.url && !/^https?:\/\/\S+$/i.test(LS.url)) { alert('榜單網址要以 https:// 開頭，中間不能有空白。'); return; }
+  const bad = mlFillBad(LS.remind); if (bad.length) { alert('【提醒】有系統不認得的欄位：' + bad.join('、')); return; }
+  try {
+    const at = new Date().toISOString(), rm = LS.remind.trim();
+    await mnPatch(s => ({ ...s, list_date: LS.date, list_names: LS.names, list_seal: LS.useSeal, list_url: LS.url, ...(rm !== (s.list_remind || '') ? { list_remind: rm, list_remind_at: at } : {}) }));
+    DIRTY = false; const d = document.getElementById('adm-dirty'); if (d) d.textContent = '';
+    writeAuditLog('招生', '儲存榜單設定', 'adm_rounds', CUR.id, CUR.code, `公告日期 ${LS.date}；${LS_NAMES[LS.names]}；網址 ${LS.url || '空白'}`);
+    showToast('已儲存榜單設定');
+  } catch (e) { showToast('儲存失敗：' + (e.message || e), 'error'); }
+}
+function mlFillBad(s) { const out = []; String(s).replace(/\{\{([^{}]*)\}\}/g, (_, n) => { if (!mlFieldOk(n.replace(/\s+/g, ''), 'list')) out.push(n || '（空白）'); }); return out; }
+async function lsSealUp(inp) {
+  const f = inp.files[0]; inp.value = ''; if (!f || !canWrite()) return;
+  try {
+    if (!/^image\/(png|jpeg)$/.test(f.type)) throw new Error('請選 PNG 或 JPG 圖片');
+    const url = URL.createObjectURL(f), im = new Image();
+    await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('圖片無法讀取')); im.src = url; });
+    const k = Math.min(1, 600 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+    cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+    let data = cv.toDataURL('image/png');
+    if (data.length > 400000) { const g = cv.getContext('2d'); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); data = cv.toDataURL('image/jpeg', .9); }
+    await mnPatch(s => ({ ...s, seal: data, seal_at: new Date().toISOString() }));
+    writeAuditLog('招生', '上傳招生委員會戳章', 'adm_rounds', CUR.id, CUR.code, f.name);
+    const d = DIRTY; drawListPage(); if (d) markDirty(); showToast('已上傳戳章，各梯次共用');
+  } catch (e) { showToast('上傳失敗：' + (e.message || e), 'error'); }
+}
+function lsOk(D, what) { const w = lsWarn(D); return !w.length || confirm(`${what}前請注意：\n\n${w.join('\n')}\n\n仍要繼續嗎？`); }
+const lsName = () => `${CUR.academic_year}學年度佛法應用研究所${CUR.track}錄取榜單${CUR.admission_locked_at ? '' : '_草稿'}`;
+function lsPrint() {
+  const D = lsData(); if (!lsOk(D, '列印')) return;
+  const w = window.open('', '_blank'); if (!w) { showToast('瀏覽器擋住了新視窗，請允許彈出視窗後再試', 'error'); return; }
+  w.document.write('<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>' + esc(lsName()) + '</title><sty' + 'le>@page{size:A4 portrait;margin:0}body{margin:0}.ls-pg{break-after:page}.ls-pg:last-of-type{break-after:auto}' + LS_CSS + '</sty' + 'le></he' + 'ad><bo' + 'dy>'
+    + lsHtml(D) + '<scr' + 'ipt>window.onload=()=>window.print()<\/scr' + 'ipt></bo' + 'dy></ht' + 'ml>');
+  w.document.close(); writeAuditLog('招生', '列印錄取榜單', 'adm_rounds', CUR.id, CUR.code, D.pages.map(p => p.z + p.rows.length).join('、'));
+}
+async function ensureDocx() {
+  if (window.docx) return;
+  await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/docx@9.22.0/dist/index.iife.js'; s.onload = res; s.onerror = () => rej(new Error('Word 元件載入失敗，請確認網路')); document.head.appendChild(s); });
+}
+async function lsWord() {
+  const D = lsData(); if (!lsOk(D, '匯出')) return;
+  try {
+    await ensureDocx();
+    const X = window.docx, K = '標楷體', font = { ascii: 'Times New Roman', hAnsi: 'Times New Roman', eastAsia: K, cs: 'Times New Roman', hint: 'eastAsia' }, C = X.AlignmentType, mm = v => Math.round(v * 56.6929);
+    const R = (text, o) => new X.TextRun({ text, font, size: 24, ...o }), P = (ch, o) => new X.Paragraph({ children: [].concat(ch), ...o });
+    const img = async (src, wmm) => { const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = src; }); const width = Math.round(wmm / 25.4 * 96);
+      const bin = atob(src.split(',')[1]), u = Uint8Array.from(bin, c => c.charCodeAt(0)); return new X.ImageRun({ type: /^data:image\/jpeg/.test(src) ? 'jpg' : 'png', data: u, transformation: { width, height: Math.round(width * im.height / im.width) } }); };
+    const line = { style: X.BorderStyle.SINGLE, size: 4, color: '000000' }, none = { style: X.BorderStyle.NONE, size: 0, color: 'auto' }, seal = LS.useSeal ? lsSeal() : '';
+    const sections = [];
+    for (const [i, p] of D.pages.entries()) {
+      const wd = p.head.length === 3 ? [1134, 1865, 2133] : [1700, 3432];
+      const row = (cells, hd) => new X.TableRow({ height: { value: 384, rule: X.HeightRule.ATLEAST }, cantSplit: true, tableHeader: hd, children: cells.map((t, j) => new X.TableCell({ width: { size: wd[j], type: X.WidthType.DXA }, verticalAlign: X.VerticalAlign.CENTER,
+        ...(hd ? { shading: { type: X.ShadingType.CLEAR, color: 'auto', fill: 'F2CEED' } } : {}), children: [P(R(t), { alignment: C.CENTER })] })) });
+      sections.push({ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 567, bottom: 567, left: 1797, right: 1797 } } }, children: [
+        P(await img(LS_EMB, 46), { alignment: C.CENTER }),
+        ...(CUR.admission_locked_at ? [] : [P(R('【草稿】錄取名單尚未鎖定', { color: 'C04030' }), { alignment: C.CENTER })]),
+        P(R(D.title, { bold: true, size: 36 }), { alignment: C.CENTER, spacing: { before: 200, after: 160 } }), P(R(`${p.z}${p.rows.length}名`, { size: 32 }), { alignment: C.CENTER, spacing: { after: 100 } }),
+        new X.Table({ alignment: C.CENTER, width: { size: 5132, type: X.WidthType.DXA }, columnWidths: wd, layout: X.TableLayoutType.FIXED, borders: { top: line, bottom: line, insideHorizontal: line, left: none, right: none, insideVertical: none }, rows: [row(p.head, true), ...p.rows.map(r => row(r))] }),
+        ...(D.remind.length ? [P(R('【提醒】'), { spacing: { before: 300, line: 320 } }), ...D.remind.map(t => P(R(t), { alignment: C.BOTH, numbering: { reference: 'r', level: 0, instance: i }, spacing: { line: 320 } }))] : []),
+        ...(seal ? [P(await img(seal, 42), { alignment: C.RIGHT, spacing: { before: 160 } })] : [P(R(''), { spacing: { before: 900 } })]),
+        P(R('福智佛教學院招生委員會', { size: 32 }), { alignment: C.RIGHT }), ...(D.date ? [P(R(D.date), { alignment: C.RIGHT })] : [])] });
+    }
+    const doc = new X.Document({ title: lsName(), creator: '福智佛教學院招生委員會', numbering: { config: [{ reference: 'r', levels: [{ level: 0, format: X.LevelFormat.DECIMAL, text: '%1.', alignment: C.LEFT, style: { paragraph: { indent: { left: mm(8), hanging: mm(8) } } } }] }] }, sections });
+    saveBlob(await X.Packer.toBlob(doc), lsName() + '.docx');
+    writeAuditLog('招生', '匯出錄取榜單 Word', 'adm_rounds', CUR.id, CUR.code, D.pages.map(p => p.z + p.rows.length).join('、')); showToast('已匯出 Word');
+  } catch (e) { console.error(e); showToast('匯出 Word 失敗：' + (e.message || e), 'error'); }
 }
 
 checkAuth();
