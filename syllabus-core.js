@@ -6,13 +6,14 @@
  * v1.3  2026-12-30  第一階段 1d：校內大綱 Word 組合 buildSyllabusDocxBlob（一般＋數位）、buildDigitalTeachingModes（需要 JSZip）
  * v1.4  2026-12-30  一般課程校內大綱新增「中英對照版」：buildSyllabusDocxBlob 加 lang 參數（'zh' 中文／'bi' 中英對照），
  *                   askSyllabusLang() 下載前選版本；中英版範本 general_output_bilingual.docx（中文版範本不動）
+ * v1.5  2026-12-30  校內大綱所有項目一律列出，沒有內容也保留標題（不再整段拿掉：師生互動方式、作業繳交方式、教材大綱、上課注意事項）
  *
  * 規則：這裡的函式兩個頁面共用，只改這一份。頁面裡不要再複製一份，
  *       也不要寫同名函式（後面定義的會蓋掉這裡的版本）。
  * 載入：<script src="syllabus-core.js?v=1.0"></script>，放在 JSZip、mammoth 之後、頁面主程式之前。
  * ════════════════════════════════════════════════════════════════════ */
 
-const SYLLABUS_CORE_VERSION = '1.4';
+const SYLLABUS_CORE_VERSION = '1.5';
 
 /* ── 文字 ───────────────────────────────────────────────────────────── */
 
@@ -564,14 +565,10 @@ async function buildSyllabusDocxBlob({ o, d, isDigital, teacherRows, hasTA, temp
   if (am.other) assignmentOpts.push('其他：'+am.other);
   // 完全沒勾選時，不再印「（未勾選任何選項）」這種字樣，改成把整段標題+內容從文件裡拿掉(見下面removeSectionIfEmpty)
 
-  // 只有校內大綱(general_output.docx/digital_output.docx)才做「空白就整段隱藏」，
-  // 官方報部文件(digital_report_output.docx)是固定格式的申請書，走另一個函式buildDigitalReportBlob，不會被這裡影響
-  removeSectionIfEmpty(xmlDoc, 'ASSIGNMENT_METHODS', assignmentOpts.length === 0);
-  removeSectionIfEmpty(xmlDoc, 'MATERIAL_OUTLINE', !((di.material_outline||'').trim()));
-  removeSectionIfEmpty(xmlDoc, 'CLASS_NOTES', !((di.class_notes||'').trim()));
-  // v10.109：師生互動方式（一般課程，自由文字）沒填就整段不印
+  // v1.5：校內大綱所有項目一律列出，沒有內容也保留標題（使用者規定，2026-12-30）。
+  //   原本「空白就整段隱藏」的作業繳交方式、教材大綱、上課注意事項、師生互動方式都不再拿掉；
+  //   removeSectionIfEmpty() 函式保留在檔案上方，但校內大綱不要再呼叫它
   const interactionNote = (di.interaction_note||'').trim();
-  removeSectionIfEmpty(xmlDoc, 'INTERACTION_NOTE', !interactionNote);
 
   // 序列化回字串，接著做一般文字置換
   let xml = new XMLSerializer().serializeToString(xmlDoc);
