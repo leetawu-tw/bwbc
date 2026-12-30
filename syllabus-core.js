@@ -4,13 +4,15 @@
  * v1.1  2026-12-29  第一階段 1b：標準範本匯入解析 parseStandardSyllabusDocx（需要 mammoth）
  * v1.2  2026-12-29  第一階段 1c：新舊比對欄位、預覽、合併（mergeSyllabusDiff、mergeDigitalInfo）
  * v1.3  2026-12-30  第一階段 1d：校內大綱 Word 組合 buildSyllabusDocxBlob（一般＋數位）、buildDigitalTeachingModes（需要 JSZip）
+ * v1.4  2026-12-30  一般課程校內大綱新增「中英對照版」：buildSyllabusDocxBlob 加 lang 參數（'zh' 中文／'bi' 中英對照），
+ *                   askSyllabusLang() 下載前選版本；中英版範本 general_output_bilingual.docx（中文版範本不動）
  *
  * 規則：這裡的函式兩個頁面共用，只改這一份。頁面裡不要再複製一份，
  *       也不要寫同名函式（後面定義的會蓋掉這裡的版本）。
  * 載入：<script src="syllabus-core.js?v=1.0"></script>，放在 JSZip、mammoth 之後、頁面主程式之前。
  * ════════════════════════════════════════════════════════════════════ */
 
-const SYLLABUS_CORE_VERSION = '1.3';
+const SYLLABUS_CORE_VERSION = '1.4';
 
 /* ── 文字 ───────────────────────────────────────────────────────────── */
 
@@ -450,6 +452,38 @@ function mergeSyllabusDiff(oldData, newData, choices, isDigital) {
  */
 const SYLLABUS_REQ_LABEL = { req:'必修', sel:'選修', go:'二選一' };
 
+/* ── v1.4 中英對照版（只有一般課程；數位課程一律中文版）─────────────────── */
+const SYLLABUS_REQ_LABEL_EN = { req:'Required', sel:'Elective', go:'Choose 1 of 2' };
+const SYLLABUS_TEMPLATE_BILINGUAL = 'general_output_bilingual.docx';
+
+// 英文單複數：1 credit／2 credits、1 class hour／2 class hours
+function syllabusCreditsEn(n) { return n == null || n === '' ? '' : (Number(n) === 1 ? '1 credit' : `${n} credits`); }
+function syllabusHoursEn(n)   { return n == null || n === '' ? '' : (Number(n) === 1 ? '1 class hour' : `${n} class hours`); }
+
+// 下載前選版本：回傳 'zh'（中文版）、'bi'（中英對照版）或 null（取消）。admin／teacher 共用同一個視窗
+function askSyllabusLang(note) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99999;display:flex;align-items:center;justify-content:center';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#fff;border-radius:10px;padding:22px 24px;min-width:300px;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:14px;color:#222';
+    box.innerHTML = '<div style="font-weight:600;font-size:15px;margin-bottom:6px">下載課程大綱</div>'
+      + '<div style="color:#666;margin-bottom:16px">請選擇版本' + (note ? '<br><span style="font-size:12.5px">' + escapeXml(note) + '</span>' : '') + '</div>'
+      + '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">'
+      + '<button type="button" data-v="" class="btn">取消</button>'
+      + '<button type="button" data-v="bi" class="btn">中英對照版</button>'
+      + '<button type="button" data-v="zh" class="btn btn-pri">中文版</button></div>';
+    ov.appendChild(box);
+    const done = v => { document.removeEventListener('keydown', onKey); ov.remove(); resolve(v || null); };
+    const onKey = e => { if (e.key === 'Escape') done(null); };
+    box.querySelectorAll('button').forEach(b => b.onclick = () => done(b.dataset.v));
+    ov.onclick = e => { if (e.target === ov) done(null); };
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(ov);
+    box.querySelector('[data-v="zh"]').focus();
+  });
+}
+
 // 數位課程「教學方式」與每週時數：由每週教學型態自動計算（畫面預覽、校內大綱、報部大綱共用）
 function buildDigitalTeachingModes(weeks, hoursPerWeek, tm){
   tm = tm || {};
@@ -470,8 +504,11 @@ function buildDigitalTeachingModes(weeks, hoursPerWeek, tm){
 // params：{ o: 開課資料(v_course_schedule 一列), d: 大綱(syllabi 一列，可為 {}), isDigital,
 //           teacherRows: offering_teachers 查詢結果 [{teachers:{name_zh,teacher_type}}], hasTA, templateBuf }
 // 回傳 { blob, fileName }
-async function buildSyllabusDocxBlob({ o, d, isDigital, teacherRows, hasTA, templateBuf }) {
+async function buildSyllabusDocxBlob({ o, d, isDigital, teacherRows, hasTA, templateBuf, lang }) {
   d = d || {};
+  // v1.4：lang==='bi' 且為一般課程時輸出中英對照（範本由呼叫端依版本下載）；其他情況與原本完全相同
+  const bi = lang === 'bi' && !isDigital;
+  const L = (zh, en) => bi ? zh + ' ' + en : zh;
   const ot = teacherRows || [];
   const teacherNames = ot.map(t=>t.teachers?.name_zh||'?').join('、') || '（尚未指派）';
   const teacherType = ot[0]?.teachers?.teacher_type;
@@ -576,16 +613,17 @@ async function buildSyllabusDocxBlob({ o, d, isDigital, teacherRows, hasTA, temp
   // raw：值本身已經escape好、可能含真正的<w:br/>標記，最後置換時不能再escape一次
   let rawReplacements = {
     '{{COURSE_NAME}}': escapeXml(o.name_zh||''), '{{COURSE_CODE}}': escapeXml(o.code||''), '{{COURSE_NAME_EN}}': escapeXml(o.name_en||''),
-    '{{REQ_TYPE}}': escapeXml(SYLLABUS_REQ_LABEL[o.req_type]||o.req_type||''),
+    '{{REQ_TYPE}}': escapeXml((SYLLABUS_REQ_LABEL[o.req_type]||o.req_type||'') + (bi && SYLLABUS_REQ_LABEL_EN[o.req_type] ? ' / ' + SYLLABUS_REQ_LABEL_EN[o.req_type] : '')),
     '{{CREDITS}}': escapeXml(o.credits!=null?String(o.credits):''),
-    '{{DIGITAL_CHECKBOX}}': escapeXml(buildCheckbox(isDigital,'是')+'　'+buildCheckbox(!isDigital,'否')),
-    '{{AUDIT_CHECKBOX}}': escapeXml(o.is_audit ? '■提供　□不提供' : '□提供　■不提供'),
+    '{{CREDITS_EN}}': escapeXml(syllabusCreditsEn(o.credits)), '{{HOURS_EN}}': escapeXml(syllabusHoursEn(o.credits)),   // 只有中英版範本有這兩個代碼
+    '{{DIGITAL_CHECKBOX}}': escapeXml(buildCheckbox(isDigital,L('是','Yes'))+'　'+buildCheckbox(!isDigital,L('否','No'))),
+    '{{AUDIT_CHECKBOX}}': escapeXml((o.is_audit?'■':'□')+L('提供','Open')+'　'+(o.is_audit?'□':'■')+L('不提供','Not open')),
     '{{COHORT_NOTE}}': joinBr(splitLines(d.cohort_note)), '{{PREREQUISITE_NOTE}}': joinBr(splitLines(d.prerequisite_note)),
-    '{{INTERCOLLEGIATE_CHECKBOX}}': escapeXml((d.intercollegiate_open===true?'■':'□')+'提供　'+(d.intercollegiate_open===false?'■':'□')+'不提供'),
+    '{{INTERCOLLEGIATE_CHECKBOX}}': escapeXml((d.intercollegiate_open===true?'■':'□')+L('提供','Open')+'　'+(d.intercollegiate_open===false?'■':'□')+L('不提供','Not open')),
     '{{INTERACTION_NOTE}}': joinBr(splitLines(interactionNote)),
     '{{SEMESTER_LABEL}}': escapeXml(o.semester_label || ((o.academic_year!=null&&o.semester_num!=null)?(o.academic_year+'-'+o.semester_num):'')),
-    '{{TA_YES_CHECKBOX}}': escapeXml(buildCheckbox(taNeededGeneral,'需要')),
-    '{{TA_NO_CHECKBOX}}': escapeXml(buildCheckbox(!taNeededGeneral,'不需要')),
+    '{{TA_YES_CHECKBOX}}': escapeXml(buildCheckbox(taNeededGeneral,L('需要','Yes'))),
+    '{{TA_NO_CHECKBOX}}': escapeXml(buildCheckbox(!taNeededGeneral,L('不需要','No'))),
     '{{TA_CONDITION}}': escapeXml(taNeededGeneral && taCondText ? taCondText : '_________________________________'),
     '{{OVERVIEW}}': joinBr(splitLines(d.overview_zh)), '{{OBJECTIVES}}': objectives, '{{METHODS}}': methods,
     '{{BIB_REQUIRED}}': bibReq, '{{BIB_OPTIONAL}}': bibOpt,
@@ -662,6 +700,6 @@ async function buildSyllabusDocxBlob({ o, d, isDigital, teacherRows, hasTA, temp
   zip.file('word/document.xml', xml);
 
   const blob = await zip.generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-  const fileName = `${o.semester_label}_${o.code}${o.name_zh}課程大綱.docx`;
+  const fileName = `${o.semester_label}_${o.code}${o.name_zh}課程大綱${bi ? '_中英對照' : ''}.docx`;
   return { blob, fileName };
 }
