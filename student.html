@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Student v3.51 2027-01-02 指導教授申請表改為紙本 115.01 版版面並自動帶入資料、送出申請後提示列印簽名並交至系辦；v3.50：2026-11-17 學籍狀態「註銷學籍」(deceased)比照休學擋住加退選，提示文字不提及原因；v3.49：2026-10-24 側邊欄「選課」改名「加退選」、「我的課程」改名「我的選課」(只改顯示名稱，功能不變)。前次(v3.48) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件(期中教學意見調查、停修截止期間等)改列在「本學期進行中」，與管理端一致。前次(v3.47) 休學學期在「歷年已選課程」顯示「本學期：休學」(即使沒有選課)並顯示累計休學學期數(需執行 student_status_history_self_read.sql)。前次(v3.46) 休學/退學學期的課改顯示「休學/退學」不再顯示停修；左側選單移除舊的「教材與作業」「課程討論區」(統一從「我的課程」進入，討論區由各單元的「前往討論區」進入)；「我的課程」新增「🗂 依單元／📋 全部清單」切換。前次(v3.44) TA課程管理「作業/教材列表」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，可切換回表格。前次(v3.43) 新增「🎓 我的課程」：以一門課為中心，依單元整理教材(自己看)／作業(要繳交)／討論，顯示自己的進度與全班整體完成率；舊的「教材與作業」「課程討論區」並存。需執行 schema/class_completion.sql 才會顯示全班完成率。前次(v3.42) 課程討論區只列出本學期(例如115-1)的課程，往年課程與往年助教課程不再出現。前次(v3.41) TA端影片教材不批閱，並新增助教預覽教材/影片。 前次(v3.40) TA課程管理的教材/作業修正：類型欄補上「📄 教材」「📹 影片教材」（原本顯示英文 material、video）；教材不再出現批閱按鈕前次(v3.39) 討論區目前不開放匿名(發問與回覆的匿名選項隱藏，資料庫也會擋；之後由資料庫的匿名總開關一處開放)。前次(v3.38)老師出題的討論題支援選填期限：列表與討論串顯示「還有N天／已截止」，若老師設定期限後鎖定則過期後不再接受回覆(仍可閱讀)；助教在出題的討論串可看到「還沒發表的同學」名單。前次(v3.37)新增「課程討論區」(學生與助教端)：發問、老師出題、討論串、謝謝、匿名、私下問老師，以及只有本人看得到的「我的足跡」。前次(v3.36)已完成的影片教材重新打開時，一樣會接續到當時完成的那個位置(例如90%處)，不會從0:00重新開始。前次(v3.35)修正影片教材完成後無法重複觀看的問題：達到90%完成門檻後畫面不再整個重繪(避免播放中影片被拔掉)，並解除快轉/倒轉限制，可自由重複觀看整部影片。(v3.34)新增「觀看進度持久化」 -->
+<!-- BWBC Student v3.52 2027-01-02 新增「申請更換指導教授」；v3.51：2027-01-02 指導教授申請表改為紙本 115.01 版版面並自動帶入資料、送出申請後提示列印簽名並交至系辦；v3.50：2026-11-17 學籍狀態「註銷學籍」(deceased)比照休學擋住加退選，提示文字不提及原因；v3.49：2026-10-24 側邊欄「選課」改名「加退選」、「我的課程」改名「我的選課」(只改顯示名稱，功能不變)。前次(v3.48) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件(期中教學意見調查、停修截止期間等)改列在「本學期進行中」，與管理端一致。前次(v3.47) 休學學期在「歷年已選課程」顯示「本學期：休學」(即使沒有選課)並顯示累計休學學期數(需執行 student_status_history_self_read.sql)。前次(v3.46) 休學/退學學期的課改顯示「休學/退學」不再顯示停修；左側選單移除舊的「教材與作業」「課程討論區」(統一從「我的課程」進入，討論區由各單元的「前往討論區」進入)；「我的課程」新增「🗂 依單元／📋 全部清單」切換。前次(v3.44) TA課程管理「作業/教材列表」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，可切換回表格。前次(v3.43) 新增「🎓 我的課程」：以一門課為中心，依單元整理教材(自己看)／作業(要繳交)／討論，顯示自己的進度與全班整體完成率；舊的「教材與作業」「課程討論區」並存。需執行 schema/class_completion.sql 才會顯示全班完成率。前次(v3.42) 課程討論區只列出本學期(例如115-1)的課程，往年課程與往年助教課程不再出現。前次(v3.41) TA端影片教材不批閱，並新增助教預覽教材/影片。 前次(v3.40) TA課程管理的教材/作業修正：類型欄補上「📄 教材」「📹 影片教材」（原本顯示英文 material、video）；教材不再出現批閱按鈕前次(v3.39) 討論區目前不開放匿名(發問與回覆的匿名選項隱藏，資料庫也會擋；之後由資料庫的匿名總開關一處開放)。前次(v3.38)老師出題的討論題支援選填期限：列表與討論串顯示「還有N天／已截止」，若老師設定期限後鎖定則過期後不再接受回覆(仍可閱讀)；助教在出題的討論串可看到「還沒發表的同學」名單。前次(v3.37)新增「課程討論區」(學生與助教端)：發問、老師出題、討論串、謝謝、匿名、私下問老師，以及只有本人看得到的「我的足跡」。前次(v3.36)已完成的影片教材重新打開時，一樣會接續到當時完成的那個位置(例如90%處)，不會從0:00重新開始。前次(v3.35)修正影片教材完成後無法重複觀看的問題：達到90%完成門檻後畫面不再整個重繪(避免播放中影片被拔掉)，並解除快轉/倒轉限制，可自由重複觀看整部影片。(v3.34)新增「觀看進度持久化」 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -854,6 +854,12 @@ function resolveReqType(baseReqType, overrides, cohort) {
    2. 側邊欄 #app-version-label-s 顯示的文字
    從 v2.5 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG_S = [
+  {
+    version: 'v3.52', date: '2027-01-02',
+    items: [
+      '畢業論文新增「🔄 申請更換指導教授」：填新的指導教授與更換原因，列印申請表簽名後交至系辦；核准前仍以原指導教授為準'
+    ]
+  },
   {
     version: 'v3.51', date: '2027-01-02',
     items: [
@@ -5883,6 +5889,7 @@ async function loadThesisView() {
         if (advisors.some(a => a.status==='申請中'))
           html += `<div style="background:#FFF8E1;border:1px solid #F0C419;border-radius:8px;padding:10px 14px;font-size:13px;color:#8A6D00;margin-top:12px;line-height:1.8">📄 <b>下一步：</b>按下方按鈕列印申請表，親自簽名並請老師填寫意見、簽名後，交至系辦。系辦收到紙本後才會核准。</div>`;
         html += `<button onclick="printAdvisorForm()" style="margin-top:14px;padding:8px 16px;border-radius:8px;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:13px">🖨 列印指導教授申請單</button>`;
+        html += await advisorChangeBlock(prog, advisors);
       } else {
         // 檢查是否有待審核
         const { data:pending } = await sb.from('thesis_pending_reviews')
@@ -5973,10 +5980,36 @@ async function loadThesisView() {
   }
 }
 
+/* ════ v3.52 更換指導教授 ════
+   申請內容只存在待審核（advisor_change），核准後才由行政端更換 thesis_advisors，
+   所以審核期間指導教授、操行導師都維持原本的 */
+async function advisorChangeBlock(prog, advisors) {
+  if (advisors.some(a => a.status==='申請中') || (prog.stage||0) >= 4) return ''; // 第一次申請還沒核准、或論文已完成，不開放更換
+  const { data, error } = await sb.from('thesis_pending_reviews')
+    .select('id, content, status, note').eq('thesis_id', prog.id).eq('review_type','advisor_change')
+    .order('requested_at',{ascending:false}).limit(1);
+  if (error) { console.warn('advisorChangeBlock:', error); return ''; }
+  const last = data?.[0], txt = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const btn = label => `<button onclick="openAdvisorForm(true)" style="margin-top:14px;margin-left:8px;padding:8px 16px;border-radius:8px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);cursor:pointer;font-size:13px">${label}</button>`;
+  if (last?.status==='pending') {
+    return `<div style="background:#FFF8E1;border:1px solid #F0C419;border-radius:8px;padding:12px 14px;font-size:13px;color:#8A6D00;margin-top:14px;line-height:1.8">
+      ⏳ <b>更換指導教授申請審核中</b>：改為 ${txt((last.content?.advisors||[]).join('、'))}<br>
+      📄 <b>下一步：</b>列印申請表，親自簽名並請新的指導教授填寫意見、簽名後，交至系辦。核准前仍以上方的指導教授為準。<br>
+      <button onclick="printAdvisorForm('${last.id}')" style="margin-top:8px;padding:8px 16px;border-radius:8px;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:13px">🖨 列印更換指導教授申請單</button></div>`;
+  }
+  if (last?.status==='rejected') {
+    return `${btn('🔄 重新申請更換指導教授')}<div style="background:#FEECEC;border:1px solid #F5C0C0;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:13px;color:#C62828;line-height:1.7">
+      ⚠️ 您的更換指導教授申請已被退回${last.note?`<br><span style="color:var(--ink2)">退回原因：${txt(last.note)}</span>`:''}</div>`;
+  }
+  return btn('🔄 申請更換指導教授');
+}
+
 /* ════ 批次B：申請指導教授 ════ */
 let _allTeachers = [];
 
-async function openAdvisorForm() {
+// isChange＝true：更換指導教授
+async function openAdvisorForm(isChange) {
+  isChange = isChange === true;
   try {
     if (!_allTeachers.length) {
       const { data:ts } = await sb.from('teachers').select('id,name_zh').order('name_zh');
@@ -5990,7 +6023,7 @@ async function openAdvisorForm() {
     if (prog) {
       const { data:rejected } = await sb.from('thesis_pending_reviews')
         .select('content').eq('thesis_id', prog.id)
-        .eq('review_type','advisor_apply').eq('status','rejected')
+        .eq('review_type', isChange ? 'advisor_change' : 'advisor_apply').eq('status','rejected')
         .order('reviewed_at',{ascending:false}).limit(1);
       if (rejected?.length) {
         const c = rejected[0].content || {};
@@ -6012,7 +6045,19 @@ async function openAdvisorForm() {
 
     const optsFor = (selId) => _allTeachers.map(t=>`<option value="${t.id}"${t.id===selId?' selected':''}>${t.name_zh}</option>`).join('');
 
-    const html = `
+    // 更換：先列出目前的指導教授，並要填更換原因
+    let changeTop = '', changeReason = '';
+    if (isChange) {
+      const { data: cur, error } = await sb.from('thesis_advisors').select('advisor_role, teachers(name_zh)')
+        .eq('thesis_id', prog.id).eq('is_active', true).order('sort_order');
+      if (error) throw error;
+      changeTop = `<div style="margin-bottom:14px;padding:10px 12px;background:#F4F6FA;border-radius:8px;font-size:13px;line-height:1.8">目前：${(cur||[]).map(a=>`${a.teachers?.name_zh||''}（${a.advisor_role==='main'?'主':'協同'}）`).join('、')}<br>
+        請填<b>更換後的完整名單</b>。協同指導教授若要保留，也請一併選取。</div>`;
+      changeReason = `<div style="margin-bottom:14px"><label style="font-size:13px;color:var(--ink3);display:block;margin-bottom:4px">更換原因<span style="color:var(--red)">*</span></label>
+        <textarea id="adv-reason" rows="2" style="width:100%;padding:8px;border:1px solid var(--cr2);border-radius:6px;font-size:14px;resize:vertical"></textarea></div>`;
+    }
+
+    const html = changeTop + `
       <div style="margin-bottom:14px"><label style="font-size:13px;color:var(--ink3);display:block;margin-bottom:4px">指導教授（主）<span style="color:var(--red)">*</span></label>
         <select id="adv-main" style="width:100%;padding:8px;border:1px solid var(--cr2);border-radius:6px;font-size:14px"><option value="">請選擇</option>${optsFor(mainId)}</select></div>
       <div style="margin-bottom:14px"><label style="font-size:13px;color:var(--ink3);display:block;margin-bottom:4px">協同指導教授（選填，最多2位）</label>
@@ -6020,12 +6065,57 @@ async function openAdvisorForm() {
         <select id="adv-co2" style="width:100%;padding:8px;border:1px solid var(--cr2);border-radius:6px;font-size:14px"><option value="">無</option>${optsFor(co2Id)}</select></div>
       <div style="margin-bottom:14px"><label style="font-size:13px;color:var(--ink3);display:block;margin-bottom:4px">論文研究方向／題目<span style="color:var(--red)">*</span></label>
         <textarea id="adv-dir" rows="3" style="width:100%;padding:8px;border:1px solid var(--cr2);border-radius:6px;font-size:14px;resize:vertical" placeholder="請簡述論文研究方向或暫定題目">${prefill.direction.replace(/</g,'&lt;')}</textarea></div>
+      ${changeReason}
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button onclick="closeThModal()" style="padding:9px 18px;border-radius:8px;background:var(--cr2);color:var(--ink2);border:none;cursor:pointer">取消</button>
-        <button onclick="submitAdvisor()" style="padding:9px 18px;border-radius:8px;background:var(--navy);color:#fff;border:none;cursor:pointer">送出申請</button></div>`;
-    openThModal('申請指導教授', html);
+        <button onclick="${isChange ? 'submitAdvisorChange(this)' : 'submitAdvisor()'}" style="padding:9px 18px;border-radius:8px;background:var(--navy);color:#fff;border:none;cursor:pointer">送出申請</button></div>`;
+    openThModal(isChange ? '申請更換指導教授' : '申請指導教授', html);
   } catch(e) {
     showToast('開啟表單失敗：'+e.message,'error');
+  }
+}
+
+async function submitAdvisorChange(btn) {
+  const mainId = document.getElementById('adv-main').value;
+  const co = [document.getElementById('adv-co1').value, document.getElementById('adv-co2').value].filter(Boolean);
+  const dir = document.getElementById('adv-dir').value.trim();
+  const reason = document.getElementById('adv-reason').value.trim();
+  if (!mainId) { showToast('請選擇指導教授（主）','error'); return; }
+  if (!dir) { showToast('請填寫論文研究方向／題目','error'); return; }
+  if (!reason) { showToast('請填寫更換原因','error'); return; }
+  if (co.includes(mainId) || (co.length===2 && co[0]===co[1])) { showToast('教授不可重複選擇','error'); return; }
+
+  btn.disabled = true;
+  try {
+    const { data:prog, error:e1 } = await sb.from('thesis_progress').select('id').eq('student_id', ME.id).maybeSingle();
+    if (e1) throw e1;
+    const { data:cur, error:e2 } = await sb.from('thesis_advisors').select('teacher_id, advisor_role, teachers(name_zh)')
+      .eq('thesis_id', prog.id).eq('is_active', true).order('sort_order');
+    if (e2) throw e2;
+    const curMain = cur.find(a=>a.advisor_role==='main')?.teacher_id;
+    const curCo = cur.filter(a=>a.advisor_role!=='main').map(a=>a.teacher_id);
+    if (curMain===mainId && curCo.length===co.length && co.every(x=>curCo.includes(x))) {
+      btn.disabled = false; showToast('選擇的教授和目前相同，不需要更換','error'); return;
+    }
+    const { data:dup, error:e3 } = await sb.from('thesis_pending_reviews').select('id')
+      .eq('thesis_id', prog.id).eq('review_type','advisor_change').eq('status','pending');
+    if (e3) throw e3;
+    if (dup?.length) { closeThModal(); showToast('已有審核中的更換申請','error'); loadThesisView(); return; }
+
+    const nameOf = id => _allTeachers.find(t=>t.id===id)?.name_zh || '';
+    const { error } = await sb.from('thesis_pending_reviews').insert({
+      thesis_id: prog.id, student_id: ME.id, review_type:'advisor_change', status:'pending',
+      content: { main_id: mainId, co_ids: co, advisors: [mainId, ...co].map(nameOf),
+                 old_advisors: cur.map(a=>a.teachers?.name_zh||''), direction: dir, reason }
+    });
+    if (error) throw error;
+    closeThModal();
+    showToast('✅ 申請已送出。請列印申請表，簽名後交至系辦');
+    loadThesisView();
+  } catch(e) {
+    btn.disabled = false;
+    showToast('送出失敗：'+e.message,'error');
+    console.warn('submitAdvisorChange:', e);
   }
 }
 
@@ -6145,7 +6235,8 @@ async function submitTitleChange(isChange) {
 
 /* ════ 列印指導教授申請單（A4）════ */
 // 版面依紙本「碩士班研究生指導教授申請表」115.01 版；每位指導教授（主、協同）各一張
-async function printAdvisorForm() {
+// reviewId：更換指導教授的申請，改印申請中的新教授
+async function printAdvisorForm(reviewId) {
   // 先開視窗再讀資料，避免被瀏覽器當成彈出式廣告擋下
   const w = window.open('', '_blank');
   if (!w) { showToast('瀏覽器擋住了列印視窗，請允許彈出式視窗後再試','error'); return; }
@@ -6160,9 +6251,21 @@ async function printAdvisorForm() {
     if (e2) throw e2;
     if (!advisors?.length) { w.close(); showToast('尚未申請指導教授','error'); return; }
 
+    let printList = advisors, topic = prog.research_direction, changeNote = '';
+    if (reviewId) {
+      const { data:rv, error:e3 } = await sb.from('thesis_pending_reviews').select('content').eq('id', reviewId).maybeSingle();
+      if (e3 || !rv) throw (e3 || new Error('查無申請資料'));
+      const c = rv.content || {}, ids = [c.main_id, ...(c.co_ids||[])];
+      const { data:ts, error:e4 } = await sb.from('teachers').select('id,name_zh,title,affiliation,cert_no').in('id', ids);
+      if (e4) throw e4;
+      printList = ids.map((id,i) => ({ advisor_role: i ? 'co' : 'main', teachers: (ts||[]).find(t=>t.id===id) }));
+      topic = c.direction;
+      changeNote = `更換指導教授（原：${(c.old_advisors||[]).join('、')}）　原因：${c.reason||''}`;
+    }
+
     const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const box = on => on ? '☑' : '☐';
-    const list = [...advisors].sort((x,y) => (x.advisor_role==='main'?0:1) - (y.advisor_role==='main'?0:1));
+    const list = [...printList].sort((x,y) => (x.advisor_role==='main'?0:1) - (y.advisor_role==='main'?0:1));
     const sign = label => `<div class="sign">${label}<span class="line"></span><span class="date">　　年　　月　　日</span></div>`;
 
     const pages = list.map(a => {
@@ -6170,11 +6273,12 @@ async function printAdvisorForm() {
       return `<section>
         <h1>福智學校財團法人福智佛教學院　佛法應用研究所</h1>
         <h2>碩士班研究生指導教授申請表</h2>
+        ${changeNote ? `<div class="chg">${h(changeNote)}</div>` : ''}
         <h3>一、學生基本資料</h3>
         <table><colgroup><col style="width:15%"><col style="width:20%"><col style="width:13%"><col style="width:19%"><col style="width:13%"><col style="width:20%"></colgroup>
           <tr><th>姓　　名</th><td>${h(ME.name_zh)}</td><th>學　　號</th><td>${h(ME.student_code)}</td><th>性　　別</th><td>${box(ME.gender==='M')}男　${box(ME.gender==='F')}女</td></tr>
           <tr><th>通訊地址</th><td colspan="3">${h(ME.address)}</td><th>行動電話</th><td>${h(ME.phone)}</td></tr>
-          <tr><th>研究主題</th><td colspan="5" class="topic">${h(prog.research_direction).replace(/\n/g,'<br>')}</td></tr>
+          <tr><th>研究主題</th><td colspan="5" class="topic">${h(topic).replace(/\n/g,'<br>')}</td></tr>
         </table>
         ${sign('申請人簽名')}
         <h3>二、${role}資料及意見</h3>
@@ -6198,6 +6302,7 @@ async function printAdvisorForm() {
       section:last-child { page-break-after:auto; }
       h1 { text-align:center; font-size:22px; font-weight:normal; letter-spacing:1px; margin:0 0 8px; }
       h2 { text-align:center; font-size:19px; font-weight:normal; letter-spacing:2px; margin:0 0 14px; }
+      .chg { font-size:14px; margin:0 0 12px; line-height:1.5; overflow-wrap:anywhere; }
       h3 { font-size:17px; font-weight:normal; margin:0 0 6px; }
       table { width:100%; border-collapse:collapse; table-layout:fixed; border:2px solid #000; }
       th, td { border:1px solid #000; padding:9px 8px; font-weight:normal; vertical-align:middle; line-height:1.5; overflow-wrap:anywhere; }
