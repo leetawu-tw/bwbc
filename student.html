@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Student v3.50 2026-11-17 學籍狀態「註銷學籍」(deceased)比照休學擋住加退選，提示文字不提及原因；v3.49：2026-10-24 側邊欄「選課」改名「加退選」、「我的課程」改名「我的選課」(只改顯示名稱，功能不變)。前次(v3.48) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件(期中教學意見調查、停修截止期間等)改列在「本學期進行中」，與管理端一致。前次(v3.47) 休學學期在「歷年已選課程」顯示「本學期：休學」(即使沒有選課)並顯示累計休學學期數(需執行 student_status_history_self_read.sql)。前次(v3.46) 休學/退學學期的課改顯示「休學/退學」不再顯示停修；左側選單移除舊的「教材與作業」「課程討論區」(統一從「我的課程」進入，討論區由各單元的「前往討論區」進入)；「我的課程」新增「🗂 依單元／📋 全部清單」切換。前次(v3.44) TA課程管理「作業/教材列表」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，可切換回表格。前次(v3.43) 新增「🎓 我的課程」：以一門課為中心，依單元整理教材(自己看)／作業(要繳交)／討論，顯示自己的進度與全班整體完成率；舊的「教材與作業」「課程討論區」並存。需執行 schema/class_completion.sql 才會顯示全班完成率。前次(v3.42) 課程討論區只列出本學期(例如115-1)的課程，往年課程與往年助教課程不再出現。前次(v3.41) TA端影片教材不批閱，並新增助教預覽教材/影片。 前次(v3.40) TA課程管理的教材/作業修正：類型欄補上「📄 教材」「📹 影片教材」（原本顯示英文 material、video）；教材不再出現批閱按鈕前次(v3.39) 討論區目前不開放匿名(發問與回覆的匿名選項隱藏，資料庫也會擋；之後由資料庫的匿名總開關一處開放)。前次(v3.38)老師出題的討論題支援選填期限：列表與討論串顯示「還有N天／已截止」，若老師設定期限後鎖定則過期後不再接受回覆(仍可閱讀)；助教在出題的討論串可看到「還沒發表的同學」名單。前次(v3.37)新增「課程討論區」(學生與助教端)：發問、老師出題、討論串、謝謝、匿名、私下問老師，以及只有本人看得到的「我的足跡」。前次(v3.36)已完成的影片教材重新打開時，一樣會接續到當時完成的那個位置(例如90%處)，不會從0:00重新開始。前次(v3.35)修正影片教材完成後無法重複觀看的問題：達到90%完成門檻後畫面不再整個重繪(避免播放中影片被拔掉)，並解除快轉/倒轉限制，可自由重複觀看整部影片。(v3.34)新增「觀看進度持久化」 -->
+<!-- BWBC Student v3.51 2027-01-02 指導教授申請表改為紙本 115.01 版版面並自動帶入資料、送出申請後提示列印簽名並交至系辦；v3.50：2026-11-17 學籍狀態「註銷學籍」(deceased)比照休學擋住加退選，提示文字不提及原因；v3.49：2026-10-24 側邊欄「選課」改名「加退選」、「我的課程」改名「我的選課」(只改顯示名稱，功能不變)。前次(v3.48) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件(期中教學意見調查、停修截止期間等)改列在「本學期進行中」，與管理端一致。前次(v3.47) 休學學期在「歷年已選課程」顯示「本學期：休學」(即使沒有選課)並顯示累計休學學期數(需執行 student_status_history_self_read.sql)。前次(v3.46) 休學/退學學期的課改顯示「休學/退學」不再顯示停修；左側選單移除舊的「教材與作業」「課程討論區」(統一從「我的課程」進入，討論區由各單元的「前往討論區」進入)；「我的課程」新增「🗂 依單元／📋 全部清單」切換。前次(v3.44) TA課程管理「作業/教材列表」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，可切換回表格。前次(v3.43) 新增「🎓 我的課程」：以一門課為中心，依單元整理教材(自己看)／作業(要繳交)／討論，顯示自己的進度與全班整體完成率；舊的「教材與作業」「課程討論區」並存。需執行 schema/class_completion.sql 才會顯示全班完成率。前次(v3.42) 課程討論區只列出本學期(例如115-1)的課程，往年課程與往年助教課程不再出現。前次(v3.41) TA端影片教材不批閱，並新增助教預覽教材/影片。 前次(v3.40) TA課程管理的教材/作業修正：類型欄補上「📄 教材」「📹 影片教材」（原本顯示英文 material、video）；教材不再出現批閱按鈕前次(v3.39) 討論區目前不開放匿名(發問與回覆的匿名選項隱藏，資料庫也會擋；之後由資料庫的匿名總開關一處開放)。前次(v3.38)老師出題的討論題支援選填期限：列表與討論串顯示「還有N天／已截止」，若老師設定期限後鎖定則過期後不再接受回覆(仍可閱讀)；助教在出題的討論串可看到「還沒發表的同學」名單。前次(v3.37)新增「課程討論區」(學生與助教端)：發問、老師出題、討論串、謝謝、匿名、私下問老師，以及只有本人看得到的「我的足跡」。前次(v3.36)已完成的影片教材重新打開時，一樣會接續到當時完成的那個位置(例如90%處)，不會從0:00重新開始。前次(v3.35)修正影片教材完成後無法重複觀看的問題：達到90%完成門檻後畫面不再整個重繪(避免播放中影片被拔掉)，並解除快轉/倒轉限制，可自由重複觀看整部影片。(v3.34)新增「觀看進度持久化」 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -854,6 +854,13 @@ function resolveReqType(baseReqType, overrides, cohort) {
    2. 側邊欄 #app-version-label-s 顯示的文字
    從 v2.5 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG_S = [
+  {
+    version: 'v3.51', date: '2027-01-02',
+    items: [
+      '指導教授申請表改為正式的 115.01 版版面，自動帶入學生與指導教授資料；有協同指導教授時，每位各印一張',
+      '送出指導教授申請後，提示列印申請表、請老師簽名後交至系辦'
+    ]
+  },
   {
     version: 'v3.49', date: '2026-10-24',
     items: [
@@ -5873,6 +5880,8 @@ async function loadThesisView() {
         });
         if (prog.research_direction)
           html += `<div style="font-size:13px;color:var(--ink2);margin-top:10px"><span style="color:var(--ink3)">研究方向／題目：</span>${prog.research_direction}</div>`;
+        if (advisors.some(a => a.status==='申請中'))
+          html += `<div style="background:#FFF8E1;border:1px solid #F0C419;border-radius:8px;padding:10px 14px;font-size:13px;color:#8A6D00;margin-top:12px;line-height:1.8">📄 <b>下一步：</b>按下方按鈕列印申請表，親自簽名並請老師填寫意見、簽名後，交至系辦。系辦收到紙本後才會核准。</div>`;
         html += `<button onclick="printAdvisorForm()" style="margin-top:14px;padding:8px 16px;border-radius:8px;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:13px">🖨 列印指導教授申請單</button>`;
       } else {
         // 檢查是否有待審核
@@ -6061,7 +6070,7 @@ async function submitAdvisor() {
     });
 
     closeThModal();
-    showToast('✅ 申請已送出，等待行政審核');
+    showToast('✅ 申請已送出。請列印申請表，老師簽名後交至系辦');
     loadThesisView();
   } catch(e) {
     showToast('送出失敗：'+e.message,'error');
@@ -6135,55 +6144,77 @@ async function submitTitleChange(isChange) {
 }
 
 /* ════ 列印指導教授申請單（A4）════ */
+// 版面依紙本「碩士班研究生指導教授申請表」115.01 版；每位指導教授（主、協同）各一張
 async function printAdvisorForm() {
+  // 先開視窗再讀資料，避免被瀏覽器當成彈出式廣告擋下
+  const w = window.open('', '_blank');
+  if (!w) { showToast('瀏覽器擋住了列印視窗，請允許彈出式視窗後再試','error'); return; }
   try {
-    const { data:prog } = await sb.from('thesis_progress')
+    const { data:prog, error:e1 } = await sb.from('thesis_progress')
       .select('id, research_direction').eq('student_id', ME.id).maybeSingle();
-    if (!prog) { showToast('查無論文資料','error'); return; }
-
-    const { data:advisors } = await sb.from('thesis_advisors')
-      .select('advisor_role, teachers(name_zh)').eq('thesis_id', prog.id)
+    if (e1) throw e1;
+    if (!prog) { w.close(); showToast('查無論文資料','error'); return; }
+    const { data:advisors, error:e2 } = await sb.from('thesis_advisors')
+      .select('advisor_role, teachers(name_zh,title,affiliation,cert_no)').eq('thesis_id', prog.id)
       .eq('is_active', true).order('sort_order');
-    const main = (advisors||[]).find(a=>a.advisor_role==='main');
-    const cos  = (advisors||[]).filter(a=>a.advisor_role==='co');
+    if (e2) throw e2;
+    if (!advisors?.length) { w.close(); showToast('尚未申請指導教授','error'); return; }
 
-    const today = new Date();
-    const dateStr = `${today.getFullYear()-1911}/${today.getMonth()+1}/${today.getDate()}`;
-    const dir = (prog.research_direction||'').replace(/</g,'&lt;');
+    const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const box = on => on ? '☑' : '☐';
+    const list = [...advisors].sort((x,y) => (x.advisor_role==='main'?0:1) - (y.advisor_role==='main'?0:1));
+    const sign = label => `<div class="sign">${label}<span class="line"></span><span class="date">　　年　　月　　日</span></div>`;
 
-    const w = window.open('', '_blank');
-    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>指導教授申請表</title>
-    <style>
-      @page { size:A4; margin:2cm; }
-      body { font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif; color:#222; line-height:1.9; }
-      h1 { text-align:center; font-size:20px; margin:0 0 4px }
-      h2 { text-align:center; font-size:16px; font-weight:normal; margin:0 0 24px; color:#555 }
-      table { width:100%; border-collapse:collapse; }
-      td { padding:12px 8px; border-bottom:1px solid #ccc; font-size:14px; vertical-align:top }
-      .label { color:#666; width:130px }
-      .line { border-bottom:1px solid #888; display:inline-block; min-width:120px }
-      .box { width:14px;height:14px;border:1px solid #888;display:inline-block;vertical-align:middle;margin-right:4px }
-      .sign { padding:18px 8px }
-    </style></head><body>
-      <h1>福智佛教學院 佛法應用研究所</h1>
-      <h2>碩士論文指導教授申請表</h2>
-      <table>
-        <tr><td class="label">學號</td><td>${ME.student_code}</td><td class="label">姓名</td><td>${ME.name_zh}</td></tr>
-        <tr><td class="label">年級</td><td>${ME.cohort}級</td><td class="label">申請日期</td><td>${dateStr}</td></tr>
-        <tr><td class="label">指導教授（主）</td><td colspan="3">${main?.teachers?.name_zh||'＿＿＿＿＿＿'}　　簽章：<span class="line"></span></td></tr>
-        <tr><td class="label">協同指導教授</td><td colspan="3">${cos[0]?.teachers?.name_zh||'＿＿＿＿＿＿'}　　簽章：<span class="line"></span></td></tr>
-        <tr><td class="label">協同指導教授</td><td colspan="3">${cos[1]?.teachers?.name_zh||'＿＿＿＿＿＿'}　　簽章：<span class="line"></span></td></tr>
-        <tr><td class="label">論文研究方向／題目</td><td colspan="3" style="padding-bottom:50px">${dir}</td></tr>
-        <tr><td class="label">指導教授意見</td><td colspan="3" style="padding-bottom:45px"></td></tr>
-        <tr><td colspan="4"><span class="box"></span>同意指導　　　<span class="box"></span>需修正</td></tr>
-        <tr><td class="sign" colspan="4">所長核章：<span class="line"></span>　　日期：＿＿＿/＿＿/＿＿</td></tr>
-        <tr><td class="sign" colspan="4">教育處助理：<span class="line"></span>　日期：＿＿＿/＿＿/＿＿</td></tr>
-        <tr><td class="sign" colspan="4">教育長核章：<span class="line"></span>　日期：＿＿＿/＿＿/＿＿</td></tr>
-      </table>
-    </bo`+`dy></ht`+`ml>`);
+    const pages = list.map(a => {
+      const t = a.teachers || {}, role = a.advisor_role==='main' ? '指導教授' : '協同指導教授';
+      return `<section>
+        <h1>福智學校財團法人福智佛教學院　佛法應用研究所</h1>
+        <h2>碩士班研究生指導教授申請表</h2>
+        <h3>一、學生基本資料</h3>
+        <table><colgroup><col style="width:15%"><col style="width:20%"><col style="width:13%"><col style="width:19%"><col style="width:13%"><col style="width:20%"></colgroup>
+          <tr><th>姓　　名</th><td>${h(ME.name_zh)}</td><th>學　　號</th><td>${h(ME.student_code)}</td><th>性　　別</th><td>${box(ME.gender==='M')}男　${box(ME.gender==='F')}女</td></tr>
+          <tr><th>通訊地址</th><td colspan="3">${h(ME.address)}</td><th>行動電話</th><td>${h(ME.phone)}</td></tr>
+          <tr><th>研究主題</th><td colspan="5" class="topic">${h(prog.research_direction).replace(/\n/g,'<br>')}</td></tr>
+        </table>
+        ${sign('申請人簽名')}
+        <h3>二、${role}資料及意見</h3>
+        <table><colgroup><col style="width:15%"><col style="width:25%"><col style="width:10%"><col style="width:22%"><col style="width:10%"><col style="width:18%"></colgroup>
+          <tr><th>服務單位</th><td>${h(t.affiliation)}</td><th>職　稱</th><td>${h(t.title)}</td><th>姓　名</th><td>${h(t.name_zh)}</td></tr>
+          <tr><th>教師證證號</th><td>${h(t.cert_no==='無' ? '' : t.cert_no)}</td><th>電　話</th><td colspan="3"></td></tr>
+          <tr><th>意　　見</th><td colspan="5" class="opinion"></td></tr>
+        </table>
+        ${sign(role+'簽名')}
+        <table class="seal"><tr><td>系所助理</td><td>所長</td><td>教育處承辦</td><td>教育長</td></tr></table>
+        <div class="ver">115.01 版</div>
+      </section>`;
+    }).join('');
+
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>指導教授申請表_${h(ME.student_code)}${h(ME.name_zh)}</title>
+    <sty`+`le>
+      @page { size:A4 portrait; margin:0; } /* 邊界設 0：瀏覽器就不會印出日期、標題、網址、頁碼；留白改由 section 的 padding 提供 */
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:'標楷體','DFKai-SB','BiauKai','Kaiti TC',serif; color:#000; font-size:15px; }
+      section { position:relative; height:296mm; padding:18mm 17mm 12mm; overflow:hidden; page-break-after:always; }
+      section:last-child { page-break-after:auto; }
+      h1 { text-align:center; font-size:22px; font-weight:normal; letter-spacing:1px; margin:0 0 8px; }
+      h2 { text-align:center; font-size:19px; font-weight:normal; letter-spacing:2px; margin:0 0 14px; }
+      h3 { font-size:17px; font-weight:normal; margin:0 0 6px; }
+      table { width:100%; border-collapse:collapse; table-layout:fixed; border:2px solid #000; }
+      th, td { border:1px solid #000; padding:9px 8px; font-weight:normal; vertical-align:middle; line-height:1.5; overflow-wrap:anywhere; }
+      th { text-align:center; white-space:nowrap; padding:9px 2px; }
+      .topic { height:96px; }
+      .opinion { height:110px; }
+      .sign { text-align:right; margin:22px 0 26px; font-size:16px; }
+      .line { display:inline-block; width:170px; border-bottom:1px solid #000; margin:0 10px 0 6px; }
+      .date { white-space:nowrap; }
+      .seal { margin-top:30px; border-width:1px; }
+      .seal td { height:150px; vertical-align:top; width:25%; }
+      .ver { position:absolute; right:17mm; bottom:12mm; font-size:12px; }
+    </sty`+`le></he`+`ad><bo`+`dy>${pages}</bo`+`dy></ht`+`ml>`);
     w.document.close();
     setTimeout(()=>w.print(), 400);
   } catch(e) {
+    w.close();
     showToast('列印失敗：'+e.message,'error');
     console.warn('printAdvisorForm:', e);
   }
