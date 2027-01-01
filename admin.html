@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.121 2027-01-02 儀表板開課數排除已停開課程；v10.120：2027-01-02 待審核新增「更換指導教授」；v10.119：2027-01-01 論文申請核准時可填核准日期與備註、核准順序不再影響論文階段；v10.118：2027-01-01 操行導師自動更新（核准指導教授後同步、產生／更新名單會更新尚未送出的導師）、同年級共同導師任一位可填（需先執行 操行共同導師_權限設定.sql）；v10.117：2027-01-01 儀表板新增「待審核」卡片（指導教授申請、論文題目、TA 申請、教室借用），點一下直接到審核畫面；v10.116：2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v10.115：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v10.114：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 teacher.html 共用；新增開課偵測本學期已開課／已停開；v10.113：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 teacher.html 共用；v10.112：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 teacher.html 共用；v10.111：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 teacher.html 共用（需一併部署 syllabus-core.js）；v10.110：2026-12-28 全系統勾選符號統一為 ■/□；v10.109：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」，匯入改讀新版勾選格式並修正多處換行；成績登錄（評分老師指定／全部套用預設／成績狀態）與衝堂偵測排除已停開課程；v10.108：2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.124 2027-01-02 數位課程／隨班附讀改為每學期各自設定（存在開課記錄），課程資料庫保留預設值並新增校際選課預設值（需先執行 數位課程_隨班附讀_改為每學期.sql）；v10.123：2027-01-02 TA配對頁上方新增本學期摘要（需要／不需要／尚未填寫TA，尚未填寫可展開清單）；v10.122：2027-01-02 TA配對切換學期時畫面被舊學期蓋回的問題修正、標題標出學期；v10.121：2027-01-02 儀表板開課數排除已停開課程；v10.120：2027-01-02 待審核新增「更換指導教授」；v10.119：2027-01-01 論文申請核准時可填核准日期與備註、核准順序不再影響論文階段；v10.118：2027-01-01 操行導師自動更新（核准指導教授後同步、產生／更新名單會更新尚未送出的導師）、同年級共同導師任一位可填（需先執行 操行共同導師_權限設定.sql）；v10.117：2027-01-01 儀表板新增「待審核」卡片（指導教授申請、論文題目、TA 申請、教室借用），點一下直接到審核畫面；v10.116：2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v10.115：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v10.114：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 teacher.html 共用；新增開課偵測本學期已開課／已停開；v10.113：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 teacher.html 共用；v10.112：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 teacher.html 共用；v10.111：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 teacher.html 共用（需一併部署 syllabus-core.js）；v10.110：2026-12-28 全系統勾選符號統一為 ■/□；v10.109：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」，匯入改讀新版勾選格式並修正多處換行；成績登錄（評分老師指定／全部套用預設／成績狀態）與衝堂偵測排除已停開課程；v10.108：2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -3783,12 +3783,19 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
           <input type="checkbox" id="cm2-cycling" style="width:15px;height:15px;cursor:pointer"><span>🔁 循環開課</span>
         </label>
         <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
-          <input type="checkbox" id="cm2-digital" style="width:15px;height:15px;cursor:pointer"><span>📱 數位課程</span>
+          <input type="checkbox" id="cm2-digital" style="width:15px;height:15px;cursor:pointer"><span>📱 數位課程（預設）</span>
         </label>
         <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
-          <input type="checkbox" id="cm2-audit" style="width:15px;height:15px;cursor:pointer"><span>🎓 隨班附讀</span>
+          <input type="checkbox" id="cm2-audit" style="width:15px;height:15px;cursor:pointer"><span>🎓 隨班附讀（預設）</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px">
+          <span>🏫 校際選課（預設）</span>
+          <select id="cm2-intercollegiate" class="fselect" style="width:auto;padding:2px 6px;font-size:13px">
+            <option value="">未設定</option><option value="true">提供</option><option value="false">不提供</option>
+          </select>
         </label>
       </div>
+      <div style="font-size:11.5px;color:var(--ink3);margin:-4px 0 10px">※ 標「預設」的項目只在<strong>新增開課</strong>（校際選課：新建課程大綱）時帶入，之後每學期各自設定；改這裡不會影響已經開課的學期。</div>
       <div class="frow"><label class="flabel">課程說明</label><textarea class="finput" id="cm2-desc" rows="3" style="resize:vertical" placeholder="課程簡介、目標…"></textarea></div>
       <div class="frow"><label class="flabel">備註（內部）</label><input class="finput" id="cm2-notes" placeholder="內部備忘，不對外顯示"></div>
       <!-- 停用區塊（編輯時才顯示） -->
@@ -5215,9 +5222,9 @@ async function previewSurveyQuestions(surveyId) {
     let digital = [];
     if (survey?.semester_id) {
       const { data:offs } = await sb.from('course_offerings')
-        .select('id, courses(code, name_zh, is_digital)')
+        .select('id, is_digital, courses(code, name_zh)')   // v10.124：數位課程改讀開課記錄（每學期各自設定）
         .eq('semester_id', survey.semester_id).eq('is_active', true).eq('is_cancelled', false);
-      digital = (offs||[]).filter(o=>o.courses?.is_digital)
+      digital = (offs||[]).filter(o=>o.is_digital)
         .map(o=>`${o.courses.name_zh||''}${o.courses.code?'（'+o.courses.code+'）':''}`)
         .sort((a,b)=>a.localeCompare(b,'zh'));
     }
@@ -7011,7 +7018,7 @@ async function loadSyllabusBlankCourses() {
   tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--ink3)">載入中…</td></tr>';
 
   const { data: offerings, error } = await sb.from('course_offerings')
-    .select(`id, courses(code, name_zh, name_en, credits, is_digital, req_type, is_audit)`)
+    .select(`id, is_digital, is_audit, courses(code, name_zh, name_en, credits, req_type)`)   // v10.124：數位課程／隨班附讀改讀開課記錄
     .eq('semester_id', semId).eq('is_active', true).eq('is_cancelled', false).order('course_id');
   if (error) { tbody.innerHTML = `<tr><td colspan="5" style="color:var(--red);padding:16px">${error.message}</td></tr>`; return; }
 
@@ -7033,8 +7040,8 @@ async function loadSyllabusBlankCourses() {
     const pct = Math.round(score / 6 * 100);
     return {
       offering_id: o.id, code: o.courses?.code||'', name_zh: o.courses?.name_zh||'',
-      name_en: o.courses?.name_en||'', credits: o.courses?.credits, is_digital: !!o.courses?.is_digital,
-      req_type: o.courses?.req_type||'', is_audit: !!o.courses?.is_audit,
+      name_en: o.courses?.name_en||'', credits: o.courses?.credits, is_digital: !!o.is_digital,
+      req_type: o.courses?.req_type||'', is_audit: !!o.is_audit,
       pct, _checked: true,
     };
   });
@@ -7184,7 +7191,9 @@ async function buildFilledSyllabusBlob(offeringId, lang) {
   const o = OFFERINGS.find(x=>x.offering_id===offeringId);
   if (!o) return null;
   const { data: syl } = await sb.from('syllabi').select('*').eq('offering_id',offeringId).maybeSingle();
-  const d = syl || {};  // 沒有大綱資料時 d 是空物件，後面所有欄位都會是空白，剛好就是「沒填的=空白範本」
+  // 沒有大綱資料時 d 幾乎是空物件，後面所有欄位都會是空白，剛好就是「沒填的=空白範本」
+  // v10.124：校際選課帶入課程資料庫的預設值（大綱存過之後一律照大綱）
+  const d = syl || { intercollegiate_open: o.intercollegiate_default ?? null };
   const isDigital = !!o.is_digital;
 
   const [{ data: ot }, { data: staff }] = await Promise.all([
@@ -8170,7 +8179,9 @@ async function openSyllabus(offeringId, name, code) {
   const { data } = await sb.from('syllabi').select('*').eq('offering_id',offeringId).maybeSingle();
   SY.data = data || { overview_zh:'', objectives:[], methods:[], assessment:[],
     weeks:Array.from({length:16},(_,i)=>({week:i+1,title:'',teacher:'',content:'',mode:''})),
-    bibliography:{required:[],optional:[]}, notes:'', cohort_note:'', prerequisite_note:'', intercollegiate_open:null, digital_info:{} };
+    bibliography:{required:[],optional:[]}, notes:'', cohort_note:'', prerequisite_note:'',
+    intercollegiate_open: c?.intercollegiate_default ?? null,   // v10.124：還沒有大綱時，帶入課程資料庫的校際選課預設值
+    digital_info:{} };
   renderSyllabus();
   document.getElementById('sy-save-msg').textContent=data?'已有存檔':'尚未儲存';
 
@@ -9423,7 +9434,8 @@ async function editOffering(id) {
   document.getElementById('om-pattern').value=o.week_pattern||'every';
   document.getElementById('om-cohort').value=o.target_cohort||'';
   if (o.course_id) {
-    sb.from('courses').select('is_digital,is_audit').eq('id',o.course_id).single()
+    // v10.124：數位課程／隨班附讀改讀這一筆開課記錄（每學期各自設定），不再讀課程資料庫
+    sb.from('course_offerings').select('is_digital,is_audit').eq('id',id).single()
       .then(({data})=>{ if (data) { document.getElementById('om-digital').checked=data.is_digital||false; document.getElementById('om-audit').checked=data.is_audit||false; } });
   }
   const clSel=document.getElementById('om-classroom');
@@ -9619,7 +9631,10 @@ async function saveOffering() {
       time_raw:raw||null, classroom_id:clId, week_pattern:pattern,
       target_cohort:cohort?parseInt(cohort):null,
       attendance_affects_grade:document.getElementById('om-attendance-affects-grade').checked,
-      req_type_overrides: validOverrides.length ? validOverrides : null
+      req_type_overrides: validOverrides.length ? validOverrides : null,
+      // v10.124：數位課程／隨班附讀存在這學期的開課記錄（勾選框預設帶入課程資料庫的預設值）
+      is_digital:document.getElementById('om-digital').checked,
+      is_audit:document.getElementById('om-audit').checked
     };
     const { data:newRow, error }=await sb.from('course_offerings').insert(payload).select('id').single();
     if (error) {
@@ -9627,8 +9642,6 @@ async function saveOffering() {
       if (error.code==='23505') { showToast('❌ 這門課本學期已經有開課記錄（可能是已停開的），請勾「顯示已停開」找到它，用「▶ 恢復開課」或「編輯」','error'); return; }
       showToast('❌ 新增失敗：'+error.message,'error'); return;
     }
-    // 更新 is_digital/is_audit
-    await sb.from('courses').update({is_digital:document.getElementById('om-digital').checked,is_audit:document.getElementById('om-audit').checked}).eq('id',courseId);
     // 新增教師
     if (currentOfferingTeachers.length>0) {
       await sb.from('offering_teachers').insert(currentOfferingTeachers.map((t,i)=>({offering_id:newRow.id,teacher_id:t.teacher_id,role:t.role,weeks:t.weeks||null,sort_order:i+1})));
@@ -9648,13 +9661,12 @@ async function saveOffering() {
       time_raw:raw||null, classroom_id:clId, week_pattern:pattern,
       target_cohort: cohort ? parseInt(cohort) : null,
       attendance_affects_grade:document.getElementById('om-attendance-affects-grade').checked,
-      req_type_overrides: validOverrides.length ? validOverrides : null
+      req_type_overrides: validOverrides.length ? validOverrides : null,
+      // v10.124：只改這學期，不再寫回課程資料庫（改了才不會影響其他學期）
+      is_digital:document.getElementById('om-digital').checked,
+      is_audit:document.getElementById('om-audit').checked
     }).eq('id',id);
     if (error) { showToast('❌ 儲存失敗：'+error.message,'error'); return; }
-    const courseId=OFFERINGS.find(o=>o.offering_id===id)?.course_id;
-    if (courseId) {
-      await sb.from('courses').update({is_digital:document.getElementById('om-digital').checked,is_audit:document.getElementById('om-audit').checked}).eq('id',courseId);
-    }
     await sb.from('offering_teachers').delete().eq('offering_id',id);
     if (currentOfferingTeachers.length>0) {
       await sb.from('offering_teachers').insert(currentOfferingTeachers.map((t,i)=>({offering_id:id,teacher_id:t.teacher_id,role:t.role,weeks:t.weeks||null,sort_order:i+1})));
@@ -9757,6 +9769,7 @@ function onCourseSelect() {
   if (!c) return;
   document.getElementById('om-code').value=c.code||'';
   document.getElementById('om-name').value=c.name_zh||'';
+  // v10.124：新增開課時帶入課程資料庫的預設值，可以再改；存檔只存到這學期
   document.getElementById('om-digital').checked=c.is_digital||false;
   document.getElementById('om-audit').checked=c.is_audit||false;
 }
@@ -9847,7 +9860,7 @@ const TEMPLATE_OFFERINGS={
     '# week_pattern: every=每週  odd=單週  even=雙週  intensive=集中',
     '# target_cohort: 適用年級數字，如 115（留空=不限）',
     '# credits: 學分數（同步更新課程主檔）',
-    '# is_digital / is_audit: TRUE 或 FALSE（同步更新課程主檔）',
+    '# is_digital / is_audit: TRUE 或 FALSE（只設定這學期；沒填就帶入課程資料庫的預設值）',
     '# notes: 備註',
     '# 範例資料：',
   ],
@@ -10165,11 +10178,12 @@ async function executeImport() {
         week_pattern:row.week_pattern||'every',
         target_cohort:row.target_cohort?parseInt(row.target_cohort):null,
       };
-      // 若有填學分/數位/隨班，同步更新課程主檔
+      // v10.124：數位／隨班只設定這學期的開課記錄；沒填的新開課由資料庫帶入課程資料庫的預設值
+      if (row.is_digital) payload.is_digital=row.is_digital.toUpperCase()==='TRUE';
+      if (row.is_audit)   payload.is_audit  =row.is_audit.toUpperCase()==='TRUE';
+      // 若有填學分，同步更新課程主檔
       const courseUpdates={};
       if (row.credits) courseUpdates.credits=parseInt(row.credits);
-      if (row.is_digital) courseUpdates.is_digital=row.is_digital.toUpperCase()==='TRUE';
-      if (row.is_audit)   courseUpdates.is_audit  =row.is_audit.toUpperCase()==='TRUE';
       if (Object.keys(courseUpdates).length && row._resolvedCourseId) {
         await sb.from('courses').update(courseUpdates).eq('id',row._resolvedCourseId);
       }
@@ -10282,7 +10296,7 @@ let coursesSortField='code', coursesSortDir=1;
 
 async function loadCourses() {
   const { data, error } = await sb.from('courses')
-    .select('id,code,name_zh,name_en,credits,req_type,active,is_cycling,description,notes,inactive_reason,course_axes(code),course_series(name_zh),is_digital,is_audit')
+    .select('id,code,name_zh,name_en,credits,req_type,active,is_cycling,description,notes,inactive_reason,course_axes(code),course_series(name_zh),is_digital,is_audit,intercollegiate_default')
     .order('code');
   if (error) { showToast('載入課程失敗：'+error.message,'error'); return; }
   COURSES_ALL = data || [];
@@ -10388,6 +10402,7 @@ function openCourseModal() {
   document.getElementById('cm2-cycling').checked=false;
   document.getElementById('cm2-digital').checked=false;
   document.getElementById('cm2-audit').checked=false;
+  document.getElementById('cm2-intercollegiate').value='';
   document.getElementById('cm2-desc').value='';
   document.getElementById('cm2-notes').value='';
   document.getElementById('cm2-inactive-reason').value='';
@@ -10412,6 +10427,7 @@ function editCourse(id) {
   document.getElementById('cm2-cycling').checked=c.is_cycling||false;
   document.getElementById('cm2-digital').checked=c.is_digital||false;
   document.getElementById('cm2-audit').checked=c.is_audit||false;
+  document.getElementById('cm2-intercollegiate').value = c.intercollegiate_default===true?'true':(c.intercollegiate_default===false?'false':'');
   document.getElementById('cm2-desc').value=c.description||'';
   document.getElementById('cm2-notes').value=c.notes||'';
   document.getElementById('cm2-inactive-reason').value=c.inactive_reason||'';
@@ -10452,8 +10468,9 @@ async function saveCourse() {
     req_type: document.getElementById('cm2-req').value,
     sequence_num: parseInt(document.getElementById('cm2-seq').value)||null,
     is_cycling: document.getElementById('cm2-cycling').checked,
-    is_digital: document.getElementById('cm2-digital').checked,
+    is_digital: document.getElementById('cm2-digital').checked,   // v10.124：以下三項是「預設值」，只在新增開課／新建大綱時帶入
     is_audit:   document.getElementById('cm2-audit').checked,
+    intercollegiate_default: document.getElementById('cm2-intercollegiate').value===''?null:document.getElementById('cm2-intercollegiate').value==='true',
     description: document.getElementById('cm2-desc').value.trim()||null,
     notes: document.getElementById('cm2-notes').value.trim()||null,
     active: true,
@@ -10812,25 +10829,49 @@ async function loadTaMatch() {
   await loadTaMatchTable();
 }
 
+// v10.122：切換學期時，較早開始、較晚跑完的載入會把畫面蓋回舊學期（選單 115-2、畫面卻是 115-1）。
+//   每次載入編一個號碼，跑完時若已經不是最新的那一次，就不更新畫面
+let TA_MATCH_LOAD_SEQ = 0;
 async function loadTaMatchTable() {
   const wrap = document.getElementById('ta-match-wrap');
-  const semId = document.getElementById('ta-match-semester').value;
+  const semSel = document.getElementById('ta-match-semester');
+  const semId = semSel.value;
+  const semLabel = semSel.options[semSel.selectedIndex]?.text || '';
   if (!semId) { wrap.innerHTML = '<div style="color:var(--ink3);padding:20px">請選擇學期</div>'; return; }
-  wrap.innerHTML = '<div style="text-align:center;padding:40px;color:var(--ink3)">載入中…</div>';
+  const seq = ++TA_MATCH_LOAD_SEQ;
+  const stale = () => seq !== TA_MATCH_LOAD_SEQ || semSel.value !== semId;   // 已經換了學期／又重新載入
+  wrap.innerHTML = `<div style="text-align:center;padding:40px;color:var(--ink3)">${semLabel} 載入中…</div>`;
 
   try {
     if (!STUDENTS_ALL.length) await loadStudents(); // 直接指定要用到全體學生下拉選單
+    if (stale()) return;
 
     const { data: offs } = await sb.from('course_offerings')
       .select('id, course_id, courses(name_zh, code)').eq('semester_id', semId).eq('is_active', true).eq('is_cancelled', false);
+    if (stale()) return;
     const offIds = (offs||[]).map(o=>o.id);
-    if (!offIds.length) { wrap.innerHTML = '<div style="color:var(--ink3);padding:20px">此學期尚無開課記錄</div>'; return; }
+    if (!offIds.length) { wrap.innerHTML = `<div style="color:var(--ink3);padding:20px">${semLabel} 尚未建立開課記錄</div>`; return; }
 
     // 這次改成抓「所有需要TA」的課（不論開放申請或直接指定），才能兩種模式都在同一頁處理
-    const { data: syls } = await sb.from('syllabi')
-      .select('offering_id, ta_slots, ta_open_for_apply, ta_requirement_note')
-      .in('offering_id', offIds).eq('ta_needed', true);
-    if (!syls?.length) { wrap.innerHTML = '<div style="color:var(--ink3);padding:20px">此學期沒有課程標示需要TA</div>'; return; }
+    // v10.123：讀本學期全部大綱的 TA 欄位，分「需要／不需要／尚未填寫」三種，避免把「還沒填」誤當成「不需要」
+    const { data: allSyls } = await sb.from('syllabi')
+      .select('offering_id, ta_needed, ta_slots, ta_open_for_apply, ta_requirement_note')
+      .in('offering_id', offIds);
+    if (stale()) return;
+    const taByOff = {}; (allSyls||[]).forEach(s=>taByOff[s.offering_id]=s.ta_needed);
+    const syls = (allSyls||[]).filter(s=>s.ta_needed===true);
+    const noCount = offIds.filter(id=>taByOff[id]===false).length;
+    const unsetOffs = (offs||[]).filter(o=>taByOff[o.id]!==true && taByOff[o.id]!==false)
+      .sort((a,b)=>(a.courses?.code||'').localeCompare(b.courses?.code||''));
+    const summaryHtml = `<div style="background:#fff;border:1px solid var(--cr2);border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:13px">
+      <div><strong>${esc(semLabel)} 共 ${offIds.length} 門開課：</strong>需要 TA <strong>${syls.length}</strong> 門｜不需要 <strong>${noCount}</strong> 門｜尚未填寫 <strong style="color:${unsetOffs.length?'#B05010':'inherit'}">${unsetOffs.length}</strong> 門</div>
+      ${unsetOffs.length ? `<div style="font-size:12px;color:var(--ink3);margin-top:4px">尚未填寫的課程，要等老師在大綱勾選「是否申請教學助理」後，才會出現在這裡。</div>
+      <details style="margin-top:8px"><summary style="cursor:pointer;font-size:12.5px;color:var(--navy)">▶ 查看尚未填寫的 ${unsetOffs.length} 門課</summary>
+        <div style="margin-top:6px;display:flex;flex-direction:column;gap:3px;font-size:12.5px">
+          ${unsetOffs.map(o=>`<div><span style="color:var(--ink3);display:inline-block;min-width:72px">${esc(o.courses?.code||'')}</span>${esc(o.courses?.name_zh||'')}</div>`).join('')}
+        </div></details>` : ''}
+    </div>`;
+    if (!syls.length) { wrap.innerHTML = summaryHtml; return; }
 
     const needTaOfferingIds = syls.map(s=>s.offering_id);
     const offMap = {}; (offs||[]).forEach(o=>offMap[o.id]=o);
@@ -10842,21 +10883,23 @@ async function loadTaMatchTable() {
     const { data: matched } = await sb.from('offering_staff')
       .select('id, offering_id, student_id, students(student_code, name_zh)')
       .in('offering_id', needTaOfferingIds).eq('role', 'ta');
+    if (stale()) return;
 
     const openIds = needTaOfferingIds.filter(id => sylMap[id].ta_open_for_apply);
     const designatedIds = needTaOfferingIds.filter(id => !sylMap[id].ta_open_for_apply);
 
-    let html = '';
+    let html = summaryHtml;
     if (openIds.length) {
-      html += `<div style="font-weight:600;font-size:13px;color:var(--ink3);margin-bottom:8px">📋 開放學生申請（需要審核配對）</div>`;
+      html += `<div style="font-weight:600;font-size:13px;color:var(--ink3);margin-bottom:8px">${semLabel}　📋 開放學生申請（需要審核配對）</div>`;
       openIds.forEach(oid => { html += renderOpenApplyCard(oid, offMap[oid], sylMap[oid], apps, matched); });
     }
     if (designatedIds.length) {
-      html += `<div style="font-weight:600;font-size:13px;color:var(--ink3);margin:20px 0 8px">🎯 行政直接指定（不開放申請）</div>`;
+      html += `<div style="font-weight:600;font-size:13px;color:var(--ink3);margin:20px 0 8px">${semLabel}　🎯 行政直接指定（不開放申請）</div>`;
       designatedIds.forEach(oid => { html += renderDesignatedCard(oid, offMap[oid], sylMap[oid], matched); });
     }
     wrap.innerHTML = html;
   } catch (e) {
+    if (stale()) return;
     wrap.innerHTML = `<div style="color:var(--red);padding:20px">載入失敗：${e.message}</div>`;
   }
 }
@@ -11273,6 +11316,28 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
       這裡每次忘記手動同步的bug已發生多次(v10.52這次又重演一次)，從此不用再記得這條規則
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
+  {
+    version: 'v10.124', date: '2027-01-02',
+    items: [
+      '數位課程、隨班附讀改為每學期各自設定：存在開課記錄（course_offerings.is_digital／is_audit），開課記錄編輯視窗只改這學期，不再寫回課程資料庫，改一學期不會影響其他學期（例：佛法認識論二 115-2 不提供隨班附讀，114-2 仍是提供）',
+      '課程資料庫的「數位課程」「隨班附讀」改為預設值，新增開課時帶入；新增「校際選課（預設）」，新建課程大綱時帶入（大綱存過之後一律照大綱）',
+      '改讀開課記錄的地方：教學意見調查預覽題目的數位課程清單、課程大綱空白範本清單、學分班加選與 Excel 匯入、點名單數位課程勾選、學期總表徽章、開課記錄 Excel 匯入',
+      '⚠️ 需先在資料庫執行「數位課程_隨班附讀_改為每學期.sql」（2027-01-02 已執行）'
+    ]
+  },
+  {
+    version: 'v10.123', date: '2027-01-02',
+    items: [
+      'TA配對頁最上方新增本學期摘要：「共 N 門開課：需要 TA｜不需要｜尚未填寫」，把大綱還沒勾選 TA 的課和「不需要」分開，不會再誤以為整學期都不需要 TA；尚未填寫的課程可以展開查看清單'
+    ]
+  },
+  {
+    version: 'v10.122', date: '2027-01-02',
+    items: [
+      '修正 TA配對切換學期後，畫面又被先前學期蓋回去（選單是 115-2，卻顯示 115-1 的課）：較早開始、較晚跑完的載入不再更新畫面',
+      'TA配對的分類標題與提示文字標出學期，例如「115-2　📋 開放學生申請」「115-2 沒有課程標示需要TA」'
+    ]
+  },
   {
     version: 'v10.121', date: '2027-01-02',
     items: ['儀表板「本學年開課」排除已停開的課程，與「開課記錄」的門數一致']
@@ -15360,9 +15425,9 @@ async function csFillOfferings(semSelId, offSelId, withBlank) {
   const semId = document.getElementById(semSelId).value;
   const off = document.getElementById(offSelId);
   if (!semId) { off.innerHTML = '<option value="">（請先選學期）</option>'; return; }
-  const { data } = await sb.from('course_offerings').select('id, courses(code,name_zh,is_audit)')
+  const { data } = await sb.from('course_offerings').select('id, is_audit, courses(code,name_zh)')   // v10.124：隨班附讀改讀開課記錄
     .eq('semester_id', semId).eq('is_active', true).eq('is_cancelled', false);
-  const list = (data||[]).filter(o => o.courses?.is_audit === true) // 學分班只能加選開放隨班附讀的課（courses.is_audit）
+  const list = (data||[]).filter(o => o.is_audit === true) // 學分班只能加選這學期開放隨班附讀的課（course_offerings.is_audit）
     .sort((a,b)=>(a.courses?.code||'').localeCompare(b.courses?.code||''));
   off.innerHTML = (withBlank ? '<option value="">（先不加選）</option>' : '') +
     (list.map(o=>`<option value="${o.id}">${adEsc(o.courses?.code||'')} ${adEsc(o.courses?.name_zh||'')}</option>`).join('') || '<option value="">該學期沒有開放隨班附讀的課程</option>');
@@ -15551,9 +15616,9 @@ async function csImportFile(input) {
     const semIds = [...new Set(rows.map(r => semByLabel[`${r.ay}-${r.sm}`]?.id).filter(Boolean))];
     const offMap = {};
     if (semIds.length) {
-      const { data: offs } = await sb.from('course_offerings').select('id,semester_id,courses(code,credits,is_audit)')
+      const { data: offs } = await sb.from('course_offerings').select('id,semester_id,is_audit,courses(code,credits)')   // v10.124：隨班附讀改讀開課記錄
         .in('semester_id', semIds).eq('is_active', true).eq('is_cancelled', false);
-      (offs||[]).forEach(o => { if (o.courses) offMap[`${o.semester_id}|${o.courses.code}`] = { id:o.id, credits:o.courses.credits, is_audit:o.courses.is_audit === true }; });
+      (offs||[]).forEach(o => { if (o.courses) offMap[`${o.semester_id}|${o.courses.code}`] = { id:o.id, credits:o.courses.credits, is_audit:o.is_audit === true }; });
     }
     const codes = [...new Set(rows.map(r=>r.code).filter(Boolean))];
     const stuByCode = {};
@@ -17507,9 +17572,9 @@ async function openAttendanceSheet(offeringId) {
   document.getElementById('att-year').value = now.getFullYear();
   document.getElementById('att-month').value = now.getMonth() + 1;
 
-  // 查 courses 表的 is_digital
+  // v10.124：數位課程改讀這學期的開課記錄
   try {
-    const { data: cData } = await sb.from('courses').select('is_digital').eq('id', o.course_id).single();
+    const { data: cData } = await sb.from('course_offerings').select('is_digital').eq('id', offeringId).single();
     document.getElementById('att-digital').checked = cData?.is_digital || false;
   } catch(e) { document.getElementById('att-digital').checked = false; }
 
@@ -19912,12 +19977,7 @@ async function renderSemesterSchedule() {
     .eq('is_cancelled', false);   // 規則34：已停開的開課不畫進課表
   if (!data?.length) { container.innerHTML='<div style="text-align:center;padding:60px;color:var(--ink3)">此學期尚無課程資料</div>'; return; }
 
-  // 補查 is_digital / is_audit（v_course_schedule 未含）
-  const courseIds=[...new Set(data.map(c=>c.course_id))];
-  const { data:coursesMeta }=await sb.from('courses').select('id,is_digital,is_audit').in('id',courseIds);
-  const courseMeta={};
-  (coursesMeta||[]).forEach(c=>{ courseMeta[c.id]={is_digital:c.is_digital||false,is_audit:c.is_audit||false}; });
-  data.forEach(c=>{ const m=courseMeta[c.course_id]||{}; c.is_digital=m.is_digital||false; c.is_audit=m.is_audit||false; });
+  // v10.124：v_course_schedule 的 is_digital / is_audit 已是這學期開課記錄的值，不再用課程資料庫蓋掉
 
   // 教師資料
   const ids=data.map(c=>c.offering_id);
