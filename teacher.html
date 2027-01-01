@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Teacher v3.56 2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v3.55：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v3.54：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 admin.html 共用，數位課程下載與管理端一致（作業「報告」、書目小標）；v3.53：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 admin.html 共用；v3.52：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 admin.html 共用；v3.51：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 admin.html 共用（需一併部署 syllabus-core.js）；v3.50：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」；修正下載印出代碼、匯入清空管理端欄位、Word換行寫法、我的教學／成績登錄／獎學金推薦排除已停開課程；v3.49：2026-11-17 學生名單與已選人數排除新狀態「註銷學籍」(deceased)；v3.48：2026-10-24 單元管理可用滑鼠拖曳調整順序(▲▼保留)，並修正▲▼交換後排序值沒同步的問題。前次(v3.47) 「課程討論區」收進「我的教學」的課程小卡入口(新增「討論區」小卡，側邊欄不再有獨立項目)；課程卡片按鈕「教材/作業」改名「課程教學」。前次(v3.46) 右側內容區改為撐滿寬度(與學生端一致，不再限制1100px置中)。前次(v3.45) 側邊欄「我的課程」改名「我的教學」(只改顯示名稱，功能不變)。前次(v3.44) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件改列在「本學期進行中」，與管理端一致。前次(v3.43) 休學/退學不再顯示成停修、已結束學期名單不受學生現在學籍影響；「選課學生名單」/成績登錄/點名表學分班同學姓名旁加註類別(隨班附讀/學分專班)，點名Excel新增「類別」欄，獎學金推薦排除學分班；名單/成績登錄/點名一般生在前學分班在後並分組標題，休學→退學→停修判斷，點名表/點名Excel休學退學照列並標示(不能點名、不計人數)。前次(v3.41) 2026-10-14 教學意見調查統計：數位課程最後多出「遠距教學課程 教學品質調查」區塊(受「老師可見」開關控制)。前次(v3.40) 教學意見調查統計只讀一般題，不含遠距教學題(kind=remote)。前次(v3.39) 「教材與作業」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，各自有「＋教材」「＋作業」，可切換回表格。前次(v3.38) 老師端影片教材列表新增「▶ 線上看」，老師預覽不設限(可快轉/後退，不記錄進度)。前次(v3.37) 影片教材/教材不需批閱，只看觀看狀況。 前次(v3.36) 新增作業/教材預帶的截止時間改為「上傳日（單元課程還沒上完則為最後一堂課日期）+7天」晚上8:00，不再預帶到已經過去的日期。前次(v3.35) 修正影片教材「觀看中」(未達90%)的學生，在批閱面板按「查看進度」時視窗仍出現「儲存」按鈕、按下去會出錯的問題：這種情況現在只顯示進度，不給儲存前次(v3.34) 老師出題可設定選填的期限(過期仍可閱讀只顯示「已截止」,可選擇期限後鎖定回覆)，討論串內列出「還沒發表的同學」名單。前次(v3.33)新增「課程討論區」(老師端)：工作台(待處理的私下提問/問老師/無人回覆)、全部討論、出討論題(可設先發表才能看同學回覆、每人限發一則)、置頂/鎖定/標為已解決、認可同學的答案、「問得好」，以及統計儀表板(來源、師生與生生互動、第一個回覆者、回覆中位時間、參與情形含有閱讀沒發言)。前次(v3.32)配合影片觀看進度持久化：批閱面板/完成度總覽新增「觀看中」中間狀態，觀看中但未達90%完成門檻不會被誤判成已繳交，批閱表單也不會對還在觀看中的記錄顯示評分欄位。前次(v3.31)修正影片上傳卡死問題：上傳加上2分鐘逾時保護、失敗/逾時會顯示明確錯誤訊息、上傳中鎖住儲存按鈕避免重複送出。(v3.30)新增「影片教材」類型：學生需實際看完影片時長90%以上才自動記錄完成(防快轉跳過)，影片存至course-videos bucket，可列入正式成績/逾期政策/補交等正常繳交流程；批閱面板新增影片觀看進度顯示。(v3.29)新增「教材」類型 -->
+<!-- BWBC Teacher v3.57 2027-01-01 操行評分支援共同導師（任一位送出即完成，需先執行 操行共同導師_權限設定.sql）；v3.56：2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v3.55：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v3.54：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 admin.html 共用，數位課程下載與管理端一致（作業「報告」、書目小標）；v3.53：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 admin.html 共用；v3.52：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 admin.html 共用；v3.51：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 admin.html 共用（需一併部署 syllabus-core.js）；v3.50：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」；修正下載印出代碼、匯入清空管理端欄位、Word換行寫法、我的教學／成績登錄／獎學金推薦排除已停開課程；v3.49：2026-11-17 學生名單與已選人數排除新狀態「註銷學籍」(deceased)；v3.48：2026-10-24 單元管理可用滑鼠拖曳調整順序(▲▼保留)，並修正▲▼交換後排序值沒同步的問題。前次(v3.47) 「課程討論區」收進「我的教學」的課程小卡入口(新增「討論區」小卡，側邊欄不再有獨立項目)；課程卡片按鈕「教材/作業」改名「課程教學」。前次(v3.46) 右側內容區改為撐滿寬度(與學生端一致，不再限制1100px置中)。前次(v3.45) 側邊欄「我的課程」改名「我的教學」(只改顯示名稱，功能不變)。前次(v3.44) 首頁「重要時程提醒」：已開始、尚未結束的期間型事件改列在「本學期進行中」，與管理端一致。前次(v3.43) 休學/退學不再顯示成停修、已結束學期名單不受學生現在學籍影響；「選課學生名單」/成績登錄/點名表學分班同學姓名旁加註類別(隨班附讀/學分專班)，點名Excel新增「類別」欄，獎學金推薦排除學分班；名單/成績登錄/點名一般生在前學分班在後並分組標題，休學→退學→停修判斷，點名表/點名Excel休學退學照列並標示(不能點名、不計人數)。前次(v3.41) 2026-10-14 教學意見調查統計：數位課程最後多出「遠距教學課程 教學品質調查」區塊(受「老師可見」開關控制)。前次(v3.40) 教學意見調查統計只讀一般題，不含遠距教學題(kind=remote)。前次(v3.39) 「教材與作業」預設改為依單元分區：每個單元分📖教材(不批閱)與✍️作業(批閱)，各自有「＋教材」「＋作業」，可切換回表格。前次(v3.38) 老師端影片教材列表新增「▶ 線上看」，老師預覽不設限(可快轉/後退，不記錄進度)。前次(v3.37) 影片教材/教材不需批閱，只看觀看狀況。 前次(v3.36) 新增作業/教材預帶的截止時間改為「上傳日（單元課程還沒上完則為最後一堂課日期）+7天」晚上8:00，不再預帶到已經過去的日期。前次(v3.35) 修正影片教材「觀看中」(未達90%)的學生，在批閱面板按「查看進度」時視窗仍出現「儲存」按鈕、按下去會出錯的問題：這種情況現在只顯示進度，不給儲存前次(v3.34) 老師出題可設定選填的期限(過期仍可閱讀只顯示「已截止」,可選擇期限後鎖定回覆)，討論串內列出「還沒發表的同學」名單。前次(v3.33)新增「課程討論區」(老師端)：工作台(待處理的私下提問/問老師/無人回覆)、全部討論、出討論題(可設先發表才能看同學回覆、每人限發一則)、置頂/鎖定/標為已解決、認可同學的答案、「問得好」，以及統計儀表板(來源、師生與生生互動、第一個回覆者、回覆中位時間、參與情形含有閱讀沒發言)。前次(v3.32)配合影片觀看進度持久化：批閱面板/完成度總覽新增「觀看中」中間狀態，觀看中但未達90%完成門檻不會被誤判成已繳交，批閱表單也不會對還在觀看中的記錄顯示評分欄位。前次(v3.31)修正影片上傳卡死問題：上傳加上2分鐘逾時保護、失敗/逾時會顯示明確錯誤訊息、上傳中鎖住儲存按鈕避免重複送出。(v3.30)新增「影片教材」類型：學生需實際看完影片時長90%以上才自動記錄完成(防快轉跳過)，影片存至course-videos bucket，可列入正式成績/逾期政策/補交等正常繳交流程；批閱面板新增影片觀看進度顯示。(v3.29)新增「教材」類型 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -4787,19 +4787,30 @@ async function loadConductSection() {
 
 async function loadConductRowsMine(semId) {
   const { data, error } = await sb.from('conduct_grades')
-    .select(`id, base_score, advisor_adj, director_adj, merit_demerit, status, advisor_submitted_at, director_submitted_at, students(student_code, name_zh, cohort)`)
-    .eq('semester_id', semId).eq('advisor_id', ME.id);
-  if (error) { _conductRowsMine = []; return; }
+    .select(`id, base_score, advisor_adj, director_adj, merit_demerit, status, advisor_submitted_at, director_submitted_at, co_advisor_ids, advisor_submitted_by, students(student_code, name_zh, cohort)`)
+    .eq('semester_id', semId).or(`advisor_id.eq.${ME.id},co_advisor_ids.cs.{${ME.id}}`);
+  if (error) { console.warn('loadConductRowsMine:', error); _conductRowsMine = []; return; }
   _conductRowsMine = (data||[]).sort((a,b)=>(a.students?.student_code||'').localeCompare(b.students?.student_code||''));
 }
 
 async function loadConductRowsAll(semId) {
   const { data, error } = await sb.from('conduct_grades')
-    .select(`id, base_score, advisor_adj, director_adj, merit_demerit, status, advisor_submitted_at, director_submitted_at, students(student_code, name_zh, cohort), teachers(name_zh)`)
+    .select(`id, base_score, advisor_adj, director_adj, merit_demerit, status, advisor_submitted_at, director_submitted_at, co_advisor_ids, students(student_code, name_zh, cohort), teachers(name_zh)`)
     .eq('semester_id', semId);
-  if (error) { _conductRowsAll = []; return; }
+  if (error) { console.warn('loadConductRowsAll:', error); _conductRowsAll = []; return; }
+  // 共同導師列出全部姓名
+  const coIds = [...new Set((data||[]).flatMap(r => r.co_advisor_ids||[]))];
+  if (coIds.length) {
+    const { data: ts } = await sb.from('teachers').select('id,name_zh').in('id', coIds);
+    const nm = Object.fromEntries((ts||[]).map(t=>[t.id, t.name_zh]));
+    (data||[]).forEach(r => { if ((r.co_advisor_ids||[]).length) r._advisorNames = r.co_advisor_ids.map(i=>nm[i]).filter(Boolean).join('、'); });
+  }
   _conductRowsAll = (data||[]).sort((a,b)=>(a.students?.student_code||'').localeCompare(b.students?.student_code||''));
 }
+
+// 依區塊取出要處理的學生：own＝自己負責、shared＝共同導師、all＝所長看全所
+const conductGroupRows = grp => grp==='all' ? _conductRowsAll
+  : _conductRowsMine.filter(r => !!(r.co_advisor_ids||[]).length === (grp==='shared'));
 
 function conductFinal(r) {
   return Math.min(100, (r.base_score||85) + (r.advisor_adj||0) + (r.director_adj||0) + (r.merit_demerit||0));
@@ -4818,41 +4829,50 @@ function switchConductTeacherTab(tab) {
       wrap.innerHTML = '<div style="color:var(--ink3);padding:20px;font-size:13px">本學期您沒有擔任任何學生的導師。</div>';
       return;
     }
-    wrap.innerHTML = renderConductTable(_conductRowsMine, 'advisor_adj', 'advisor_submitted_at', false);
+    // 共同導師的學生自成一區、分開送出，避免送出自己的指導學生時連同共同負責的一起鎖定
+    const own = conductGroupRows('own'), shared = conductGroupRows('shared');
+    const hdr = t => `<div style="font-weight:600;font-size:14px;color:var(--navy);margin:4px 0 10px">${t}</div>`;
+    wrap.innerHTML =
+      (shared.length ? `${hdr(`👥 共同導師負責的學生（${shared.length} 位）`)}
+        <div style="font-size:12.5px;color:var(--ink3);margin-bottom:10px">由共同導師一起負責，<b>任何一位填寫並送出即完成</b>；送出後另一位就不能再修改。</div>
+        ${renderConductTable(shared, 'advisor_adj', 'advisor_submitted_at', false, 'shared')}` : '') +
+      (shared.length && own.length ? '<div style="height:28px"></div>' + hdr(`👤 我個別負責的學生（${own.length} 位）`) : '') +
+      (own.length ? renderConductTable(own, 'advisor_adj', 'advisor_submitted_at', false, 'own') : '');
   } else {
     if (!_conductRowsAll.length) {
       wrap.innerHTML = '<div style="color:var(--ink3);padding:20px;font-size:13px">本學期尚無操行成績名單。</div>';
       return;
     }
-    wrap.innerHTML = renderConductTable(_conductRowsAll, 'director_adj', 'director_submitted_at', true);
+    wrap.innerHTML = renderConductTable(_conductRowsAll, 'director_adj', 'director_submitted_at', true, 'all');
   }
 }
 
-function renderConductTable(rows, adjField, submittedField, showAdvisorCol) {
+function renderConductTable(rows, adjField, submittedField, showAdvisorCol, grp) {
+  const tid = `conduct-table-${adjField}-${grp}`;
   const allLocked = rows.length > 0 && rows.every(r => r[submittedField]);
   const anyLocked = rows.some(r => r[submittedField]);
   const label = adjField==='advisor_adj' ? '導師' : '所長';
 
   return `
     ${anyLocked ? `<div style="background:var(--green3,#EAF4EE);border:1px solid #90D090;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--green,#1F5C3A)">
-      ✅ 您已送出${label}調整，目前為唯讀狀態。如需修改請聯絡行政解鎖。
+      ✅ ${grp==='shared' && rows.some(r => r[submittedField] && r.advisor_submitted_by && r.advisor_submitted_by !== ME.id) ? '共同導師已送出' : '您已送出'}${label}調整，目前為唯讀狀態。如需修改請聯絡行政解鎖。
     </div>` : ''}
     ${allLocked ? '' : `
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;background:var(--navy3,#EEF2FA);border-radius:8px;padding:10px 14px">
       <span style="font-size:13px;color:var(--ink,#1A1510)">全部調整：</span>
-      <input type="number" id="conduct-batch-input-${adjField}" class="finput" style="width:70px;padding:5px 8px;text-align:center" min="-5" max="5" placeholder="0">
-      <button class="btn-secondary" style="font-size:12.5px;padding:6px 14px" onclick="applyConductBatchValue('${adjField}','${submittedField}')">套用到全部</button>
+      <input type="number" id="conduct-batch-input-${adjField}-${grp}" class="finput" style="width:70px;padding:5px 8px;text-align:center" min="-5" max="5" placeholder="0">
+      <button class="btn-secondary" style="font-size:12.5px;padding:6px 14px" onclick="applyConductBatchValue('${adjField}','${submittedField}','${grp}')">套用到全部</button>
       <span style="font-size:11.5px;color:var(--ink3,#6A5F4A)">填一個數字套用到下方全部學生，套用後仍可個別微調</span>
     </div>`}
     <div class="tbl-wrap" style="max-height:calc(100vh - 320px);overflow:auto">
-      <table id="conduct-table-${adjField}">
+      <table id="${tid}">
         <thead><tr>
-          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('conduct-table-${adjField}',0)">學號 <span class="sort-icon">⇅</span></th>
-          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('conduct-table-${adjField}',1)">姓名 <span class="sort-icon">⇅</span></th>
-          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('conduct-table-${adjField}',2)">年級 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('${tid}',0)">學號 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('${tid}',1)">姓名 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('${tid}',2)">年級 <span class="sort-icon">⇅</span></th>
           ${showAdvisorCol ? `<th style="position:sticky;top:0;background:var(--navy);z-index:2">導師</th>` : ''}
           <th style="position:sticky;top:0;background:var(--navy);z-index:2">${label}調整（-5～+5）</th>
-          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('conduct-table-${adjField}',${showAdvisorCol?5:4})">目前最終分數 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" style="position:sticky;top:0;background:var(--navy);z-index:2" onclick="sortTable('${tid}',${showAdvisorCol?5:4})">目前最終分數 <span class="sort-icon">⇅</span></th>
           <th style="position:sticky;top:0;background:var(--navy);z-index:2">狀態</th>
         </tr></thead>
         <tbody>
@@ -4862,7 +4882,7 @@ function renderConductTable(rows, adjField, submittedField, showAdvisorCol) {
             <td class="mono">${r.students?.student_code||''}</td>
             <td>${r.students?.name_zh||''}</td>
             <td style="text-align:center">${r.students?.cohort||''}級</td>
-            ${showAdvisorCol ? `<td style="font-size:12px">${r.teachers?.name_zh||'—'}</td>` : ''}
+            ${showAdvisorCol ? `<td style="font-size:12px">${r._advisorNames||r.teachers?.name_zh||'—'}</td>` : ''}
             <td style="text-align:center">
               <input type="number" class="finput conduct-adj-input" data-id="${r.id}" style="width:70px;padding:5px 8px;text-align:center" min="-5" max="5"
                 value="${r[adjField]}" ${locked?'disabled':''}
@@ -4879,25 +4899,32 @@ function renderConductTable(rows, adjField, submittedField, showAdvisorCol) {
       <div style="font-size:12px;color:var(--ink3)">調整範圍 -5 ～ +5，輸入後自動儲存（送出前可隨時修改）。</div>
       ${allLocked
         ? ''
-        : `<button class="btn-save" onclick="submitConductBatch('${adjField}','${submittedField}')">✅ 全部送出（${label}調整）</button>`
+        : `<button class="btn-save" onclick="submitConductBatch('${adjField}','${submittedField}','${grp}')">✅ 全部送出（${label}調整）</button>`
       }
     </div>`;
 }
 
-async function applyConductBatchValue(adjField, submittedField) {
-  const input = document.getElementById(`conduct-batch-input-${adjField}`);
+// 有人已先送出（例如另一位共同導師）→ 重新載入最新狀態
+async function conductReloadLocked(msg) {
+  showToast(msg, true);
+  await loadConductSection();
+}
+
+async function applyConductBatchValue(adjField, submittedField, grp) {
+  const input = document.getElementById(`conduct-batch-input-${adjField}-${grp}`);
   const num = parseInt(input.value, 10);
   if (isNaN(num) || num < -5 || num > 5) { showToast('請輸入 -5 ～ +5 之間的數字', true); return; }
 
-  const list = adjField==='advisor_adj' ? _conductRowsMine : _conductRowsAll;
-  const targets = list.filter(r => !r[submittedField]); // 已送出鎖定的列跳過
+  const targets = conductGroupRows(grp).filter(r => !r[submittedField]); // 已送出鎖定的列跳過
   if (!targets.length) { showToast('沒有可套用的學生（可能全部已送出）', true); return; }
 
   if (!confirm(`確定要把「${num}」套用到 ${targets.length} 位學生嗎？套用後仍可個別微調。`)) return;
 
   const ids = targets.map(r=>r.id);
-  const { error } = await sb.from('conduct_grades').update({ [adjField]: num, updated_at: new Date().toISOString() }).in('id', ids);
+  const { data, error } = await sb.from('conduct_grades').update({ [adjField]: num, updated_at: new Date().toISOString() })
+    .in('id', ids).is(submittedField, null).select('id');
   if (error) { showToast('套用失敗：'+error.message, true); return; }
+  if ((data||[]).length < ids.length) { await conductReloadLocked('部分學生已送出或已更換導師，已重新載入最新狀態'); return; }
 
   targets.forEach(r => r[adjField] = num);
   showToast(`已套用到 ${targets.length} 位學生`);
@@ -4907,9 +4934,11 @@ async function applyConductBatchValue(adjField, submittedField) {
 async function saveConductAdj(id, field, value) {
   const num = parseInt(value, 10);
   if (isNaN(num) || num < -5 || num > 5) { showToast('請輸入 -5 ～ +5 之間的數字', true); return; }
-  const { error } = await sb.from('conduct_grades')
-    .update({ [field]: num, updated_at: new Date().toISOString() }).eq('id', id);
+  const submittedField = field==='advisor_adj' ? 'advisor_submitted_at' : 'director_submitted_at';
+  const { data, error } = await sb.from('conduct_grades')
+    .update({ [field]: num, updated_at: new Date().toISOString() }).eq('id', id).is(submittedField, null).select('id');
   if (error) { showToast('儲存失敗：'+error.message, true); return; }
+  if (!(data||[]).length) { await conductReloadLocked('沒有儲存：這位學生已送出或已更換導師，已重新載入'); return; }
 
   const list = field==='advisor_adj' ? _conductRowsMine : _conductRowsAll;
   const row = list.find(r=>r.id===id);
@@ -4917,18 +4946,23 @@ async function saveConductAdj(id, field, value) {
   showToast('已自動儲存');
 }
 
-async function submitConductBatch(adjField, submittedField) {
-  const list = adjField==='advisor_adj' ? _conductRowsMine : _conductRowsAll;
+async function submitConductBatch(adjField, submittedField, grp) {
+  const list = conductGroupRows(grp).filter(r => !r[submittedField]); // 已送出的不重複送出
   const label = adjField==='advisor_adj' ? '導師' : '所長';
-  if (!confirm(`確定要送出全部 ${list.length} 位學生的${label}調整嗎？送出後將無法自行修改，需聯絡行政解鎖。`)) return;
+  if (!list.length) { showToast('沒有需要送出的學生', true); return; }
+  if (!confirm(`確定要送出 ${list.length} 位學生的${label}調整嗎？送出後將無法自行修改，需聯絡行政解鎖。${grp==='shared' ? '\n\n這些學生由共同導師負責，您送出後即完成，另一位導師不能再修改。' : ''}`)) return;
 
   const now = new Date().toISOString();
   const ids = list.map(r=>r.id);
-  const { error } = await sb.from('conduct_grades').update({ [submittedField]: now }).in('id', ids);
+  const upd = { [submittedField]: now };
+  if (adjField==='advisor_adj') upd.advisor_submitted_by = ME.id;
+  const { data, error } = await sb.from('conduct_grades').update(upd).in('id', ids).is(submittedField, null).select('id');
   if (error) { showToast('送出失敗：'+error.message, true); return; }
+  const n = (data||[]).length;
+  if (n < ids.length) { await conductReloadLocked(`已送出 ${n} 位；其餘 ${ids.length-n} 位已由他人送出或已更換導師，已重新載入`); return; }
 
-  list.forEach(r => r[submittedField] = now);
-  showToast(`已送出 ${list.length} 位學生的${label}調整`);
+  list.forEach(r => Object.assign(r, upd));
+  showToast(`已送出 ${n} 位學生的${label}調整`);
   switchConductTeacherTab(_conductTeacherTab);
 }
 
@@ -6400,6 +6434,13 @@ async function lpSaveSet() {
       (admin.html同樣的手動同步步驟已經漏改好幾次才改成自動，這裡直接從一開始就做成自動，不要重演)
    從 v3.15 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG_T = [
+  {
+    version: 'v3.57', date: '2027-01-01',
+    items: [
+      '操行評分支援共同導師：同年級兩位導師都看得到共同負責的同學，任一位送出即完成，送出後另一位不能再修改（需先執行 操行共同導師_權限設定.sql）',
+      '共同負責的同學與自己個別負責的同學分成兩區、分開送出；若資料已被他人送出會提示並重新載入'
+    ]
+  },
   {
     version: 'v3.56', date: '2026-12-30',
     items: [

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.117 2027-01-01 儀表板新增「待審核」卡片（指導教授申請、論文題目、TA 申請、教室借用），點一下直接到審核畫面；v10.116：2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v10.115：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v10.114：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 teacher.html 共用；新增開課偵測本學期已開課／已停開；v10.113：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 teacher.html 共用；v10.112：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 teacher.html 共用；v10.111：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 teacher.html 共用（需一併部署 syllabus-core.js）；v10.110：2026-12-28 全系統勾選符號統一為 ■/□；v10.109：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」，匯入改讀新版勾選格式並修正多處換行；成績登錄（評分老師指定／全部套用預設／成績狀態）與衝堂偵測排除已停開課程；v10.108：2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.118 2027-01-01 操行導師自動更新（核准指導教授後同步、產生／更新名單會更新尚未送出的導師）、同年級共同導師任一位可填（需先執行 操行共同導師_權限設定.sql）；v10.117：2027-01-01 儀表板新增「待審核」卡片（指導教授申請、論文題目、TA 申請、教室借用），點一下直接到審核畫面；v10.116：2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v10.115：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v10.114：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 teacher.html 共用；新增開課偵測本學期已開課／已停開；v10.113：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 teacher.html 共用；v10.112：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 teacher.html 共用；v10.111：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 teacher.html 共用（需一併部署 syllabus-core.js）；v10.110：2026-12-28 全系統勾選符號統一為 ■/□；v10.109：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」，匯入改讀新版勾選格式並修正多處換行；成績登錄（評分老師指定／全部套用預設／成績狀態）與衝堂偵測排除已停開課程；v10.108：2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -1032,7 +1032,7 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
           <button class="btn btn-pri" onclick="openAdvisorModal()">＋ 新增導師指派</button>
         </div>
         <div style="font-size:12.5px;color:var(--ink3);margin-bottom:14px">
-          一年級（現在學期入學年）的導師由此處指派，操行成績評分人會自動依此判斷。二年級以後優先以論文指導教授為導師，若該生尚無指導教授才會退回使用這裡指派的班級導師。同一年級可以有多位「現任」導師（共同導師），新增時預設不會停用其他人，只有勾選「取代原本的現任導師」才會停用。
+          一年級（現在學期入學年）的導師由此處指派，操行成績評分人會自動依此判斷。二年級以後優先以論文指導教授為導師，若該生尚無指導教授才會退回使用這裡指派的班級導師。同一年級可以有多位「現任」導師（共同導師），新增時預設不會停用其他人，只有勾選「取代原本的現任導師」才會停用。共同導師預設一起負責全年級，操行成績任一位送出即完成；要分組各自負責時，才需要「指定學生」。
         </div>
         <div class="tbl-wrap">
           <table>
@@ -1885,7 +1885,7 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
             <div id="cd-status-badge" style="margin-top:12px;font-size:13px"></div>
             <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--cr2)">
               <button class="btn btn-sec" onclick="generateConductRoster()">🔄 產生／更新本學期名單</button>
-              <div style="font-size:11.5px;color:var(--ink3);margin-top:6px">會依目前班級導師/論文指導教授資料，為所有在學學生建立操行成績記錄（已存在的不會被覆蓋）。</div>
+              <div style="font-size:11.5px;color:var(--ink3);margin-top:6px">會依目前班級導師/論文指導教授資料，為所有在學學生建立操行成績記錄；已在名單上的，導師有異動時會先列出來讓您確認再更新。分數不會被覆蓋，導師已送出評分的也不會更動。</div>
             </div>
           </div>
         </div>
@@ -11274,6 +11274,16 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
   {
+    version: 'v10.118', date: '2027-01-01',
+    items: [
+      '核准指導教授申請後，本學期操行名單的導師自動改為該指導教授（導師已送出評分的不更動，並提示）',
+      '操行「產生／更新本學期名單」會更新已在名單上、但導師已異動的同學：先列出要改的人讓行政確認；導師已送出評分的、已結束的學期都不更動',
+      '同年級有兩位以上現任導師時，沒有另外指定學生的同學由共同導師負責：每位導師都看得到，任一位送出即完成（需先執行 操行共同導師_權限設定.sql，並搭配 teacher.html v3.57）',
+      '產生名單改為納入「本學期結束前入學」的同學，入學日期晚於學期第一天的新生不再被漏掉；申請中、尚未核准的指導教授不算導師',
+      '操行成績狀態、彙總 Excel、個人成績單、學生資料的導師欄，共同導師會列出全部姓名；導師送出欄顯示由哪一位送出'
+    ]
+  },
+  {
     version: 'v10.117', date: '2027-01-01',
     items: [
       '儀表板新增「📥 待審核」：集中列出指導教授申請、論文題目、TA 申請、教室借用，等最久的排最上面，點一下直接到審核畫面；依帳號權限顯示',
@@ -14632,7 +14642,7 @@ async function loadAdvisors() {
     <td style="font-size:12px">
       ${needsGrouping ? (assignCountMap[a.id]
         ? `<span style="color:var(--navy);font-weight:600">${assignCountMap[a.id]}位</span> <button class="btn btn-sec btn-sm" onclick="openAdvisorStudentsModal('${a.id}')">✏️ 調整</button>`
-        : `<span style="color:#B05010;font-weight:600">尚未分組</span> <button class="btn btn-sec btn-sm" onclick="openAdvisorStudentsModal('${a.id}')">＋ 指定學生</button>`) : '<span style="color:var(--ink3)">—</span>'}
+        : `<span style="color:var(--green);font-weight:600">共同負責</span> <button class="btn btn-sec btn-sm" onclick="openAdvisorStudentsModal('${a.id}')">＋ 指定學生</button>`) : '<span style="color:var(--ink3)">—</span>'}
     </td>
     <td>
       <button class="btn btn-sec btn-sm" onclick="openAdvisorModal('${a.id}')">✏️</button>
@@ -14724,7 +14734,7 @@ async function openAdvisorStudentsModal(advisorId) {
 
   const html = `
     <div style="font-size:12.5px;color:var(--ink3);margin-bottom:12px">
-      勾選歸「${a.teachers?.name_zh||''}」負責的學生（${a.cohort}級）。<b>一位都不勾＝整個年級都算這位導師負責</b>（維持原本行為）；勾了任何一位，就代表「分組」開始生效，操行成績會依這裡的勾選來判斷該找誰打分數。
+      勾選歸「${a.teachers?.name_zh||''}」負責的學生（${a.cohort}級）。<b>沒有被任何導師勾選的學生＝由共同導師一起負責，任一位都可以填操行成績</b>；被勾選的學生只歸這位導師負責。要改回共同負責，把勾選取消再儲存即可。儲存後請到「操行成績管理」按「產生／更新本學期名單」。
     </div>
     <div style="max-height:50vh;overflow-y:auto;border:1px solid var(--cr2);border-radius:8px;padding:10px">
       ${(students||[]).map(s => `
@@ -16573,49 +16583,147 @@ async function activateConductPeriod() {
   loadConductPeriod();
 }
 
+/* v10.118 操行導師計算（產生名單、核准指導教授共用同一套規則）
+ * 一年級（入學年＝該學期學年度）：班級導師
+ * 二年級以後：已核准的主指導教授，沒有才用班級導師
+ * 班級導師：有被「指定學生」的歸那一位；沒指定且同年級有兩位以上現任 → 共同導師，任一位可填
+ * 回傳 map[student_id] = { id: 主要導師, co: 共同導師id陣列(一位時為空) }；讀取失敗會丟出錯誤，避免用不完整的資料覆蓋導師 */
+async function computeConductAdvisors(students, academicYear) {
+  const [ca, ga, va] = await Promise.all([
+    sb.from('class_advisors').select('id,cohort,teacher_id,created_at').eq('role','advisor').eq('is_current',true),
+    sb.from('class_advisor_students').select('student_id, class_advisor_id'),
+    sb.from('v_student_advisors').select('student_id, advisor_teacher_id, advisor_source')
+  ]);
+  const err = ca.error || ga.error || va.error;
+  if (err) throw err;
+
+  const byCohort = {}, advById = {};
+  (ca.data||[]).slice().sort((a,b) => String(a.created_at||'').localeCompare(String(b.created_at||'')) || String(a.id).localeCompare(String(b.id)))
+    .forEach(a => { if (!a.teacher_id) return; advById[a.id] = a; const l = (byCohort[String(a.cohort)] ||= []); if (!l.includes(a.teacher_id)) l.push(a.teacher_id); });
+  const assigned = {};
+  (ga.data||[]).forEach(g => { const a = advById[g.class_advisor_id]; if (a) assigned[g.student_id] = a.teacher_id; });
+
+  const thesisMap = {};
+  (va.data||[]).forEach(v => { if (v.advisor_source==='thesis' && v.advisor_teacher_id) thesisMap[v.student_id] = v.advisor_teacher_id; });
+  // 申請中（還沒核准）的指導教授不算導師
+  const { data: applying, error: e2 } = await sb.from('thesis_advisors')
+    .select('teacher_id, thesis_progress(student_id)').eq('is_active',true).eq('advisor_role','main').eq('status','申請中');
+  if (e2) throw e2;
+  (applying||[]).forEach(t => { const sid = t.thesis_progress?.student_id; if (sid && thesisMap[sid] === t.teacher_id) delete thesisMap[sid]; });
+
+  const map = {};
+  students.forEach(s => {
+    if (String(s.cohort) !== String(academicYear) && thesisMap[s.id]) { map[s.id] = { id: thesisMap[s.id], co: [] }; return; }
+    if (assigned[s.id]) { map[s.id] = { id: assigned[s.id], co: [] }; return; }
+    const l = byCohort[String(s.cohort)] || [];
+    map[s.id] = { id: l[0] || null, co: l.length > 1 ? l.slice() : [] };
+  });
+  return map;
+}
+
+// 導師是否相同（共同導師不看順序）
+function sameConductAdvisor(row, want) {
+  const a = row.co_advisor_ids || [], b = want.co;
+  if (a.length !== b.length) return false;
+  return b.length ? b.every(x => a.includes(x)) : (row.advisor_id || null) === (want.id || null);
+}
+
+const conductTeacherName = id => (TEACHERS||[]).find(t => t.id === id)?.name_zh || '';
+function conductAdvisorName(r) {
+  const co = r.co_advisor_ids || [];
+  return (co.length ? co.map(conductTeacherName).filter(Boolean).join('、') : '') || r.teachers?.name_zh || conductTeacherName(r.advisor_id);
+}
+
+// 更新導師；資料庫端再擋一次「已送出的不改」，回傳實際更新筆數
+async function updateConductAdvisor(rowId, want) {
+  const { data, error } = await sb.from('conduct_grades')
+    .update({ advisor_id: want.id, co_advisor_ids: want.co, updated_at: new Date().toISOString() })
+    .eq('id', rowId).is('advisor_submitted_at', null).select('id');
+  if (error) throw error;
+  return (data||[]).length;
+}
+
+// 核准指導教授後，同步本學期操行名單的導師；回傳要接在提示後面的文字
+async function syncConductAdvisorAfterApproval(thesisId) {
+  const { data: tp } = await sb.from('thesis_progress').select('student_id, students(id,cohort)').eq('id', thesisId).maybeSingle();
+  const sem = await getCurrentSemesterByDate();
+  if (!tp?.students || !sem) return '';
+  const { data: semInfo, error: e0 } = await sb.from('semesters').select('academic_year').eq('id', sem.id).maybeSingle();
+  if (e0) throw e0;
+  const { data: row, error } = await sb.from('conduct_grades')
+    .select('id, advisor_id, co_advisor_ids, advisor_submitted_at').eq('student_id', tp.student_id).eq('semester_id', sem.id).maybeSingle();
+  if (error) throw error;
+  if (!row) return ''; // 還沒產生名單，之後產生時會直接用新的導師
+  const want = (await computeConductAdvisors([tp.students], semInfo.academic_year))[tp.student_id];
+  if (!want?.id || sameConductAdvisor(row, want)) return '';
+  if (row.advisor_submitted_at) return '；操行導師未更動（原導師已送出評分）';
+  return (await updateConductAdvisor(row.id, want)) ? '；操行導師已同步更新' : '；操行導師未更動，請到操行成績管理更新名單';
+}
+
 async function generateConductRoster() {
   const semId = document.getElementById('cd-semester').value;
   if (!semId) { showToast('請先選擇學期','error'); return; }
 
-  const { data: semInfo } = await sb.from('semesters').select('start_date,label').eq('id', semId).maybeSingle();
-  if (semInfo?.start_date && new Date(semInfo.start_date) > new Date()) {
+  const { data: semInfo, error: e0 } = await sb.from('semesters').select('start_date,end_date,academic_year,label').eq('id', semId).maybeSingle();
+  if (e0 || !semInfo) { showToast('載入學期失敗：'+(e0?.message||''),'error'); return; }
+  if (semInfo.start_date && new Date(semInfo.start_date) > new Date()) {
     if (!confirm(`「${semInfo.label}」這個學期還沒開始（開始日期：${semInfo.start_date}），確定現在要產生名單嗎？`)) return;
   }
 
   // 只抓在學學生：休學/退學的不需要操行成績，不幫他們建立正式評分記錄
   // （用另一套獨立顯示邏輯讓他們「看得到、標示狀態」，但不會出現在需要打分數的表格裡）
-  const { data: students, error: e1 } = await sb.from('students').select('id, cohort, enrolled_date').eq('status','active').eq('student_type','regular');
+  const { data: students, error: e1 } = await sb.from('students').select('id, cohort, enrolled_date, student_code, name_zh').eq('status','active').eq('student_type','regular');
   if (e1) { showToast('載入學生失敗：'+e1.message,'error'); return; }
 
-  // 只納入「這個學期開始時已經入學」的學生，避免下學期才入學的新生被提前拉進舊學期的名單
+  // 只納入「這個學期結束前已經入學」的學生，避免下學期才入學的新生被提前拉進舊學期的名單
   // （沒有enrolled_date資料的舊生預設放行，不因為資料缺漏被誤擋）
-  const eligible = semInfo?.start_date
-    ? students.filter(s => !s.enrolled_date || new Date(s.enrolled_date) <= new Date(semInfo.start_date))
+  const eligible = semInfo.end_date
+    ? students.filter(s => !s.enrolled_date || String(s.enrolled_date).slice(0,10) <= semInfo.end_date)
     : students;
 
-  const { data: advisors } = await sb.from('v_student_advisors').select('student_id, advisor_teacher_id');
-  const advMap = {}; (advisors||[]).forEach(a => advMap[a.student_id] = a.advisor_teacher_id);
+  let advMap;
+  try { advMap = await computeConductAdvisors(eligible, semInfo.academic_year); }
+  catch(e) { showToast('載入導師資料失敗：'+e.message,'error'); return; }
 
-  // 分組override：如果某位學生被指定歸屬到特定導師（同年級多位現任導師分組的情況），優先用這個，
-  // 沒有被指定的學生才照上面v_student_advisors算出來的整年級預設值
-  const { data: groupAssigns } = await sb.from('class_advisor_students')
-    .select('student_id, class_advisors(teacher_id, is_current)');
-  (groupAssigns||[]).forEach(g => {
-    if (g.class_advisors?.is_current) advMap[g.student_id] = g.class_advisors.teacher_id;
-  });
+  const { data: existing, error: e3 } = await sb.from('conduct_grades')
+    .select('id, student_id, advisor_id, co_advisor_ids, advisor_submitted_at').eq('semester_id', semId);
+  if (e3) { showToast('載入名單失敗：'+e3.message,'error'); return; }
+  const existingMap = {}; (existing||[]).forEach(e => existingMap[e.student_id] = e);
 
-  const { data: existing } = await sb.from('conduct_grades').select('student_id').eq('semester_id', semId);
-  const existingSet = new Set((existing||[]).map(e=>e.student_id));
-
-  const toInsert = eligible.filter(s=>!existingSet.has(s.id)).map(s => ({
-    student_id: s.id, semester_id: semId, advisor_id: advMap[s.id] || null,
+  const toInsert = eligible.filter(s=>!existingMap[s.id]).map(s => ({
+    student_id: s.id, semester_id: semId, advisor_id: advMap[s.id].id, co_advisor_ids: advMap[s.id].co,
   }));
 
-  if (!toInsert.length) { showToast('名單已是最新，沒有需要新增的學生'); loadConductRoster(); return; }
+  // 已在名單上、導師有異動的：還沒送出才更新；已結束的學期是歷史記錄，一律不動
+  const todayStr = new Date().toLocaleDateString('sv-SE', { timeZone:'Asia/Taipei' });
+  const ended = semInfo.end_date && semInfo.end_date < todayStr;
+  const changed = ended ? [] : eligible.filter(s => existingMap[s.id] && advMap[s.id].id && !sameConductAdvisor(existingMap[s.id], advMap[s.id]));
+  const toUpdate = changed.filter(s => !existingMap[s.id].advisor_submitted_at);
+  const locked = changed.length - toUpdate.length;
 
-  const { error } = await sb.from('conduct_grades').insert(toInsert);
-  if (error) { showToast('產生名單失敗：'+error.message,'error'); return; }
-  showToast(`已為 ${toInsert.length} 位學生建立操行成績記錄`);
+  const msgs = [];
+  if (toInsert.length) {
+    const { error } = await sb.from('conduct_grades').insert(toInsert);
+    if (error) { showToast('產生名單失敗：'+error.message,'error'); return; }
+    msgs.push(`新增 ${toInsert.length} 位`);
+  }
+  if (toUpdate.length) {
+    const nm = (id, co) => conductAdvisorName({ advisor_id: id, co_advisor_ids: co }) || '未指派';
+    const lines = toUpdate.slice().sort((a,b)=>String(a.student_code).localeCompare(String(b.student_code)))
+      .map(s => `${s.student_code} ${s.name_zh}：${nm(existingMap[s.id].advisor_id, existingMap[s.id].co_advisor_ids)} → ${nm(advMap[s.id].id, advMap[s.id].co)}`);
+    const shown = lines.slice(0,30).join('\n') + (lines.length > 30 ? `\n…等共 ${lines.length} 位` : '');
+    if (confirm(`以下 ${toUpdate.length} 位同學的導師有異動，要更新嗎？\n\n${shown}`)) {
+      let n = 0;
+      try { for (const s of toUpdate) n += await updateConductAdvisor(existingMap[s.id].id, advMap[s.id]); }
+      catch(e) { showToast(`更新導師失敗（已更新 ${n} 位）：`+e.message,'error'); loadConductRoster(); return; }
+      msgs.push(`更新導師 ${n} 位`);
+      if (n < toUpdate.length) msgs.push(`${toUpdate.length-n} 位未更新，請再按一次確認`);
+    } else msgs.push('導師異動未套用');
+  }
+  if (locked) msgs.push(`${locked} 位導師已送出評分，未更動（要更換請先退回導師）`);
+  const noAdv = eligible.filter(s => !advMap[s.id].id).length;
+  if (noAdv) msgs.push(`${noAdv} 位沒有導師，請到班級導師管理設定`);
+  showToast(msgs.length ? msgs.join('；') : '名單已是最新，沒有需要更新的資料');
   loadConductRoster();
 }
 
@@ -16623,6 +16731,7 @@ async function loadConductRoster() {
   const semId = document.getElementById('cd-semester').value;
   const tbody = document.getElementById('conduct-tbody');
   if (!semId) return;
+  if (!TEACHERS?.length) await loadTeachers(); // 共同導師姓名要用
   tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--ink3)">載入中…</td></tr>';
 
   const { data, error } = await sb.from('conduct_grades')
@@ -16717,7 +16826,7 @@ async function downloadConductSummaryExcel() {
       .sort((a,b)=>(a.students?.student_code||'').localeCompare(b.students?.student_code||''));
     aoa.push([], [`${c}級`], header);
     rows.forEach(r => aoa.push([
-      r.students?.student_code||'', r.students?.name_zh||'', r.teachers?.name_zh||'',
+      r.students?.student_code||'', r.students?.name_zh||'', conductAdvisorName(r),
       r.advisor_adj||0, r.director_adj||0, r.merit_demerit||0, conductFinalScore(r),
       r.advisor_submitted_at?'已送出':'未送出', r.director_submitted_at?'已送出':'未送出',
     ]));
@@ -16742,7 +16851,7 @@ function buildConductSlipHTML(r, semLabel) {
       <tr><td style="padding:6px 8px;width:90px;color:#666">學號</td><td style="padding:6px 8px;font-weight:700">${r.students?.student_code||''}</td>
           <td style="padding:6px 8px;width:70px;color:#666">姓名</td><td style="padding:6px 8px;font-weight:700">${r.students?.name_zh||''}</td></tr>
       <tr><td style="padding:6px 8px;color:#666">年級</td><td style="padding:6px 8px;font-weight:700">${r.students?.cohort||''}級</td>
-          <td style="padding:6px 8px;color:#666">導師</td><td style="padding:6px 8px;font-weight:700">${r.teachers?.name_zh||''}</td></tr>
+          <td style="padding:6px 8px;color:#666">導師</td><td style="padding:6px 8px;font-weight:700">${conductAdvisorName(r)}</td></tr>
     </table>
     <div style="text-align:center;background:#F5F7FA;border-radius:10px;padding:24px;margin-bottom:24px">
       <div style="font-size:13px;color:#666;margin-bottom:6px">操行成績</div>
@@ -16801,7 +16910,7 @@ function buildConductSlipAoa(r, semLabel) {
   return [
     ['福智佛教學院'], ['佛法應用研究所'], [`${semLabel} 操行成績單`],
     ['學號', r.students?.student_code||'', '姓名', r.students?.name_zh||''],
-    ['年級', `${r.students?.cohort||''}級`, '導師', r.teachers?.name_zh||''],
+    ['年級', `${r.students?.cohort||''}級`, '導師', conductAdvisorName(r)],
     [],
     ['操行成績', conductFinalScore(r)],
     [],
@@ -16836,7 +16945,7 @@ function renderConductList() {
     student_code: r => r.students?.student_code||'',
     name_zh: r => r.students?.name_zh||'',
     cohort: r => r.students?.cohort||0,
-    advisor: r => r.teachers?.name_zh||'',
+    advisor: r => conductAdvisorName(r),
     advisor_adj: r => r.advisor_adj||0,
     director_adj: r => r.director_adj||0,
     merit_demerit: r => r.merit_demerit||0,
@@ -16864,7 +16973,7 @@ function renderConductList() {
   tbody.innerHTML = list.map(r => {
     const final = conductFinalScore(r);
     const advisorBadge = r.advisor_submitted_at
-      ? '<span class="badge badge-ok">✅ 已送出</span>'
+      ? `<span class="badge badge-ok">✅ 已送出${(r.co_advisor_ids||[]).length && r.advisor_submitted_by ? '（'+conductTeacherName(r.advisor_submitted_by)+'）' : ''}</span>`
       : '<span class="badge" style="background:var(--cr3);color:var(--ink3)">填寫中</span>';
     const directorBadge = r.director_submitted_at
       ? '<span class="badge badge-ok">✅ 已送出</span>'
@@ -16873,7 +16982,7 @@ function renderConductList() {
       <td class="mono">${r.students?.student_code||''}</td>
       <td>${r.students?.name_zh||''}</td>
       <td style="text-align:center">${r.students?.cohort||''}級</td>
-      <td style="font-size:12px">${r.teachers?.name_zh||'<span style=\"color:var(--red)\">未指派</span>'}</td>
+      <td style="font-size:12px">${conductAdvisorName(r)||'<span style=\"color:var(--red)\">未指派</span>'}</td>
       <td style="text-align:center">${r.advisor_adj>0?'+':''}${r.advisor_adj}</td>
       <td style="text-align:center">${r.director_adj>0?'+':''}${r.director_adj}</td>
       <td style="text-align:center">
@@ -17047,20 +17156,28 @@ async function loadStudents() {
   tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--ink3)">載入中…</td></tr>';
   try {
     if (!HOUSING_OPTIONS.length) await loadHousingOptions();
-    const [{ data:students }, { data:advisors }, { data:teachers }] = await Promise.all([
+    const [{ data:students }, { data:advisors }, { data:teachers }, { data:classAdv }, { data:classAssign }] = await Promise.all([
       sb.from('students').select('*').eq('student_type','regular').order('student_code'), // 學分班在「🎓 學分班學生」頁管理
       sb.from('v_student_advisors').select('student_id, advisor_teacher_id, advisor_source'),
-      sb.from('teachers').select('id, name_zh')
+      sb.from('teachers').select('id, name_zh'),
+      sb.from('class_advisors').select('id, cohort, teacher_id').eq('role','advisor').eq('is_current',true),
+      sb.from('class_advisor_students').select('student_id, class_advisor_id')
     ]);
 
     const teacherMap = Object.fromEntries((teachers||[]).map(t=>[t.id, t.name_zh]));
+    // v10.118 共同導師：同年級多位現任時列出全部；有指定學生的顯示指定的那一位
+    const classNames = s => {
+      const g = (classAssign||[]).find(x => x.student_id===s.id && (classAdv||[]).some(a => a.id===x.class_advisor_id));
+      const list = (classAdv||[]).filter(a => g ? a.id===g.class_advisor_id : String(a.cohort)===String(s.cohort));
+      return [...new Set(list.map(a => teacherMap[a.teacher_id]).filter(Boolean))].join('、');
+    };
     const advisorMap = Object.fromEntries((advisors||[]).map(a=>[a.student_id, a]));
 
     STUDENTS_ALL = (students||[]).map(s => {
       const ad = advisorMap[s.id];
       return {
         ...s,
-        _advisor_name: ad?.advisor_teacher_id ? teacherMap[ad.advisor_teacher_id] : null,
+        _advisor_name: (ad?.advisor_source==='cohort' && classNames(s)) || (ad?.advisor_teacher_id ? teacherMap[ad.advisor_teacher_id] : null),
         _advisor_source: ad?.advisor_source || null
       };
     });
@@ -24097,7 +24214,10 @@ async function thApprove(reviewId, type, thesisId) {
       await sb.from('thesis_pending_reviews')
         .update({ status:'approved', reviewed_at:new Date().toISOString(), reviewed_by:window.ADMIN_EMAIL })
         .eq('id', reviewId);
-      showToast('✅ 已核准指導教授，進入「確認論文題目」階段');
+      let conductMsg = '';
+      try { conductMsg = await syncConductAdvisorAfterApproval(thesisId); }
+      catch(e) { console.warn('syncConductAdvisor:', e); conductMsg = '；操行導師未能同步，請到操行成績管理按「產生／更新本學期名單」'; }
+      showToast('✅ 已核准指導教授，進入「確認論文題目」階段' + conductMsg);
       const {data:ap}=await sb.from('thesis_progress').select('students(name_zh)').eq('id',thesisId).maybeSingle();
       writeAuditLog('畢業論文','核准指導教授申請','thesis_progress',thesisId,ap?.students?.name_zh||'','');
 
