@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BWBC Admin v10.124 2027-01-02 數位課程／隨班附讀改為每學期各自設定（存在開課記錄），課程資料庫保留預設值並新增校際選課預設值（需先執行 數位課程_隨班附讀_改為每學期.sql）；v10.123：2027-01-02 TA配對頁上方新增本學期摘要（需要／不需要／尚未填寫TA，尚未填寫可展開清單）；v10.122：2027-01-02 TA配對切換學期時畫面被舊學期蓋回的問題修正、標題標出學期；v10.121：2027-01-02 儀表板開課數排除已停開課程；v10.120：2027-01-02 待審核新增「更換指導教授」；v10.119：2027-01-01 論文申請核准時可填核准日期與備註、核准順序不再影響論文階段；v10.118：2027-01-01 操行導師自動更新（核准指導教授後同步、產生／更新名單會更新尚未送出的導師）、同年級共同導師任一位可填（需先執行 操行共同導師_權限設定.sql）；v10.117：2027-01-01 儀表板新增「待審核」卡片（指導教授申請、論文題目、TA 申請、教室借用），點一下直接到審核畫面；v10.116：2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v10.115：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v10.114：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 teacher.html 共用；新增開課偵測本學期已開課／已停開；v10.113：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 teacher.html 共用；v10.112：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 teacher.html 共用；v10.111：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 teacher.html 共用（需一併部署 syllabus-core.js）；v10.110：2026-12-28 全系統勾選符號統一為 ■/□；v10.109：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」，匯入改讀新版勾選格式並修正多處換行；成績登錄（評分老師指定／全部套用預設／成績狀態）與衝堂偵測排除已停開課程；v10.108：2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
+<!-- BWBC Admin v10.125 2027-01-02 畢業論文頁新增「匯出清單」（指導教授申請清單 Excel）；教師資料新增電話／本名／論文指導級別（存 teacher_private，需先執行 teacher_private.sql）；v10.124：2027-01-02 數位課程／隨班附讀改為每學期各自設定（存在開課記錄），課程資料庫保留預設值並新增校際選課預設值（需先執行 數位課程_隨班附讀_改為每學期.sql）；v10.123：2027-01-02 TA配對頁上方新增本學期摘要（需要／不需要／尚未填寫TA，尚未填寫可展開清單）；v10.122：2027-01-02 TA配對切換學期時畫面被舊學期蓋回的問題修正、標題標出學期；v10.121：2027-01-02 儀表板開課數排除已停開課程；v10.120：2027-01-02 待審核新增「更換指導教授」；v10.119：2027-01-01 論文申請核准時可填核准日期與備註、核准順序不再影響論文階段；v10.118：2027-01-01 操行導師自動更新（核准指導教授後同步、產生／更新名單會更新尚未送出的導師）、同年級共同導師任一位可填（需先執行 操行共同導師_權限設定.sql）；v10.117：2027-01-01 儀表板新增「待審核」卡片（指導教授申請、論文題目、TA 申請、教室借用），點一下直接到審核畫面；v10.116：2026-12-30 校內大綱所有項目一律列出、沒有內容也保留標題（syllabus-core.js v1.5）；v10.115：2026-12-30 一般課程校內大綱新增中英對照版（下載時選版本，syllabus-core.js v1.4）；v10.114：2026-12-30 課程大綱共用檔 syllabus-core.js v1.3 第一階段1d：校內大綱 Word 組合改為與 teacher.html 共用；新增開課偵測本學期已開課／已停開；v10.113：2026-12-29 課程大綱共用檔 syllabus-core.js v1.2 第一階段1c：新舊比對欄位、預覽、合併改為與 teacher.html 共用；v10.112：2026-12-29 課程大綱共用檔 syllabus-core.js v1.1 第一階段1b：標準範本匯入解析改為與 teacher.html 共用；v10.111：2026-12-29 課程大綱共用檔 syllabus-core.js 第一階段1a：Word 工具函式改為與 teacher.html 共用（需一併部署 syllabus-core.js）；v10.110：2026-12-28 全系統勾選符號統一為 ■/□；v10.109：2026-12-28 課程大綱（115-2 起）新增校際選課、師生互動方式（一般課程）、每週授課老師匯入與輸出，「備註」改名「修課注意事項或其他補充」，匯入改讀新版勾選格式並修正多處換行；成績登錄（評分老師指定／全部套用預設／成績狀態）與衝堂偵測排除已停開課程；v10.108：2026-12-18 發表會「③ 報表」新增「委員意見彙總」（每位發表者一份 Word，彙整全部評審評語，打包 ZIP；開頭引言有預設詞、下載前可修改）；多行評語從評審稱呼的下一行開始（一行的接在稱呼後）；評語欄改為較大的多行輸入框（依評審輸入、依學生評分）；v10.107：2026-12-15 數位報部大綱必選修改依課程基準＋屆別覆寫（適用年級）判斷，不再從代碼第4碼推；新增課程／Excel匯入自動產生代碼失敗時明確提示並停止送出；v10.106：2026-12-15 學期總表／教師課表／各教室課表排除已停開(is_cancelled)的開課；v10.105：2026-12-11 教學意見調查新增「👁 預覽題目」（一般課程／數位課程兩種版本，唯讀，不產生填答資料）、修正「編輯調查」「重新開放」時間少 8 小時的 bug；v10.104：2026-12-07 重新套用 v10.97 遺失的修改：「招生作業」移到上方標題列、無權限者不顯示；v10.103：2026-12-06 發表會「④ 對外公開」新增「更新發布」「停止公開」「開啟公開頁」，把流程表與海報存成公開版給 event.html（需執行 event_public.sql）；v10.102：2026-12-05 發表會流程安排新增「開場」「結尾」（可改長度／發表人／內容／備註，場次開始時間＝開場時間）、換場預設改0；v10.101：2026-12-04 發表會評審新增「✎ 編輯」（姓名／職稱／用餐，與工作人員相同）、列表顯示用餐；v10.100：2026-12-04 發表會電子海報標語改用書法字（裕字墨筆，缺字自動改用霞鶩文楷；「啟」以同字異體「啓」呈現），其餘文字維持霞鶩文楷；v10.99：2026-12-04 發表會「依學生評分／依評審輸入」子畫面保留4個分頁與麵包屑、返回鈕改為「返回② 評分」；簽到表（列印與Word）改為三頁各佔整張A4、每頁20列、列高加高、簽到欄加寬；v10.98：2026-12-04 發表會「④ 對外公開」新增電子海報模板（自動產生主視覺＋發表者名單、QR Code、下載原圖與逆時針轉90°的電子看板版JPG；需新增 presentation_events 的 poster_config／public_slug／public_schedule 欄位）；v10.97：2026-12-04 發表會場次頁改為4個分頁（準備／評分／報表／對外公開），報表集中成一張清單（Word為主，只有簽到表與流程表保留列印），個別評分表新增「空白表」（只有同學、評審自填），取消評審別表按鈕；v10.96：2026-12-03 成績彙總新增「二選一」完成狀態（畫面與三種匯出）；v10.94：2026-12-02 發表會新增「工作人員」欄並帶入簽到表；v10.93：2026-12-02 發表會報表改以Word為主、移除新增的Excel下載；v10.92：2026-12-02 個別評分表新增Excel下載；v10.91：2026-12-02 發表會紙本評分表／評審別表改為0～100分制＋權重％＋加權合計；v10.90：2026-12-02 發表會新增「依學生評分」（切換學生看全部評審分數與總平均，可編輯）；v10.89：2026-12-02 發表會流程表／評審別表／總表新增可編輯的 Word、Excel 下載；v10.88：2026-12-02 發表會新增「評審別表」、「總表」改版（依上場序、加權後項目平均、名次、民國日期、製表人簽名）、場次時間預設09:00；v10.87：2026-12-02 畢業論文與發表會新增「流程安排」（報告／評論／換場／茶點時間表，可列印；需新增 presentation_events.schedule_config 欄位）；v10.86：2026-12-02 教學意見調查：數位課程新增「遠距調查報告(Word)」（母體標準差），需上傳 remote_survey_report.docx；v10.85：2026-11-27 CSV匯出欄位內換行改空白，一筆資料固定一列；v10.84：2026-11-22 校內大綱(一般課程)新增「授課學期」「是否申請教學助理(TA)」，需同步更新 general_output.docx；v10.83：2026-11-19 新增側邊欄「招生」分類與「招生作業」入口（另開 admission.html）、權限模組 admission；v10.82：2026-11-17 數位報部大綱：十一成績評量改「■ 名稱：％（細項）＋□其他」格式、預計總修課人數加「人」；v10.81：2026-11-17 學籍狀態新增「註銷學籍（身故）」；v10.80：2026-11-14 數位課程「教學方法」改由系統依每週型態自動產生（六、教學方式／七、每週時數）；v10.79：2026-11-14 數位課程每週新增「OH」標記（該週有教師線上辦公室時間），數位報部大綱進度表時數後面加註 OH；v10.78： 2026-10-28 校庫填報新增教12 專任教師授課時數、職級費率設定新增每週基本授課時數；v10.77 2026-10-28 新增「📊 校庫填報」頁（學14 學生年齡、校14 實際開設學分、校15 畢業學分結構；教12 待加入）；v10.76 2026-10-25 新增權限範本「基本款（全體）」「Staff」、帳號角色改選 staff 時自動套用 Staff 範本(僅限尚無任何權限者)、儀表板卡片依權限顯示；v10.75：帳號列表新增搜尋(Email或姓名，多關鍵字、依角色篩選、Enter直接開啟編輯、Esc清除)；v10.74：帳號權限畫面：權限名稱與側邊欄一致並在小字列出控制的項目、表頭「權限（模組數）」修正、沒有任何權限的staff登入後不顯示功能列只顯示「尚未開通任何功能」、整組都看不到的群組標題隱藏；v10.73：「課程討論區（檢視）」擴充為「課程教學（檢視）」：選學期與課程後有「單元／教材與作業／討論／討論統計」四個分頁，管理員只能檢視；v10.72：側邊欄依工作流程重新分組(9組：總覽／課程開設／選課與課程教學／成績與評量／學生／畢業與論文／教師與資料庫／行政效能／系統管理)，「課程管理」改名「課程資料庫」，只搬動項目位置，權限與功能不變；v10.71：教學意見調查「🤖 AI 分析」上線(Supabase Edge Function survey-ai-analysis，每門課摘要＋整份總覽)；v10.70：成績單(PDF/Excel/總成績單)標註休學學期、成績彙總名單標「休學」、學生資料視窗顯示累計休學學期數；v10.69：名單／評分表／查看成績的停修依原因改顯示休學／退學；v10.68：休學／退學不再標成停修：改為「確認後一次記為休學／退學」（原因欄開頭固定）；一般生畫面排除學分班：選課統計/選課完成度/成績彙總/操行/學生資料/推薦選課缺漏/工讀生/發表會/班級導師只撈student_type=regular；學分班成績照常登錄（老師線上登錄、空白評分表、批次匯入、查看成績都保留），只是不列入統計；教學意見調查、點名單保留學分班；開課記錄選課人數加註「含學分班X人」，已選人數不計休學/退學；點名單（列印/Excel）一般生在前學分班在後、狀態欄顯示類別、選課總人數分開寫「16 ＋ 學分班 5 人」、休學/退學照列並標示但不計人數；學分班加選與匯入只限開放隨班附讀(is_audit)的課。前次(v10.66) 2026-10-18 新增「學分班學生」頁面(列表/新增編輯/加選退選/Excel匯入預覽)。前次(v10.65) 2026-10-17 兼課鐘點費核銷新增自動提示：本學期有授課但不在兼課清單的教師(未勾兼課/已停用)黃色提示+一鍵編輯，卡片標示授課課程或『無開課(因有核銷記錄而顯示)』。前次(v10.64) 教學意見調查統計：數位課程的報表最後多出「遠距教學課程 教學品質調查」區塊(滿意度五級量表+第8題建議列表)，單科下載/ZIP也包含。前次(v10.63) 教學意見調查統計只讀「一般題」，不含遠距教學題(kind=remote)；遠距題由填答頁依數位課程帶出。前次(v10.62) 工讀生簽到表新增「📄 匯出Word（每人一檔）」：檔名「學號姓名_115年10月.docx」，一位同學有幾個用人單位（×每單位頁數）就有幾頁；多位同學打包成zip。前次(v10.61) 工讀生簽到表單位名稱範例「SEL」改為「社會情緒計畫」。前次(v10.60) 工讀生簽到表列印：@page邊界改0，移除瀏覽器自動印在頁首頁尾的小字(日期/標題/網址/頁碼)。前次(v10.59) 新增側邊欄「🕘 工讀生簽到表」：每學期工讀生名單(學號選取顯示姓名＋用人單位)，A4直式每人每單位一頁簽到退紀錄表。需先執行 schema/student_workers.sql。前次(v10.58) 新增側邊欄「🧾 收據列印（單次）」：不綁定月份核銷資料，直接輸入姓名/身分證字號/戶籍與聯絡地址/學期/項目/金額/日期，列印或下載Word（講師費、交通費兩款），沒填的欄位留空白手寫。前次(v10.57) 修正兼課鐘費核銷「📅 依課表帶入」重複按會一直累加同日期的bug：帶入前先比對清單中已存在的「日期＋課程」，已存在的自動略過。前次(v10.56) 新增「課程討論區（檢視）」：管理員只能檢視各課的討論串、回覆與統計，沒有任何發言/回覆/管理功能。前次(v10.55)修正教室使用總覽週表誤判「調課」的bug：classroom_id為null(沒有調課覆寫)的場次不應顯示🔄調課徽章，只有真正設定了classroom_id才算調課。前次(v10.54)新增調課/停課跟教室借用系統串接：class_sessions新增is_cancelled/classroom_id/booking_id欄位，查詢空教室、送出/複製/編輯教室借用申請、教室使用總覽週表統一改用共用函式rbCheckRoomConflict判斷衝突 -->
 <html lang="zh-TW">
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -1569,6 +1569,7 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
             <button class="btn" id="th-tab-ethics-btn" onclick="thSwitchView('ethics')">📦 學倫審查設定</button>
           </div>
           <div style="margin-left:auto;display:flex;gap:6px" id="thesis-progress-toolbar">
+            <button class="btn btn-sec" onclick="openAdvListModal()">📋 匯出清單</button>
             <button class="btn btn-sec" onclick="openThesisExportModal()">📤 匯出</button>
             <button class="btn btn-sec" onclick="openThesisImportModal()">📥 匯入學倫結果</button>
           </div>
@@ -2501,6 +2502,38 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
       <button class="modal-close" onclick="closeModal('changelog-modal')">✕</button>
     </div>
     <div id="changelog-body" style="padding:20px;display:flex;flex-direction:column;gap:18px;max-height:70vh;overflow-y:auto"></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: 指導教授清單匯出（v10.125）══ -->
+<div class="modal-bg" id="adv-list-modal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-hdr">
+      <div class="modal-title">📋 匯出指導教授清單</div>
+      <button class="modal-close" onclick="closeModal('adv-list-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="frow-2">
+        <div><label class="flabel">年級</label>
+          <select class="fselect" id="al-cohort" onchange="advListPreview()"></select></div>
+        <div><label class="flabel">指導教授</label>
+          <select class="fselect" id="al-advisor" onchange="advListPreview()"></select></div>
+      </div>
+      <div class="frow"><label class="flabel">排列順序</label>
+        <select class="fselect" id="al-sort">
+          <option value="code">依學號</option>
+          <option value="advisor">依指導教授（同一位教授的學生排在一起）</option>
+          <option value="date">依申請通過日期</option>
+        </select></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px"><input type="checkbox" id="al-active" onchange="advListPreview()"> 只列在學學生（不含休學、退學、畢業等）</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px"><input type="checkbox" id="al-pending" onchange="advListPreview()"> 包含申請中、尚未核准的學生</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px"><input type="checkbox" id="al-note" checked> 最後加一欄「備註」（法師本名、休學等）</label>
+      <div id="al-preview" style="font-size:12.5px;line-height:1.8;color:var(--ink2);margin-top:8px;padding:8px 12px;background:var(--cr3);border-radius:6px"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-sec" onclick="closeModal('adv-list-modal')">取消</button>
+      <button class="btn btn-save" id="al-dl-btn" onclick="advListDownload()">📥 下載 Excel</button>
+    </div>
   </div>
 </div>
 
@@ -3918,6 +3951,16 @@ th.sort-desc .sort-icon{opacity:1;color:var(--gold2)}
       </div>
       <div class="frow"><label class="flabel">中文簡介</label><textarea class="finput" id="tm-bio" rows="3" style="resize:vertical"></textarea></div>
 
+      <!-- v10.125 存在 teacher_private：teachers 表公開可讀，電話與本名不可放進去 -->
+      <div style="border-top:1px solid var(--cr2);margin-top:14px;padding-top:14px">
+        <div style="font-size:12px;color:var(--ink3);margin-bottom:8px">🔒 以下只有管理端看得到，用於「匯出清單」</div>
+        <div class="frow-2">
+          <div><label class="flabel">電話</label><input class="finput" id="tm-pv-phone" autocomplete="off" placeholder="0912-345678 或 05-1234567 分機123"></div>
+          <div><label class="flabel">本名（法師填寫）</label><input class="finput" id="tm-pv-legal" autocomplete="off"></div>
+        </div>
+        <div class="frow"><label class="flabel">論文指導級別 <span style="font-size:10px;color:var(--ink3)">（選填，空白＝用系統的職級）</span></label><input class="finput" id="tm-pv-rank" autocomplete="off" placeholder="例如：副教授級"></div>
+      </div>
+
       <div style="border-top:1px solid var(--cr2);margin-top:14px;padding-top:14px">
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:10px">
           <input type="checkbox" id="tm-is-adjunct" style="width:15px;height:15px" onchange="toggleAdjunctFields()">
@@ -4712,6 +4755,160 @@ const THESIS_STAGE_LABEL = s => [
   '④ 完成論文撰寫（進行中）',
   '✅ 已完成'
 ][s] ?? '—';
+
+/* ── v10.125 匯出清單：所有申請指導教授的學生（Excel）── */
+const ADV_LIST_HEADERS = ['指導教授申請通過日期','學號','學生姓名','指導教授','指導教授級別','指導教授教師證','協同指導教授','協同指導教授級別','協同指導教授教師證','論文題目','學生電話','教授電話'];
+let _advList = null; // null＝還沒讀到
+
+// 手機統一成 0912-345678；市話、分機等其他寫法照原樣
+function advPhone(v) {
+  const raw = String(v || '').trim();
+  const d = raw.replace(/^\+?886[-\s]?0?/, '0').replace(/[-\s()]/g, '');
+  return /^09\d{8}$/.test(d) ? d.slice(0,4) + '-' + d.slice(4) : raw;
+}
+const advTaipeiDate = v => v ? new Date(v).toLocaleDateString('sv-SE', { timeZone:'Asia/Taipei' }) : '';
+
+async function advListFetch() {
+  const must = r => { if (r.error) throw r.error; return r.data || []; };
+  const [progs, studs, advs, teas, pvs, loads] = (await Promise.all([
+    sb.from('thesis_progress').select('id,student_id,title_zh,research_direction,advisor_approved_at'),
+    sb.from('students').select('id,student_code,name_zh,cohort,phone,status'),
+    sb.from('thesis_advisors').select('thesis_id,teacher_id,advisor_role,status,approved_at,sort_order').eq('is_active', true),
+    sb.from('teachers').select('id,name_zh,title,cert_no,adjunct_rank'),
+    sb.from('teacher_private').select('teacher_id,phone,legal_name,advisor_rank'),
+    sb.from('udb_teacher_load').select('teacher_id,rank_name,semesters(label)'),
+  ])).map(must);
+  const by = (a, k) => Object.fromEntries(a.map(x => [x[k], x]));
+  const stu = by(studs,'id'), tea = by(teas,'id'), pv = by(pvs,'teacher_id');
+  const loadRank = {};
+  loads.filter(l => l.rank_name).sort((a,b) => (a.semesters?.label||'').localeCompare(b.semesters?.label||''))
+    .forEach(l => { loadRank[l.teacher_id] = l.rank_name; }); // 較新的學期蓋過舊的
+  const info = id => {
+    const t = tea[id] || {}, p = pv[id] || {};
+    return { name: t.name_zh || '', cert: (t.cert_no || '').trim(), phone: advPhone(p.phone), legal: p.legal_name || '',
+      rank: p.advisor_rank || t.adjunct_rank || loadRank[id] || udbRankFromTitle(t.title) || t.title || '' };
+  };
+  return progs.map(p => {
+    const s = stu[p.student_id], mine = advs.filter(a => a.thesis_id === p.id);
+    const main = mine.filter(a => a.advisor_role === 'main').sort((a,b) => (b.approved_at||'').localeCompare(a.approved_at||''))[0];
+    if (!s || !main) return null;
+    const m = info(main.teacher_id);
+    const cos = mine.filter(a => a.advisor_role !== 'main').sort((a,b) => (a.sort_order||0) - (b.sort_order||0)).map(a => info(a.teacher_id));
+    const approved = main.status === '完成';
+    return { date: approved ? advTaipeiDate(main.approved_at || p.advisor_approved_at) : '', approved,
+      code: String(s.student_code || '').trim(), name: s.name_zh || '', cohort: s.cohort, status: s.status || 'active',
+      main: m, cos, title: p.title_zh || p.research_direction || '', phone: advPhone(s.phone) };
+  }).filter(Boolean);
+}
+
+async function openAdvListModal() {
+  const box = document.getElementById('al-preview'), btn = document.getElementById('al-dl-btn');
+  _advList = null; btn.disabled = true; box.textContent = '載入中…';
+  openModal('adv-list-modal');
+  try { _advList = await advListFetch(); }
+  catch (e) { box.textContent = '❌ 讀取失敗：' + (e.message || e); return; }
+  const opt = (id, all, vals, lab) => { document.getElementById(id).innerHTML = `<option value="">${all}</option>` + vals.map(v => `<option value="${adEsc(v)}">${adEsc(lab(v))}</option>`).join(''); };
+  opt('al-cohort', '全部年級', [...new Set(_advList.map(r => r.cohort).filter(Boolean))].sort(), v => v + '級');
+  opt('al-advisor', '全部教授', [...new Set(_advList.flatMap(r => [r.main, ...r.cos].map(t => t.name)).filter(Boolean))].sort((a,b) => a.localeCompare(b,'zh-Hant')), v => v);
+  advListPreview();
+}
+
+function advListRows() {
+  const val = id => document.getElementById(id).value, on = id => document.getElementById(id).checked;
+  const co = val('al-cohort'), ad = val('al-advisor'), sort = val('al-sort');
+  const rows = _advList.filter(r => (!co || String(r.cohort) === co) && (!ad || [r.main, ...r.cos].some(t => t.name === ad))
+    && (!on('al-active') || r.status === 'active') && (on('al-pending') || r.approved));
+  const byCode = (a,b) => a.code.localeCompare(b.code);
+  return rows.sort((a,b) => (sort === 'advisor' ? a.main.name.localeCompare(b.main.name,'zh-Hant') : sort === 'date' ? (a.date||'9').localeCompare(b.date||'9') : 0) || byCode(a,b));
+}
+const advStatusLabel = st => st === 'active' ? '' : (STU_STATUS_LABEL[st] || st);
+
+function advListPreview() {
+  if (!_advList) return; // 載入中或讀取失敗，保留原訊息
+  const rows = advListRows(), teas = new Map();
+  rows.forEach(r => [r.main, ...r.cos].forEach(t => teas.set(t.name, t)));
+  const lack = k => [...teas.values()].filter(t => !t[k]).map(t => t.name);
+  const cnt = {}; rows.forEach(r => { const l = advStatusLabel(r.status); if (l) cnt[l] = (cnt[l]||0) + 1; });
+  const miss = [['教授電話', lack('phone')], ['教師證', lack('cert')], ['級別', lack('rank')],
+    ['學生電話', rows.filter(r => !r.phone).map(r => r.name)], ['論文題目', rows.filter(r => !r.title).map(r => r.name)]].filter(x => x[1].length);
+  document.getElementById('al-preview').innerHTML = `共 <strong>${rows.length}</strong> 位學生`
+    + (Object.keys(cnt).length ? `（含${Object.entries(cnt).map(([k,v]) => `${adEsc(k)} ${v} 位`).join('、')}）` : '')
+    + (miss.length ? '<br>系統還沒有的資料，匯出後以橘底標示：' + miss.map(([k,v]) => `<br>・${k}：${adEsc(v.join('、'))}`).join('')
+        + '<br><span style="color:var(--ink3)">教授的資料請到「教師管理」→ 編輯 補上；沒有教師證可填「無」。</span>' : '');
+  document.getElementById('al-dl-btn').disabled = !rows.length;
+}
+
+async function ensureExcelJS() { // SheetJS 免費版不能設定框線與底色，這份清單改用 ExcelJS
+  if (typeof ExcelJS !== 'undefined') return;
+  await new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    s.onload = res; s.onerror = () => rej(new Error('Excel 元件載入失敗，請檢查網路後再試'));
+    document.head.appendChild(s);
+  });
+}
+
+async function advListBuild(rows, withNote) {
+  const NL = '\n', FONT = 'Microsoft JhengHei';
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet('指導教授申請名單', {
+    views: [{ state:'frozen', xSplit:3, ySplit:1 }],
+    pageSetup: { paperSize:9, orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0, printTitlesRow:'1:1',
+      margins:{ left:.4, right:.4, top:.5, bottom:.5, header:.3, footer:.3 } } });
+  const headers = withNote ? [...ADV_LIST_HEADERS, '備註'] : ADV_LIST_HEADERS;
+  const widths = [13,11,10,11,11,24,11,11,18,46,14,24,20];
+  const fill = c => ({ type:'pattern', pattern:'solid', fgColor:{ argb:'FF' + c } });
+  const edge = { style:'thin', color:{ argb:'FFBFBFBF' } }, border = { top:edge, left:edge, bottom:edge, right:edge };
+  const center = new Set([1,2,3,4,5,7,8,11]);
+  headers.forEach((h,i) => { ws.getColumn(i+1).width = widths[i]; });
+  const head = ws.addRow(headers); head.height = 34;
+  head.eachCell(c => { c.font = { name:FONT, size:10, bold:true, color:{ argb:'FFFFFFFF' } }; c.fill = fill('1F4E78'); c.border = border; c.alignment = { wrapText:true, vertical:'middle', horizontal:'center' }; });
+  let blanks = 0;
+  rows.forEach(r => {
+    const m = r.main, all = [m, ...r.cos], join = k => r.cos.map(t => t[k] || (r.cos.length > 1 ? '—' : '')).join(NL);
+    const note = [...all.filter(t => t.legal).map(t => `${t.name}：${t.legal}`), advStatusLabel(r.status), r.approved ? '' : '申請中'].filter(Boolean).join(NL);
+    const v = [r.date ? new Date(r.date + 'T00:00:00Z') : '', r.code, r.name, m.name, m.rank, m.cert, join('name'), join('rank'), join('cert'), r.title, r.phone,
+      r.cos.length ? all.map(t => `${t.name} ${t.phone}`.trim()).join(NL) : m.phone];
+    if (withNote) v.push(note);
+    const row = ws.addRow(v);
+    const need = [5,6,10,11,...(r.cos.length ? [8,9] : [])].filter(i => !v[i-1]);
+    if (r.approved && !v[0]) need.push(1);
+    if (all.some(t => !t.phone)) need.push(12);
+    blanks += need.length;
+    v.forEach((x,i) => {
+      const c = row.getCell(i+1);
+      c.font = { name:FONT, size:10 }; c.border = border; c.numFmt = i ? '@' : 'yyyy/mm/dd';
+      c.alignment = { wrapText:true, vertical:'middle', horizontal: center.has(i+1) ? 'center' : 'left' };
+      if (need.includes(i+1)) c.fill = fill('F8CBAD');
+    });
+    const lines = (x, w) => String(x).split(NL).reduce((n, p) => n + Math.max(1, Math.ceil([...p].reduce((k, ch) => k + (ch.charCodeAt(0) > 0x2000 ? 2 : 1), 0) / (w - 2))), 0);
+    row.height = Math.max(24, Math.max(...v.map((x,i) => i ? lines(x, widths[i]) : 1)) * 15 + 6);
+  });
+  ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:rows.length + 1, column:headers.length } };
+  if (blanks) {
+    const r = ws.getRow(rows.length + 3);
+    r.getCell(1).fill = fill('F8CBAD'); r.getCell(2).value = '橘底：系統尚無資料，待補'; r.getCell(2).font = { name:FONT, size:9 };
+  }
+  return wb;
+}
+
+async function advListDownload() {
+  const rows = advListRows(); if (!rows.length) return;
+  const btn = document.getElementById('al-dl-btn'); btn.disabled = true;
+  try {
+    await ensureExcelJS();
+    const wb = await advListBuild(rows, document.getElementById('al-note').checked);
+    const blob = new Blob([await wb.xlsx.writeBuffer()], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `指導教授申請名單_${advTaipeiDate(new Date())}.xlsx`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    showToast(`✅ 已匯出 ${rows.length} 位學生`);
+    writeAuditLog('畢業論文', '匯出指導教授清單', 'thesis_progress', null, '', `${rows.length} 位`);
+    closeModal('adv-list-modal');
+  } catch (e) { showToast('❌ 匯出失敗：' + (e.message || e), 'error'); }
+  btn.disabled = false;
+}
 
 async function openThesisExportModal() {
   // 載入年級和指導教授選項
@@ -10728,7 +10925,34 @@ function openTeacherModal() {
   document.getElementById('tm-adjunct-type').value = 'general';
   document.getElementById('tm-adjunct-rank').value = '教授';
   toggleAdjunctFields();
+  tmPrivateLoad(null);
   openModal('teacher-modal');
+}
+
+/* v10.125 教師非公開資料（teacher_private：電話、本名、論文指導級別） */
+const TM_PV = { 'tm-pv-phone':'phone', 'tm-pv-legal':'legal_name', 'tm-pv-rank':'advisor_rank' };
+let _tmPv = null; // 開啟視窗時讀到的內容；null＝還沒讀到，不可儲存，避免把原資料清空
+let _tmPvSeq = 0;
+async function tmPrivateLoad(id) {
+  const seq = ++_tmPvSeq;
+  const els = Object.keys(TM_PV).map(k => document.getElementById(k));
+  els.forEach(e => { e.value = ''; e.disabled = !!id; });
+  _tmPv = id ? null : {};
+  if (!id) return;
+  const { data, error } = await sb.from('teacher_private').select('phone,legal_name,advisor_rank').eq('teacher_id', id).maybeSingle();
+  if (seq !== _tmPvSeq) return; // 已改開另一位老師
+  if (error) { showToast('電話／本名讀取失敗：' + error.message, 'error'); return; }
+  _tmPv = data || {};
+  els.forEach(e => { e.value = _tmPv[TM_PV[e.id]] || ''; e.disabled = false; });
+}
+// 有修改才寫入；回傳錯誤訊息（空字串＝成功或不需要寫）
+async function tmPrivateSave(teacherId) {
+  if (!_tmPv) return '';
+  const row = {};
+  Object.entries(TM_PV).forEach(([el, k]) => { row[k] = document.getElementById(el).value.trim() || null; });
+  if (Object.keys(row).every(k => row[k] === (_tmPv[k] || null))) return '';
+  const { error } = await sb.from('teacher_private').upsert({ teacher_id: teacherId, ...row, updated_at: new Date().toISOString() }, { onConflict:'teacher_id' });
+  return error ? error.message : '';
 }
 
 function editTeacher(id) {
@@ -10750,11 +10974,12 @@ function editTeacher(id) {
   document.getElementById('tm-adjunct-type').value = t.adjunct_type || 'general';
   document.getElementById('tm-adjunct-rank').value = t.adjunct_rank || '教授';
   toggleAdjunctFields();
+  tmPrivateLoad(t.id);
   openModal('teacher-modal');
 }
 
 async function saveTeacher() {
-  const id=document.getElementById('tm-id').value;
+  let id=document.getElementById('tm-id').value;
   const isAdjunct = document.getElementById('tm-is-adjunct').checked;
   const data={
     name_zh:      document.getElementById('tm-name-zh').value.trim(),
@@ -10773,12 +10998,16 @@ async function saveTeacher() {
     active: true
   };
   if (!data.name_zh) { showToast('請填入中文姓名','error'); return; }
-  let error;
+  let error, saved;
+  const isEdit = !!id;
   if (id) ({ error }=await sb.from('teachers').update(data).eq('id',id));
-  else ({ error }=await sb.from('teachers').insert(data));
+  else ({ data:saved, error }=await sb.from('teachers').insert(data).select('id').single());
   if (error) { showToast('❌ 儲存失敗：'+error.message,'error'); return; }
+  if (saved) { id = saved.id; document.getElementById('tm-id').value = id; } // 下面失敗再按一次時走更新，不會重複新增
+  const pvErr = await tmPrivateSave(id);
+  if (pvErr) { showToast('⚠️ 基本資料已存，但電話／本名儲存失敗：'+pvErr,'error'); loadTeachers(); return; }
   closeModal('teacher-modal'); showToast('✅ 教師資料已更新');
-  writeAuditLog('教師管理', id?'編輯教師':'新增教師', 'teachers', id||null, data.name_zh, `${TYPE_LABEL[data.teacher_type]||data.teacher_type} ${data.title||''}`.trim());
+  writeAuditLog('教師管理', isEdit?'編輯教師':'新增教師', 'teachers', id||null, data.name_zh, `${TYPE_LABEL[data.teacher_type]||data.teacher_type} ${data.title||''}`.trim());
   loadTeachers();
   if (document.getElementById('page-payroll')?.style.display !== 'none') loadPayrollPage(); // 在鐘點費頁設定兼課後，立刻刷新清單
 }
@@ -11316,6 +11545,14 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
       這裡每次忘記手動同步的bug已發生多次(v10.52這次又重演一次)，從此不用再記得這條規則
    從 v7.3 開始才有結構化紀錄，之前版本沒有回溯補登。 */
 const APP_CHANGELOG = [
+  {
+    version: 'v10.125', date: '2027-01-02',
+    items: [
+      '畢業論文頁新增「📋 匯出清單」：所有申請指導教授的學生一次匯出成 Excel（通過日期、學號、姓名、指導教授與協同指導教授的級別／教師證、論文題目、學生與教授電話、備註），可依年級、教授篩選，三種排序；系統還沒有的資料先列出來，檔案裡以橘底標示',
+      '教師管理的編輯視窗新增「電話」「本名」「論文指導級別」，只有管理端看得到',
+      '⚠️ 需先在資料庫執行「teacher_private.sql」'
+    ]
+  },
   {
     version: 'v10.124', date: '2027-01-02',
     items: [
